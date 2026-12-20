@@ -17,7 +17,7 @@ window.CURATED_BANKS = {
       "trick": "(1) (x−2)(x−3)=0 ⇒ x ∈ {2, 3} (belum unik). (2) 2x−4 = ±2 ⇒ x ∈ {3, 1} (belum unik). Irisan (1) ∩ (2) menghasilkan nilai tunggal x = 3 → DUA pernyataan bersama-sama cukup.",
       "trap": "Lupa bahwa nilai mutlak |2x − 4| = 2 memiliki dua solusi (3 dan 1) sehingga mengira (2) saja cukup.",
       "clue1": "Uji kedua persamaan secara terpisah. Ingat persamaan kuadrat dan nilai mutlak masing-masing memiliki dua akar!",
-      "clue2": "Tulis syarat mutlak/variabel kunci di Scratchpad lalu eliminasi opsi yang melanggar 1 syarat saja."
+      "clue2": "Tulis syarat mutlak/variabel kunci di kertas buram lalu eliminasi opsi yang melanggar 1 syarat saja."
     },
     {
       "id": "ds-h2",
@@ -35,7 +35,7 @@ window.CURATED_BANKS = {
       "trick": "Kurangkan 1 di kedua sisi → cukup bandingkan x² vs x! Jika x = 0,5 (0 < x < 1) maka x² = 0,25 < 0,5 (P < Q). Jika x = 1 maka P = Q. Jika x = 2 maka x² = 4 > 2 (P > Q). Karena berubah-ubah → tidak dapat ditentukan!",
       "trap": "Peserta pintar secara refleks hanya menguji bilangan bulat x = 2, 3, ... sehingga terjebak memilih P > Q.",
       "clue1": "Jebakan FR BKN klasik: untuk x > 0, wajib uji 3 wilayah sekaligus: 0 < x < 1 (pecahan), x = 1, dan x > 1!",
-      "clue2": "Tulis syarat mutlak/variabel kunci di Scratchpad lalu eliminasi opsi yang melanggar 1 syarat saja."
+      "clue2": "Tulis syarat mutlak/variabel kunci di kertas buram lalu eliminasi opsi yang melanggar 1 syarat saja."
     },
     {
       "id": "ds-h3",
@@ -53,7 +53,7 @@ window.CURATED_BANKS = {
       "trick": "Substitusi a = −1/2: P = +1/4, Q = −1/8, R = −2. Jelas +1/4 > −1/8 > −2 ⇒ P > Q > R!",
       "trap": "Menyamakan dengan rentang 0 < a < 1 (yang membuat 1/a paling besar).",
       "clue1": "Uji nilai pecahan negatif seperti a = −1/2! Perhatikan tanda pangkat genap vs ganjil vs kebalikan 1/a.",
-      "clue2": "Tulis syarat mutlak/variabel kunci di Scratchpad lalu eliminasi opsi yang melanggar 1 syarat saja."
+      "clue2": "Tulis syarat mutlak/variabel kunci di kertas buram lalu eliminasi opsi yang melanggar 1 syarat saja."
     },
     {
       "id": "ds-h4",
@@ -71,7 +71,7 @@ window.CURATED_BANKS = {
       "trick": "Selisih waktu berangkat = 45 menit = 3/4 jam. Jarak head-start A = 60 × 3/4 = 45 km. Waktu menyusul = 45 ÷ (80 − 60) = 45 ÷ 20 = 2,25 jam = 2 jam 15 menit. Tambah dari jam berangkat B (08.15 + 2 jam 15 menit) = 10.30!",
       "trap": "Jebakan hasil antara: menambahkan 2 jam 15 menit ke jam berangkat A (07.30 → 09.45) atau salah ubah 0,25 jam jadi 25 menit!",
       "clue1": "FR Susul-Menyusul Beda Jam Berangkat: hitung dulu jarak head-start kendaraan A sebelum B berangkat, lalu bagi dengan selisih kecepatan!",
-      "clue2": "Tulis syarat mutlak/variabel kunci di Scratchpad lalu eliminasi opsi yang melanggar 1 syarat saja."
+      "clue2": "Tulis syarat mutlak/variabel kunci di kertas buram lalu eliminasi opsi yang melanggar 1 syarat saja."
     },
     {
       "id": "ds-h5",
@@ -89,7 +89,7 @@ window.CURATED_BANKS = {
       "trick": "Samakan ke berkas/jam (×60): Tim P = (36/45)×60 = 48 berkas/jam; Tim Q = 0,9×60 = 54 berkas/jam; Tim R = 51 berkas/jam. Jadi urutan tercepat: Q (54) > R (51) > P (48)!",
       "trap": "Membandingkan angka mentah tanpa menyamakan satuan menit dan jam.",
       "clue1": "Samakan satuan ketiga data (674/2026: Perbandingan 3 Data)! Konversi semua ke satuan yang sama atau persen/desimal.",
-      "clue2": "Tulis syarat mutlak/variabel kunci di Scratchpad lalu eliminasi opsi yang melanggar 1 syarat saja."
+      "clue2": "Tulis syarat mutlak/variabel kunci di kertas buram lalu eliminasi opsi yang melanggar 1 syarat saja."
     },
     {
       "id": "ds-h6",
@@ -107,7 +107,7 @@ window.CURATED_BANKS = {
       "trick": "Dari stem: p + l = 14. Cek (1) saja: satu sisi 8 → sisi lain 6 → Luas = 48 (CUKUP!). Tutup (1), cek (2) saja: p² + l² = 10² = 100. Pakai identitas (p+l)² = p² + l² + 2pl ⇒ 196 = 100 + 2pl ⇒ pl = 48 (CUKUP JUGA!). Jadi (1) SAJA cukup DAN (2) SAJA cukup!",
       "trap": "Lupa identitas aljabar (p+l)² − (p²+l²) = 2pl sehingga mengira (2) tidak cukup lalu memilih A!",
       "clue1": "Jebakan Carry-Over Bias di Kecukupan Data: tutup (1) saat mengecek (2), dan cek apakah keliling persegi panjang saja menentukan luas!",
-      "clue2": "Tulis syarat mutlak/variabel kunci di Scratchpad lalu eliminasi opsi yang melanggar 1 syarat saja."
+      "clue2": "Tulis syarat mutlak/variabel kunci di kertas buram lalu eliminasi opsi yang melanggar 1 syarat saja."
     },
     {
       "id": "ds-h7",
@@ -125,7 +125,7 @@ window.CURATED_BANKS = {
       "trick": "Gabung (1)&(2): jika x=4, y=2 → x/y = 2 > 1 (YA). Jika x=−1, y=−2 → x>y dan (−1)(−2)=2>0, tapi x/y = 0,5 < 1 (TIDAK!). Keduanya tetap tidak cukup!",
       "trap": "Mengira x·y > 0 menjamin x dan y positif.",
       "clue1": "Ingat: x·y > 0 berarti x dan y BERTANDA SAMA (bisa keduanya positif ATAU keduanya negatif)!",
-      "clue2": "Tulis syarat mutlak/variabel kunci di Scratchpad lalu eliminasi opsi yang melanggar 1 syarat saja."
+      "clue2": "Tulis syarat mutlak/variabel kunci di kertas buram lalu eliminasi opsi yang melanggar 1 syarat saja."
     },
     {
       "id": "ds-h8",
@@ -143,7 +143,7 @@ window.CURATED_BANKS = {
       "trick": "Misal tidak lulus keduanya = t, maka lulus keduanya = 2t. Rumus: 60 = 38 + 32 − 2t + t ⇒ 60 = 70 − t ⇒ t = 10, sehingga lulus keduanya = 20. Lulus HANYA satu modul = (38−20) + (32−20) = 18 + 12 = 30 orang!",
       "trap": "Jebakan hasil antara: berhenti menjawab 20 orang (yang merupakan lulus keduanya, bukan hanya satu modul!).",
       "clue1": "Himpunan / Diagram Venn 2 lingkaran: Total = A + B − Irisan + Tidak Keduanya.",
-      "clue2": "Tulis syarat mutlak/variabel kunci di Scratchpad lalu eliminasi opsi yang melanggar 1 syarat saja."
+      "clue2": "Tulis syarat mutlak/variabel kunci di kertas buram lalu eliminasi opsi yang melanggar 1 syarat saja."
     },
     {
       "id": "ds-h9",
@@ -161,7 +161,7 @@ window.CURATED_BANKS = {
       "trick": "Pecah 2 kasus ratusan (>300 → {3,4,5,6}) agar tidak bentrok dengan satuan genap {2,4,6}: Kasus 1 (ratusan ganjil {3,5} = 2 cara): satuan genap {2,4,6} = 3 cara, puluhan sisa = 4 cara → 2×4×3 = 24. Kasus 2 (ratusan genap {4,6} = 2 cara): satuan genap tersisa = 2 cara, puluhan sisa = 4 cara → 2×4×2 = 16. Total = 24 + 16 = 40 kode!",
       "trap": "Mengalikan langsung 4 × 4 × 3 = 48 tanpa memecah kasus saat ratusan dan satuan sama-sama menggunakan angka genap {4, 6}!",
       "clue1": "Kombinatorika BKN: bedakan syarat angka BOLEH berulang vs TIDAK BOLEH berulang, serta syarat bilangan GENAP!",
-      "clue2": "Tulis syarat mutlak/variabel kunci di Scratchpad lalu eliminasi opsi yang melanggar 1 syarat saja."
+      "clue2": "Tulis syarat mutlak/variabel kunci di kertas buram lalu eliminasi opsi yang melanggar 1 syarat saja."
     },
     {
       "id": "ds-h10",
@@ -179,7 +179,7 @@ window.CURATED_BANKS = {
       "trick": "Penyebut = C(8,2) = 28. P = 1 − C(5,2)/28 = 18/28; Q = (5×3)/28 = 15/28; R = 5/8 = 17,5/28. Bandingkan pembilang: 18 > 17,5 > 15 ⇒ P > R > Q!",
       "trap": "Lupa memasukkan kasus terpilih 2 wanita sekaligus ke dalam P.",
       "clue1": "Gunakan aturan komplemen: P(minimal 1 wanita) = 1 − P(semua pria), lalu samakan penyebut ke C(8,2) = 28.",
-      "clue2": "Tulis syarat mutlak/variabel kunci di Scratchpad lalu eliminasi opsi yang melanggar 1 syarat saja."
+      "clue2": "Tulis syarat mutlak/variabel kunci di kertas buram lalu eliminasi opsi yang melanggar 1 syarat saja."
     },
     {
       "id": "ds-af11",
@@ -197,7 +197,7 @@ window.CURATED_BANKS = {
       "trick": "Syarat habis dibagi 6 = habis dibagi 2 DAN 3. (1) saja → n bisa 3 (tidak) atau 6 (ya). (2) n+1 ganjil ⇒ n genap (habis dibagi 2), tapi bisa 2 (tidak) atau 6 (ya). Gabungan (1)+(2) ⇒ n genap & kelipatan 3 ⇒ PASTI habis dibagi 6 → C.",
       "trap": "Lupa menerjemahkan 'n + 1 ganjil' menjadi 'n genap (kelipatan 2)' sehingga menjawab E.",
       "clue1": "Cek apakah pernyataan (1) atau (2) menghasilkan nilai unik untuk bilangan bulat positif n.",
-      "clue2": "Tulis syarat mutlak/variabel kunci di Scratchpad lalu eliminasi opsi yang melanggar 1 syarat saja."
+      "clue2": "Tulis syarat mutlak/variabel kunci di kertas buram lalu eliminasi opsi yang melanggar 1 syarat saja."
     },
     {
       "id": "ds-af12",
@@ -215,7 +215,7 @@ window.CURATED_BANKS = {
       "trick": "Perbandingan Berbalik Nilai: Sisa hari rencana awal = 18 − 6 = 12 hari untuk 40 ekor. Sisa ikan = 40 − 10 = 30 ekor. Perbandingan berbalik nilai: (40 × 12) ÷ 30 = 480 ÷ 30 = 16 hari!",
       "trap": "Menggunakan 18 hari (bukan sisa 12 hari) atau lupa mengurangi jumlah ikan menjadi 30 ekor.",
       "clue1": "Pada perbandingan berbalik nilai (tukang cat / pakan), cek apakah stok pakan/luas dinding tetap sama.",
-      "clue2": "Tulis syarat mutlak/variabel kunci di Scratchpad lalu eliminasi opsi yang melanggar 1 syarat saja."
+      "clue2": "Tulis syarat mutlak/variabel kunci di kertas buram lalu eliminasi opsi yang melanggar 1 syarat saja."
     },
     {
       "id": "ds-af13",
@@ -233,7 +233,7 @@ window.CURATED_BANKS = {
       "trick": "Ubah ke pecahan istimewa: P = (3/8)×64 = 24; Q = 5×5 = 25; R = √529 = 23. Maka urutan terbesar ke terkecil: Q (25) > P (24) > R (23).",
       "trap": "Salah menghafal √529 = 23 (terkecoh mengira 27) atau tidak hafal 37,5% = 3/8.",
       "clue1": "Tentukan nilai P, Q, dan R secara berurutan untuk kasus 3 variabel (KepmenPANRB 674/2026).",
-      "clue2": "Tulis syarat mutlak/variabel kunci di Scratchpad lalu eliminasi opsi yang melanggar 1 syarat saja."
+      "clue2": "Tulis syarat mutlak/variabel kunci di kertas buram lalu eliminasi opsi yang melanggar 1 syarat saja."
     },
     {
       "id": "ds-af14",
@@ -251,7 +251,7 @@ window.CURATED_BANKS = {
       "trick": "(2) a²b > 0 ⇒ a ≠ 0 dan b > 0, namun tanda a belum jelas (+ atau −). Gabungkan dengan (1) a + b > 0: jika b = 10, a bisa +2 (ab > 0) ATAU a = −3 (tetap a+b = 7 > 0, tapi ab = −30 < 0)! Jadi keduanya tetap TIDAK CUKUP (E).",
       "trap": "Mengira a + b > 0 dengan b > 0 otomatis membuat a > 0.",
       "clue1": "Waspada pertidaksamaan dikalikan bilangan negatif! Cek tanda a dan b dari pernyataan (1) dan (2).",
-      "clue2": "Tulis syarat mutlak/variabel kunci di Scratchpad lalu eliminasi opsi yang melanggar 1 syarat saja."
+      "clue2": "Tulis syarat mutlak/variabel kunci di kertas buram lalu eliminasi opsi yang melanggar 1 syarat saja."
     },
     {
       "id": "ds-af15",
@@ -269,13 +269,13 @@ window.CURATED_BANKS = {
       "trick": "KPK(12, 18) = 36 unit kerja → kecepatan A = 3 unit/hari, B = 2 unit/hari. Dalam 4 hari bersama: 4×(3+2) = 20 unit selesai. Sisa = 16 unit dikerjakan B (2 unit/hari) → butuh 8 hari lagi. TOTAL = 4 + 8 = 12 hari!",
       "trap": "Menjawab 8 hari (hanya sisa waktu Tim B) karena tidak membaca kata 'total waktu dari awal hingga selesai'.",
       "clue1": "Gunakan rumus cepat kerja bersama 3 pihak: 1/T = 1/A + 1/B + 1/C, namun perhatikan pihak yang berhenti di tengah jalan.",
-      "clue2": "Tulis syarat mutlak/variabel kunci di Scratchpad lalu eliminasi opsi yang melanggar 1 syarat saja."
+      "clue2": "Tulis syarat mutlak/variabel kunci di kertas buram lalu eliminasi opsi yang melanggar 1 syarat saja."
     },
     {
       "id": "mit26-tiu-ds-115",
       "subtest": "TIU",
-      "hint": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
-      "clue1": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "hint": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "clue1": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
       "clue2": "Bandingkan langsung menggunakan penyederhanaan faktor/rasio tanpa menghitung angka besar mentah-mentah.",
       "stemHtml": "<p class=\"font-medium\">Sebuah panti asuhan memiliki persediaan beras sebanyak Q kilogram yang cukup untuk memenuhi kebutuhan 150 anak selama 20 hari. Karena adanya musibah banjir, sebanyak 20% dari total persediaan beras tersebut membusuk dan tidak dapat dikonsumsi. Pada saat yang sama, jumlah anak di panti tersebut berkurang sebanyak 75% karena telah dijemput oleh kerabatnya. Berapa hari sisa beras yang ada dapat digunakan hingga habis?</p>",
       "options": [
@@ -292,8 +292,8 @@ window.CURATED_BANKS = {
     {
       "id": "mit26-tiu-ds-124",
       "subtest": "TIU",
-      "hint": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
-      "clue1": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "hint": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "clue1": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
       "clue2": "Bandingkan langsung menggunakan penyederhanaan faktor/rasio tanpa menghitung angka besar mentah-mentah.",
       "stemHtml": "<p class=\"font-medium\">Tidak ada produk skincare yang mengandung merkuri yang aman digunakan setiap hari. Beberapa krim pemutih wajah merupakan produk yang aman digunakan setiap hari.<br>Kesimpulan yang paling tepat adalah</p>",
       "options": [
@@ -310,8 +310,8 @@ window.CURATED_BANKS = {
     {
       "id": "mit26-tiu-ds-127",
       "subtest": "TIU",
-      "hint": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
-      "clue1": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "hint": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "clue1": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
       "clue2": "Bandingkan langsung menggunakan penyederhanaan faktor/rasio tanpa menghitung angka besar mentah-mentah.",
       "stemHtml": "<p class=\"font-medium\">Di sebuah bazar sekolah, terdapat dua jenis kupon belanja<br>X<br>Y<br>Kupon A bernilai Rp 5.000 per lembar<br>Jumlah kupon B adalah 3 kali jumlah kupon A, dengan nilai Rp 10.000 per lembar<br>Pada akhir acara diketahui terdapat 18 kupon A yang digunakan pengunjung.<br>Jika setiap stan penukaran hanya mampun melayani penukaran kupon dengan total nilai maksimal Rp 90.000, berapa minimal jumlah stan penukaran yang diperlukan untuk melayani semua kupon tersebut?</p>",
       "options": [
@@ -328,8 +328,8 @@ window.CURATED_BANKS = {
     {
       "id": "mit26-tiu-ds-128",
       "subtest": "TIU",
-      "hint": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
-      "clue1": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "hint": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "clue1": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
       "clue2": "Bandingkan langsung menggunakan penyederhanaan faktor/rasio tanpa menghitung angka besar mentah-mentah.",
       "stemHtml": "<p class=\"font-medium\">Sebuah toko menjual kue kering dengan harga Rp 7.500 per kotak. Pada hari tertentu, toko tersebut memberikan diskon Rp 15.000 untuk setiap pembelian yang total harganya melebihi Rp 180.000. Diketahui setelah mendapatkan diskon tersebut, seorang pembeli membayar Rp 172.500. Berapakah jumlah kotak kue kering yang dibeli pembeli tersebut?</p>",
       "options": [
@@ -346,8 +346,8 @@ window.CURATED_BANKS = {
     {
       "id": "mit26-tiu-ds-129",
       "subtest": "TIU",
-      "hint": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
-      "clue1": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "hint": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "clue1": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
       "clue2": "Bandingkan langsung menggunakan penyederhanaan faktor/rasio tanpa menghitung angka besar mentah-mentah.",
       "stemHtml": "<p class=\"font-medium\">Dalam suatu rangkaian proses seleksi proyek penelitian, terdapat aturan mengenai urutan beberapa tahap kegiatan. Analisis Data (A) dilakukan setelah Pengumpulan Data (P). Diskusi Tim (D) dilaksanakan setelah Analisis Data (A) tetapi sebelum Evaluasi Hasil (E). Evaluasi Hasil (E) hanya dapat dilakukan setelah Diskusi Tim (D) selesai. Sementara itu, Revisi Laporan (R) hanya dilakukan setelah Evaluasi Hasil (E) apabila masih ditemukan kekurangan.<br>Berdasarkan ketentuan tersebut, urutan tahapan yang mungkin terjadi adalah ....</p>",
       "options": [
@@ -364,8 +364,8 @@ window.CURATED_BANKS = {
     {
       "id": "mit26-tiu-ds-277",
       "subtest": "TIU",
-      "hint": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
-      "clue1": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "hint": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "clue1": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
       "clue2": "Bandingkan langsung menggunakan penyederhanaan faktor/rasio tanpa menghitung angka besar mentah-mentah.",
       "stemHtml": "<p class=\"font-medium\">Sebuah proyek perumahan direncanakan selesai dalam waktu 42 hari jika dikerjakan oleh 54 pekerja. Pada hari ke-25, pekerjaan dihentikan selama 6 hari. Berapa tambahan pekerja yang dibutuhkan agar pembangunan perumahan selesai tepat waktu?</p>",
       "options": [
@@ -382,8 +382,8 @@ window.CURATED_BANKS = {
     {
       "id": "mit26-tiu-ds-278",
       "subtest": "TIU",
-      "hint": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
-      "clue1": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "hint": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "clue1": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
       "clue2": "Bandingkan langsung menggunakan penyederhanaan faktor/rasio tanpa menghitung angka besar mentah-mentah.",
       "stemHtml": "<p class=\"font-medium\">Sebuah kamera disewakan dengan harga Rp135.000,00/hari. Jika Arnold membayar Rp810.000,00, berapa lama ia menyewa kamera tersebut?</p>",
       "options": [
@@ -400,8 +400,8 @@ window.CURATED_BANKS = {
     {
       "id": "mit26-tiu-ds-279",
       "subtest": "TIU",
-      "hint": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
-      "clue1": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "hint": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "clue1": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
       "clue2": "Bandingkan langsung menggunakan penyederhanaan faktor/rasio tanpa menghitung angka besar mentah-mentah.",
       "stemHtml": "<p class=\"font-medium\">Sebuah proyek pembangunan ruko dapat diselesaikan dalam waktu 36 hari jika dikerjakan 50 orang dengan beban kerja yang sama setiap hari. Setelah 12 hari bekerja, jumlah pekerja bertambah 50% dari jumlah semula. Dengan tambahan pekerja ini, berapa hari yang dibutuhkan untuk menyelesaikan sisa pekerjaan tersebut jika dibandingkan dengan rencana awal?</p>",
       "options": [
@@ -418,8 +418,8 @@ window.CURATED_BANKS = {
     {
       "id": "mit26-tiu-ds-299",
       "subtest": "TIU",
-      "hint": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
-      "clue1": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "hint": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "clue1": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
       "clue2": "Bandingkan langsung menggunakan penyederhanaan faktor/rasio tanpa menghitung angka besar mentah-mentah.",
       "stemHtml": "<p class=\"font-medium\">Seorang penjual es krim keliling mengikuti program insentif dari distributor. Dalam program tersebut, penjual akan mendapatkan bonus Rp1.000,00 per bungkus jika berhasil menjual minimal 40 bungkus dalam sehari. Namun, jika penjualan dalam sehari kurang dari 40 bungkus, penghasilannya akan dikenakan potongan sebesar Rp10.000,00.<br><br>Dalam seminggu (7 hari), penjual tersebut melaporkan hasil penjualannya sebagai berikut:<br><br>| Waktu | Hasil Penjualan |<br>| --- | --- |<br>| Hari pertama | 45 bungkus |<br>| Hari kedua | 36 bungkus |<br>| Hari ketiga | 50 bungkus |<br>| Hari keempat | 60 bungkus |<br>| Hari kelima | 30 bungkus |<br>| Hari keenam | 40 bungkus |<br>| Hari ketujuh | 35 bungkus |<br><br>Berapa total uang yang diterima penjual tersebut setelah perhitungan bonus dan potongan?</p>",
       "options": [
@@ -436,8 +436,8 @@ window.CURATED_BANKS = {
     {
       "id": "mit26-tiu-ds-307",
       "subtest": "TIU",
-      "hint": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
-      "clue1": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "hint": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "clue1": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
       "clue2": "Bandingkan langsung menggunakan penyederhanaan faktor/rasio tanpa menghitung angka besar mentah-mentah.",
       "stemHtml": "<p class=\"font-medium\">Hari ini cerah. Jika semua pakaian kering, maka lemari penuh. Jika hari cerah, maka semua pakaian kering.</p>",
       "options": [
@@ -454,8 +454,8 @@ window.CURATED_BANKS = {
     {
       "id": "mit26-tiu-ds-309",
       "subtest": "TIU",
-      "hint": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
-      "clue1": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "hint": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "clue1": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
       "clue2": "Bandingkan langsung menggunakan penyederhanaan faktor/rasio tanpa menghitung angka besar mentah-mentah.",
       "stemHtml": "<p class=\"font-medium\">Terdapat 12 ekor bebek menghabiskan stok pakan selama 48 hari, kemudian berkurang 3 ekor bebek, maka stok pakan tersebut habis dalam berapa hari?</p>",
       "options": [
@@ -472,8 +472,8 @@ window.CURATED_BANKS = {
     {
       "id": "mit26-tiu-ds-310",
       "subtest": "TIU",
-      "hint": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
-      "clue1": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "hint": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "clue1": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
       "clue2": "Bandingkan langsung menggunakan penyederhanaan faktor/rasio tanpa menghitung angka besar mentah-mentah.",
       "stemHtml": "<p class=\"font-medium\">Pembangunan sebuah gedung bertingkat ditargetkan selesai dalam waktu 54 hari dengan total pekerja 35 orang. Setelah dikerjakan 30 hari pekerjaan dihentikan selama 14 hari. Berapa banyak tambahan pekerja agar rumah selesai sesuai target?</p>",
       "options": [
@@ -490,8 +490,8 @@ window.CURATED_BANKS = {
     {
       "id": "mit26-tiu-ds-314",
       "subtest": "TIU",
-      "hint": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
-      "clue1": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "hint": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "clue1": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
       "clue2": "Bandingkan langsung menggunakan penyederhanaan faktor/rasio tanpa menghitung angka besar mentah-mentah.",
       "stemHtml": "<p class=\"font-medium\">Sebuah proyek direncanakan dapat diselesaikan oleh 70 pekerja dalam waktu 24 hari. Tepat sebelum pengerjaan, sebanyak 22 pekerja dipindahkan ke proyek lain, sehingga jumlah pekerja berkurang. Berapa total waktu yang dibutuhkan untuk menyelesaikan proyek hingga selesai?</p>",
       "options": [
@@ -508,8 +508,8 @@ window.CURATED_BANKS = {
     {
       "id": "mitja-tiu-ds-326",
       "subtest": "TIU",
-      "hint": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
-      "clue1": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "hint": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "clue1": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
       "clue2": "Bandingkan langsung menggunakan penyederhanaan faktor/rasio tanpa menghitung angka besar mentah-mentah.",
       "stemHtml": "<p class=\"font-medium\">Sebuah baju berharga Rp250.000 mendapat diskon 20%, kemudian pembeli mendapat potongan tambahan 10% dari harga setelah diskon pertama. Berapa harga yang dibayar?</p>",
       "options": [
@@ -526,8 +526,8 @@ window.CURATED_BANKS = {
     {
       "id": "mitja-tiu-ds-327",
       "subtest": "TIU",
-      "hint": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
-      "clue1": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "hint": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "clue1": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
       "clue2": "Bandingkan langsung menggunakan penyederhanaan faktor/rasio tanpa menghitung angka besar mentah-mentah.",
       "stemHtml": "<p class=\"font-medium\">Sebuah kendaraan menempuh jarak 180 km dalam waktu 2 jam 30 menit. Berapa kecepatan rata-ratanya?</p>",
       "options": [
@@ -544,8 +544,8 @@ window.CURATED_BANKS = {
     {
       "id": "mitja-tiu-ds-328",
       "subtest": "TIU",
-      "hint": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
-      "clue1": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "hint": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "clue1": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
       "clue2": "Bandingkan langsung menggunakan penyederhanaan faktor/rasio tanpa menghitung angka besar mentah-mentah.",
       "stemHtml": "<p class=\"font-medium\">Suatu pekerjaan dapat diselesaikan 6 orang dalam 12 hari. Jika dikerjakan 9 orang dengan kecepatan kerja sama, pekerjaan selesai dalam...</p>",
       "options": [
@@ -562,8 +562,8 @@ window.CURATED_BANKS = {
     {
       "id": "mitja-tiu-ds-329",
       "subtest": "TIU",
-      "hint": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
-      "clue1": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "hint": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "clue1": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
       "clue2": "Bandingkan langsung menggunakan penyederhanaan faktor/rasio tanpa menghitung angka besar mentah-mentah.",
       "stemHtml": "<p class=\"font-medium\">Nilai rata-rata lima siswa adalah 72. Jika seorang siswa dengan nilai 84 bergabung, berapa rata-rata keenam siswa tersebut?</p>",
       "options": [
@@ -580,8 +580,8 @@ window.CURATED_BANKS = {
     {
       "id": "mitja-tiu-ds-330",
       "subtest": "TIU",
-      "hint": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
-      "clue1": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "hint": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "clue1": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
       "clue2": "Bandingkan langsung menggunakan penyederhanaan faktor/rasio tanpa menghitung angka besar mentah-mentah.",
       "stemHtml": "<p class=\"font-medium\">Perbandingan uang Ani dan Budi adalah 3 : 5. Jika selisih uang mereka Rp40.000, berapa jumlah uang keduanya?</p>",
       "options": [
@@ -598,8 +598,8 @@ window.CURATED_BANKS = {
     {
       "id": "mitja-tiu-ds-331",
       "subtest": "TIU",
-      "hint": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
-      "clue1": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "hint": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "clue1": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
       "clue2": "Bandingkan langsung menggunakan penyederhanaan faktor/rasio tanpa menghitung angka besar mentah-mentah.",
       "stemHtml": "<p class=\"font-medium\">Bandingkan kedua nilai berikut.<br>P = rata-rata dari 4, 6, 8, dan 10<br>Q = median dari 3, 5, 9, 11, dan 13</p>",
       "options": [
@@ -616,8 +616,8 @@ window.CURATED_BANKS = {
     {
       "id": "mitja-tiu-ds-335",
       "subtest": "TIU",
-      "hint": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
-      "clue1": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "hint": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "clue1": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
       "clue2": "Bandingkan langsung menggunakan penyederhanaan faktor/rasio tanpa menghitung angka besar mentah-mentah.",
       "stemHtml": "<p class=\"font-medium\">Sebuah instansi membeli 45 unit komputer seharga Rp6.000.000 per unit dan mendapat potongan 12%. Berapa total yang dibayarkan?</p>",
       "options": [
@@ -634,8 +634,8 @@ window.CURATED_BANKS = {
     {
       "id": "mitja-tiu-ds-336",
       "subtest": "TIU",
-      "hint": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
-      "clue1": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "hint": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "clue1": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
       "clue2": "Bandingkan langsung menggunakan penyederhanaan faktor/rasio tanpa menghitung angka besar mentah-mentah.",
       "stemHtml": "<p class=\"font-medium\">Seorang pegawai berangkat pukul 06.30 dengan kecepatan rata-rata 40 km/jam dan tiba pukul 08.00. Berapa jarak yang ditempuh?</p>",
       "options": [
@@ -652,8 +652,8 @@ window.CURATED_BANKS = {
     {
       "id": "mitja-tiu-ds-337",
       "subtest": "TIU",
-      "hint": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
-      "clue1": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "hint": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "clue1": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
       "clue2": "Bandingkan langsung menggunakan penyederhanaan faktor/rasio tanpa menghitung angka besar mentah-mentah.",
       "stemHtml": "<p class=\"font-medium\">Perbandingan jumlah pegawai laki-laki dan perempuan di sebuah kantor adalah 7 : 5. Jika jumlah seluruh pegawai 144 orang, berapa jumlah pegawai perempuan?</p>",
       "options": [
@@ -670,8 +670,8 @@ window.CURATED_BANKS = {
     {
       "id": "mitja-tiu-ds-338",
       "subtest": "TIU",
-      "hint": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
-      "clue1": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "hint": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "clue1": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
       "clue2": "Bandingkan langsung menggunakan penyederhanaan faktor/rasio tanpa menghitung angka besar mentah-mentah.",
       "stemHtml": "<p class=\"font-medium\">Sebuah pekerjaan diselesaikan A dalam 10 hari dan oleh B dalam 15 hari. Jika keduanya bekerja bersama, pekerjaan selesai dalam...</p>",
       "options": [
@@ -688,8 +688,8 @@ window.CURATED_BANKS = {
     {
       "id": "mitja-tiu-ds-339",
       "subtest": "TIU",
-      "hint": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
-      "clue1": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "hint": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "clue1": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
       "clue2": "Bandingkan langsung menggunakan penyederhanaan faktor/rasio tanpa menghitung angka besar mentah-mentah.",
       "stemHtml": "<p class=\"font-medium\">Nilai rata-rata ujian 30 siswa adalah 78. Setelah nilai seorang siswa diperbaiki dari 60 menjadi 90, berapa rata-rata yang baru?</p>",
       "options": [
@@ -706,8 +706,8 @@ window.CURATED_BANKS = {
     {
       "id": "mitja-tiu-ds-340",
       "subtest": "TIU",
-      "hint": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
-      "clue1": "Ubah teks ke bentuk variabel/rasio di Scratchpad, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "hint": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
+      "clue1": "Ubah teks ke bentuk variabel/rasio di kertas buram, lalu cek apakah ada kasus batas (nol, negatif, atau pecahan).",
       "clue2": "Bandingkan langsung menggunakan penyederhanaan faktor/rasio tanpa menghitung angka besar mentah-mentah.",
       "stemHtml": "<p class=\"font-medium\">Bandingkan kedua nilai berikut.<br>P = keliling persegi dengan sisi 9 cm<br>Q = keliling persegi panjang berukuran 12 cm x 6 cm</p>",
       "options": [
@@ -739,7 +739,7 @@ window.CURATED_BANKS = {
       "trick": "Premis 1 (A → B) ekuivalen dengan \"Tidak ada A yang bukan B\" → Tidak ada auditor pemerintah yang tidak mengikuti pelatihan kode etik! Irisan \"konsultan swasta\" di lingkaran B bisa seluruhnya berada di luar A (sehingga opsi A dan B salah), dan kita tidak tahu apakah ada peserta dari luar A∪C (opsi D salah).",
       "trap": "Jebakan paling mematikan di FR TIU: peserta secara refleks memilih \"Sebagian auditor berasal dari konsultan swasta\" tanpa menggambar diagram Venn!",
       "clue1": "Jebakan Diagram Himpunan BKN (FR 2024–2026): \"Semua A adalah B\" + \"Sebagian B adalah C\" TIDAK menjamin ada irisan antara A dan C!",
-      "clue2": "Tulis syarat mutlak/variabel kunci di Scratchpad lalu eliminasi opsi yang melanggar 1 syarat saja."
+      "clue2": "Tulis syarat mutlak/variabel kunci di kertas buram lalu eliminasi opsi yang melanggar 1 syarat saja."
     },
     {
       "id": "ind-h2",
@@ -757,7 +757,7 @@ window.CURATED_BANKS = {
       "trick": "Ciri khas Penalaran Induktif 674/2026: memilih generalisasi proporsional (\"cenderung / diperkirakan mendekati\"). Opsi A & D gugur karena klaim mutlak (\"pasti / tanpa batas\"); Opsi B & E gugur karena jebakan korelasi ≠ kausalitas!",
       "trap": "Terkecoh opsi \"pasti 240\" (over-claim deduktif) atau opsi \"penambahan jam menyebabkan kenaikan\" (korelasi disangka sebab-akibat).",
       "clue1": "Penalaran Induktif 674/2026: Tolak kata mutlak (\"pasti\", \"selalu\") DAN tolak klaim sebab-akibat (\"menyebabkan\") jika data hanya menunjukkan korelasi!",
-      "clue2": "Tulis syarat mutlak/variabel kunci di Scratchpad lalu eliminasi opsi yang melanggar 1 syarat saja."
+      "clue2": "Tulis syarat mutlak/variabel kunci di kertas buram lalu eliminasi opsi yang melanggar 1 syarat saja."
     },
     {
       "id": "ind-h3",
@@ -775,7 +775,7 @@ window.CURATED_BANKS = {
       "trick": "Belanja modal dicairkan → kontraposisi Premis 2: dana transfer TIDAK ditunda (~Q). Fakta lain: inspektorat TIDAK memeriksa (~R). Maka ~Q ∧ ~R ≡ ~(Q ∨ R). Kontraposisi Premis 1: ~P → Laporan keuangan daerah TIDAK terlambat diserahkan!",
       "trap": "Bingung merangkai dua lapis kontraposisi sekaligus lalu menyerah memilih \"tidak dapat disimpulkan\".",
       "clue1": "Gunakan Hukum De Morgan pada 3 premis + kontraposisi: P → (Q ∨ R) setara dengan (~Q ∧ ~R) → ~P.",
-      "clue2": "Tulis syarat mutlak/variabel kunci di Scratchpad lalu eliminasi opsi yang melanggar 1 syarat saja."
+      "clue2": "Tulis syarat mutlak/variabel kunci di kertas buram lalu eliminasi opsi yang melanggar 1 syarat saja."
     },
     {
       "id": "ind-h4",
@@ -793,7 +793,7 @@ window.CURATED_BANKS = {
       "trick": "Karena D tepat di kanan E dan C di antara A & E, urutannya tidak mungkin E–C–A (kanan E bukan D), sehingga WAJIB membentuk 4-blok A–C–E–D! Hanya ada 2 susunan valid: (1) A–C–E–D–B (E di rak 3) dan (2) B–A–C–E–D (E di rak 4). Jadi satu-satunya yang PASTI BENAR di kedua susunan adalah: Berkas E berada pada rak 3 atau rak 4!",
       "trap": "Memilih opsi yang hanya benar pada satu susunan tanpa mengecek susunan alternatif lainnya.",
       "clue1": "FR Analitis Multi-Susunan: cari pernyataan yang PASTI BENAR pada SEMUA kemungkinan susunan valid (bukan yang hanya mungkin benar pada 1 susunan)!",
-      "clue2": "Tulis syarat mutlak/variabel kunci di Scratchpad lalu eliminasi opsi yang melanggar 1 syarat saja."
+      "clue2": "Tulis syarat mutlak/variabel kunci di kertas buram lalu eliminasi opsi yang melanggar 1 syarat saja."
     },
     {
       "id": "ind-h5",
@@ -811,7 +811,7 @@ window.CURATED_BANKS = {
       "trick": "Lonjakan 48% laporan bisa disebabkan perubahan metode/kemudahan pelaporan (reporting bias), bukan turunnya kepatuhan petugas! Kenaikan pengunjung 10% terlalu kecil untuk menjelaskan lonjakan 48%.",
       "trap": "Terkecoh opsi kecepatan penyelesaian atau kenaikan pengunjung 10%.",
       "clue1": "Penalaran Induktif Memperlemah Argumen: cari penjelasan alternatif (variabel pengganggu) yang memutus lompatan \"laporan naik = kinerja turun\".",
-      "clue2": "Tulis syarat mutlak/variabel kunci di Scratchpad lalu eliminasi opsi yang melanggar 1 syarat saja."
+      "clue2": "Tulis syarat mutlak/variabel kunci di kertas buram lalu eliminasi opsi yang melanggar 1 syarat saja."
     },
     {
       "id": "ind-h6",
@@ -829,7 +829,7 @@ window.CURATED_BANKS = {
       "trick": "Argumen melompat dari korelasi ke kausalitas. Asumsi jembatan wajibnya: error log memang penyebab peningkatan performa (bukan sekadar selection bias).",
       "trap": "Memilih opsi \"tidak ada yang lulus tanpa error log\" (kontradiktif dengan 18% lainnya).",
       "clue1": "Asumsi Tersembunyi (Hidden Assumption): jembatan kausal yang WAJIB benar agar data korelasi melahirkan kesimpulan rekomendasi.",
-      "clue2": "Tulis syarat mutlak/variabel kunci di Scratchpad lalu eliminasi opsi yang melanggar 1 syarat saja."
+      "clue2": "Tulis syarat mutlak/variabel kunci di kertas buram lalu eliminasi opsi yang melanggar 1 syarat saja."
     },
     {
       "id": "ind-h7",
@@ -847,7 +847,7 @@ window.CURATED_BANKS = {
       "trick": "P=jam 6, S=jam 12. Kanan P(6) menghadap pusat = jam 4 (Q). Berhadapan Q(4) = jam 10 (T). Di antara S(12) & Q(4) = jam 2 (U). Sisa jam 8 = R. Setelah R(8) bertukar dengan U(2), R berada di jam 2. Menghadap pusat dari jam 12 (S), sebelah kiri S adalah jam 2 → R!",
       "trap": "Tertukar arah kiri-kanan saat duduk menghadap pusat meja bundar.",
       "clue1": "Gambar jam 6 kursi (12, 2, 4, 6, 8, 10) menghadap pusat meja! Berdiri di jam 12 menghadap pusat → kirimu jam 2, kananmu jam 10.",
-      "clue2": "Tulis syarat mutlak/variabel kunci di Scratchpad lalu eliminasi opsi yang melanggar 1 syarat saja."
+      "clue2": "Tulis syarat mutlak/variabel kunci di kertas buram lalu eliminasi opsi yang melanggar 1 syarat saja."
     },
     {
       "id": "ind-h8",
@@ -865,7 +865,7 @@ window.CURATED_BANKS = {
       "trick": "Survivorship / Selection Bias: responden yang gagal login atau menyerah karena aplikasi error tidak pernah sampai ke layar akhir → sampel tidak representatif!",
       "trap": "Terkecoh opsi tidak membandingkan dengan provinsi lain atau opsi belum 100%.",
       "clue1": "Evaluasi kualitas sampel (Penalaran Induktif 674/2026): identifikasi bias seleksi sampel sebelum menerima generalisasi!",
-      "clue2": "Tulis syarat mutlak/variabel kunci di Scratchpad lalu eliminasi opsi yang melanggar 1 syarat saja."
+      "clue2": "Tulis syarat mutlak/variabel kunci di kertas buram lalu eliminasi opsi yang melanggar 1 syarat saja."
     },
     {
       "id": "ind-h9",
@@ -883,7 +883,7 @@ window.CURATED_BANKS = {
       "trick": "Rumus wajib: (P → X) ≡ (~P ∨ X). Jadi \"Tidak meraih WTP, ATAU (pengendalian internal memadai dan kepatuhan terjaga)\". Opsi C adalah Inverse Error (~P → ~X)!",
       "trap": "Sangat banyak peserta tertipu memilih Inverse Error (C) karena terdengar paling logis secara bahasa sehari-hari.",
       "clue1": "Ekuivalensi implikasi: P → (Q ∧ R) setara dengan ~P ∨ (Q ∧ R). Waspadai jebakan Converse & Inverse!",
-      "clue2": "Tulis syarat mutlak/variabel kunci di Scratchpad lalu eliminasi opsi yang melanggar 1 syarat saja."
+      "clue2": "Tulis syarat mutlak/variabel kunci di kertas buram lalu eliminasi opsi yang melanggar 1 syarat saja."
     },
     {
       "id": "ind-h10",
@@ -901,7 +901,7 @@ window.CURATED_BANKS = {
       "trick": "Kelompok kontrol setara pada dataset uji identik mengisolasi efek pelatihan terhadap kemampuan deteksi anomali secara langsung.",
       "trap": "Memilih penurunan waktu 15% (lebih cepat ≠ lebih tajam mendeteksi anomali) atau nilai ujian teori.",
       "clue1": "Penguat argumen kausal terbaik selalu menghadirkan kelompok pembanding (control group) yang setara pada kondisi uji identik.",
-      "clue2": "Tulis syarat mutlak/variabel kunci di Scratchpad lalu eliminasi opsi yang melanggar 1 syarat saja."
+      "clue2": "Tulis syarat mutlak/variabel kunci di kertas buram lalu eliminasi opsi yang melanggar 1 syarat saja."
     },
     {
       "id": "ind-af11",
@@ -919,7 +919,7 @@ window.CURATED_BANKS = {
       "trick": "Pola HOTS BKN: Argumen 1 hati-hati ('berpotensi mendorong sebagian') → TEPAT. Argumen 2 memakai kata ekstrem 'seluruh... dipastikan' padahal angka turun 22% ≠ naik 18% dan ada moda lain → TIDAK TEPAT.",
       "trap": "Menganggap kedua argumen benar karena sama-sama membahas perpindahan dari mobil ke bus kota.",
       "clue1": "Pola HOTS BKN: Evaluasi ketepatan Argumen 1 dan Argumen 2 secara terpisah berdasarkan data wacana, bukan asumsi pribadi!",
-      "clue2": "Tulis syarat mutlak/variabel kunci di Scratchpad lalu eliminasi opsi yang melanggar 1 syarat saja."
+      "clue2": "Tulis syarat mutlak/variabel kunci di kertas buram lalu eliminasi opsi yang melanggar 1 syarat saja."
     },
     {
       "id": "ind-af12",
@@ -937,7 +937,7 @@ window.CURATED_BANKS = {
       "trick": "Pola HOTS BKN: Fakta tentang nilai/konsentrasi belajar jam siang langsung menguji klaim Argumen 1 (dan memperlemahnya), namun tidak membahas biaya uang jajan orang tua sama sekali (tidak relevan ke Argumen 2).",
       "trap": "Mengira fakta negatif otomatis memperlemah kedua argumen sekaligus.",
       "clue1": "Pola HOTS BKN: Cari fakta baru yang secara spesifik MEMPERLEMAH Argumen 1 namun TIDAK menyentuh Argumen 2 (atau sebaliknya).",
-      "clue2": "Tulis syarat mutlak/variabel kunci di Scratchpad lalu eliminasi opsi yang melanggar 1 syarat saja."
+      "clue2": "Tulis syarat mutlak/variabel kunci di kertas buram lalu eliminasi opsi yang melanggar 1 syarat saja."
     },
     {
       "id": "ind-af13",
@@ -955,7 +955,7 @@ window.CURATED_BANKS = {
       "trick": "Pola HOTS BKN: Klaimnya adalah 'hadir seminar = bukti kesadaran meningkat'. Jika mayoritas hadir karena DIWAJIBKAN syarat izin usaha (bukan kesadaran sukarela), maka hubungan sebab-akibat pengamat langsung runtuh!",
       "trap": "Memilih opsi fasilitas aula/konsumsi yang hanya faktor pendukung, bukan pematah langsung klaim 'kesadaran'.",
       "clue1": "Induktif Memperlemah Pendapat: cari opsi yang mematahkan hubungan sebab-akibat di pernyataan utama!",
-      "clue2": "Tulis syarat mutlak/variabel kunci di Scratchpad lalu eliminasi opsi yang melanggar 1 syarat saja."
+      "clue2": "Tulis syarat mutlak/variabel kunci di kertas buram lalu eliminasi opsi yang melanggar 1 syarat saja."
     },
     {
       "id": "ind-af14",
@@ -973,7 +973,7 @@ window.CURATED_BANKS = {
       "trick": "Pola HOTS BKN: Total angka 1+2+...+9 = 45 → tiap kotak jumlahnya 45 ÷ 3 = 15! Karena Kotak A sudah berisi 1 dan 8 (jumlah 9), maka angka ketiga di Kotak A PASTI 15 − 9 = 6! (Trik 10 detik tanpa perlu memetakan Kotak B & C).",
       "trap": "Sibuk memetakan syarat Kotak B dan C terlebih dulu padahal syarat 'jumlah tiap kotak sama = 15' langsung mengunci Kotak A!",
       "clue1": "Pengelompokan Angka 1–9 ke 3 Kotak Bersyarat: masukkan angka yang syaratnya paling ketat terlebih dulu!",
-      "clue2": "Tulis syarat mutlak/variabel kunci di Scratchpad lalu eliminasi opsi yang melanggar 1 syarat saja."
+      "clue2": "Tulis syarat mutlak/variabel kunci di kertas buram lalu eliminasi opsi yang melanggar 1 syarat saja."
     },
     {
       "id": "ind-af15",
@@ -991,7 +991,7 @@ window.CURATED_BANKS = {
       "trick": "Pola HOTS BKN: Utara (kiri→kanan): [1:A, 2:C, 3:B, 4:D]. Selatan: E hadap A (slot 1), F hadap B (slot 3). Tersisa slot 2 dan 4 untuk G dan H. Karena H tidak di ujung (bukan slot 4), maka H di slot 2 (hadap C) dan G di slot 4 (hadap D)!",
       "trap": "Salah menaruh B di slot 2 atau keliru membaca arah kiri-kanan Baris Utara.",
       "clue1": "2 Baris Kursi 8 Orang Berhadapan: gambar 2×4 slot (Utara 1-2-3-4 dan Selatan 1-2-3-4) lalu pasang jangkar ujung!",
-      "clue2": "Tulis syarat mutlak/variabel kunci di Scratchpad lalu eliminasi opsi yang melanggar 1 syarat saja."
+      "clue2": "Tulis syarat mutlak/variabel kunci di kertas buram lalu eliminasi opsi yang melanggar 1 syarat saja."
     },
     {
       "id": "ind-af16",
@@ -1009,7 +1009,7 @@ window.CURATED_BANKS = {
       "trick": "Pola HOTS BKN: Hitung cepat Profit = Pendapatan − Total Biaya: Utara = 145−100 = 45; Selatan = 160−113 = 47; Timur = 138−88 = 50; Barat = 152−110 = 42. Urutan: Timur (50) > Selatan (47) > Utara (45) > Barat (42).",
       "trap": "Mengurutkan berdasarkan Pendapatan tertinggi (Selatan) tanpa mengurangi total biaya.",
       "clue1": "Tabel Profit 4 Cabang: hitung Profit = Pendapatan − (Biaya Operasional + Biaya Bahan) lalu urutkan terbesar!",
-      "clue2": "Tulis syarat mutlak/variabel kunci di Scratchpad lalu eliminasi opsi yang melanggar 1 syarat saja."
+      "clue2": "Tulis syarat mutlak/variabel kunci di kertas buram lalu eliminasi opsi yang melanggar 1 syarat saja."
     },
     {
       "id": "ind-af17",
@@ -1027,7 +1027,7 @@ window.CURATED_BANKS = {
       "trick": "Rantai logika: Sebagian auditor → forensik → ikut pelatihan → TIDAK dibebaskan ujian tahunan. Karena diawali kuantor 'Sebagian', simpulan sah wajib berkuantor 'Sebagian': Sebagian auditor lapangan tidak dibebaskan dari ujian tahunan.",
       "trap": "Tergoda menggeneralisasi menjadi 'Semua' atau 'Tidak ada auditor' padahal premis pertama hanya 'Sebagian'.",
       "clue1": "Gunakan diagram Venn cepat: 'Semua X bukan Y' berarti lingkaran X dan Y terpisah total.",
-      "clue2": "Tulis syarat mutlak/variabel kunci di Scratchpad lalu eliminasi opsi yang melanggar 1 syarat saja."
+      "clue2": "Tulis syarat mutlak/variabel kunci di kertas buram lalu eliminasi opsi yang melanggar 1 syarat saja."
     },
     {
       "id": "ind-af18",
@@ -1045,7 +1045,7 @@ window.CURATED_BANKS = {
       "trick": "Korelasi ≠ kausalitas (common cause fallacy): keduanya sama-sama dipicu faktor ketiga, yaitu curah hujan tinggi/cuaca buruk.",
       "trap": "Memilih kelemahan teknis data (sampel/persentase) padahal cacat utamanya adalah cacat kausalitas.",
       "clue1": "Waspadai kekeliruan logika (logical fallacy) 'korelasi dianggap kausalitas' atau 'faktor ketiga'!",
-      "clue2": "Tulis syarat mutlak/variabel kunci di Scratchpad lalu eliminasi opsi yang melanggar 1 syarat saja."
+      "clue2": "Tulis syarat mutlak/variabel kunci di kertas buram lalu eliminasi opsi yang melanggar 1 syarat saja."
     },
     {
       "id": "ind-af19",
@@ -1063,7 +1063,7 @@ window.CURATED_BANKS = {
       "trick": "Kunci: Rabu=M. Karena K=Jumat dan K tepat sebelum O → O=Sabtu. P setelah M & bukan Sabtu → P=Kamis! Tersisa Senin & Selasa untuk N dan L. Karena N lebih awal dari L → Senin=N, Selasa=L!",
       "trap": "Terbalik menempatkan N di Selasa dan L di Senin karena kurang teliti membaca 'N lebih awal daripada L'.",
       "clue1": "Analitis jadwal 6 hari (Senin–Sabtu): kunci posisi hari tetap terlebih dahulu, lalu pasang pasangan berurutan.",
-      "clue2": "Tulis syarat mutlak/variabel kunci di Scratchpad lalu eliminasi opsi yang melanggar 1 syarat saja."
+      "clue2": "Tulis syarat mutlak/variabel kunci di kertas buram lalu eliminasi opsi yang melanggar 1 syarat saja."
     },
     {
       "id": "ind-af20",
@@ -1081,7 +1081,7 @@ window.CURATED_BANKS = {
       "trick": "Modus Tollens + De Morgan: (A ∧ B) → ~C, dengan fakta C → menghasilkan ~(A ∧ B) ≡ ~A ∨ ~B ('tidak disahkan tepat waktu ATAU e-katalog tidak berjalan normal').",
       "trap": "Memilih kata hubung 'DAN' (opsi B) padahal negasi dari (A ∧ B) wajib menggunakan 'ATAU'.",
       "clue1": "Ingat ekuivalensi implikasi (p → q ≡ ~q → ~p) dan negasi (p → q) ≡ p ∧ ~q!",
-      "clue2": "Tulis syarat mutlak/variabel kunci di Scratchpad lalu eliminasi opsi yang melanggar 1 syarat saja."
+      "clue2": "Tulis syarat mutlak/variabel kunci di kertas buram lalu eliminasi opsi yang melanggar 1 syarat saja."
     },
     {
       "id": "ind-h21",
@@ -1099,7 +1099,7 @@ window.CURATED_BANKS = {
       "trick": "Rantai silogisme: Audit lolos (A) → Diluncurkan (B) → Antrean berkurang (C) → Lembur tidak ditambah (~D). Fakta: D (lembur ditambah). Dengan Modus Tollens berantai: D → ~C → ~B → ~A (Audit sistem keamanan tidak lolos)!",
       "trap": "Berhenti menarik kesimpulan di tengah rantai atau menambahkan penjelasan faktual yang tidak ada di premis.",
       "clue1": "Susun rantai implikasi dari awal sampai akhir, lalu tarik kontraposisinya dari fakta terakhir!",
-      "clue2": "Tulis syarat mutlak/variabel kunci di Scratchpad lalu eliminasi opsi yang melanggar 1 syarat saja."
+      "clue2": "Tulis syarat mutlak/variabel kunci di kertas buram lalu eliminasi opsi yang melanggar 1 syarat saja."
     },
     {
       "id": "ind-h22",
@@ -1117,7 +1117,7 @@ window.CURATED_BANKS = {
       "trick": "Kota X sudah ada T dan Kota Z sudah ada R. Karena maksimal 2 orang/kota, pasangan wajib bersama (P, Q) tidak mungkin masuk X atau Z (akan jadi 3 orang), sehingga {P, Q} PASTI di Kota Y (penuh 2 orang)! Tersisa S yang tidak boleh bersama R (Z) dan Y sudah penuh → S PASTI di Kota X bersama T!",
       "trap": "Tidak langsung menyadari batas maksimal 2 orang/kota otomatis mengunci pasangan (P, Q) ke Kota Y.",
       "clue1": "Analitis distribusi 5 pegawai ke 3 kota (maks 2 orang/kota): kunci pasangan wajib bersama (P & Q) dulu untuk melihat kota mana yang tersisa kosong!",
-      "clue2": "Tulis syarat mutlak/variabel kunci di Scratchpad lalu eliminasi opsi yang melanggar 1 syarat saja."
+      "clue2": "Tulis syarat mutlak/variabel kunci di kertas buram lalu eliminasi opsi yang melanggar 1 syarat saja."
     },
     {
       "id": "ind-h23",
@@ -1135,7 +1135,7 @@ window.CURATED_BANKS = {
       "trick": "Asumsi tersembunyi menghubungkan bukti (berhasil di persimpangan utama) ke kesimpulan (akan berhasil di jalan perumahan): karakteristik pelanggaran di kedua lokasi harus sebanding agar instrumen yang sama bekerja efektif.",
       "trap": "Memilih opsi biaya/anggaran (B) yang tidak menjamin keberhasilan penurunan angka pelanggaran.",
       "clue1": "Cari asumsi tersembunyi (hidden assumption): syarat tak terucap yang WAJIB benar agar kesimpulan kebijakan itu masuk akal!",
-      "clue2": "Tulis syarat mutlak/variabel kunci di Scratchpad lalu eliminasi opsi yang melanggar 1 syarat saja."
+      "clue2": "Tulis syarat mutlak/variabel kunci di kertas buram lalu eliminasi opsi yang melanggar 1 syarat saja."
     },
     {
       "id": "ind-h24",
@@ -1153,7 +1153,7 @@ window.CURATED_BANKS = {
       "trick": "Hitung Biaya/Dokumen (dalam ribu rupiah): A = 45.000/150 = 300 rb; B = 56.000/200 = 280 rb; C = 39.000/120 = 325 rb; D = 64.000/250 = 256 rb! Biaya per dokumen terendah = Unit D (256 ribu/dokumen).",
       "trap": "Langsung memilih Unit C karena total biaya operasionalnya paling kecil (39 juta), padahal output-nya juga kecil.",
       "clue1": "Hati-hati! Pertanyaan menanyakan EFISIENSI (Biaya per Dokumen = Total Biaya ÷ Jumlah Dokumen), bukan biaya terkecil atau jumlah dokumen terbanyak!",
-      "clue2": "Tulis syarat mutlak/variabel kunci di Scratchpad lalu eliminasi opsi yang melanggar 1 syarat saja."
+      "clue2": "Tulis syarat mutlak/variabel kunci di kertas buram lalu eliminasi opsi yang melanggar 1 syarat saja."
     },
     {
       "id": "ind-h25",
@@ -1171,7 +1171,7 @@ window.CURATED_BANKS = {
       "trick": "Negasi dari ∀x (P(x) → Q(x)) adalah ∃x (P(x) ∧ ~Q(x)): 'Ada peserta yang lulus ujian tertulis DAN pengalaman kerjanya tidak di atas 3 tahun' (bisa ≤ 3 tahun).",
       "trap": "Mengubah 'Tidak benar bahwa semua...' menjadi 'Semua... tidak...' (opsi B/C) yang terlalu ekstrem.",
       "clue1": "Ingat hukum negasi kuantor: ingkaran dari 'Semua X adalah Y' adalah 'Ada/Beberapa X bukan Y' (BUKAN 'Semua X bukan Y')!",
-      "clue2": "Tulis syarat mutlak/variabel kunci di Scratchpad lalu eliminasi opsi yang melanggar 1 syarat saja."
+      "clue2": "Tulis syarat mutlak/variabel kunci di kertas buram lalu eliminasi opsi yang melanggar 1 syarat saja."
     },
     {
       "id": "mit26-tiu-induktif-110",

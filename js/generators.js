@@ -1563,7 +1563,7 @@ const LETTERS = ['A', 'B', 'C', 'D', 'E'];
             stemHtml: `<p class="font-medium">Dari angka <strong>1 sampai 8</strong> akan dimasukkan ke dalam 3 kotak dengan aturan: <strong>Kotak A</strong> berisi angka 2 dan dua angka ganjil. <strong>Kotak B</strong> berisi angka 4, 6, serta satu angka ganjil terbesar. <strong>Kotak C</strong> <em>hanya</em> berisi angka terkecil dan angka genap terbesar. Manakah pilihan yang seluruhnya berada dalam <strong>satu kotak yang sama</strong>?</p>`,
             options: opts,
             answer: opts.indexOf(ans),
-            trick: "Tulis di Scratchpad: Semesta {1,2,3,4,5,6,7,8}. Kotak C (HANYA 2 angka) = {1, 8}. Kotak B = {4, 6, 7} (ganjil terbesar = 7). Sisa angka {2, 3, 5} = Kotak A! Jadi anggota satu kotak adalah 2, 3, 5.",
+            trick: "Tulis di kertas buram: Semesta {1,2,3,4,5,6,7,8}. Kotak C (HANYA 2 angka) = {1, 8}. Kotak B = {4, 6, 7} (ganjil terbesar = 7). Sisa angka {2, 3, 5} = Kotak A! Jadi anggota satu kotak adalah 2, 3, 5.",
             trap: 'Memilih 1, 7, 8 karena terlewat kata "hanya" di Kotak C (jebakan persis di TO Al Faiz No. 55!).'
           };
         } else {
@@ -1642,9 +1642,9 @@ const LETTERS = ['A', 'B', 'C', 'D', 'E'];
         return {
           id: "gen-ana-ord-" + Date.now() + "-" + idx + "-" + randInt(10, 99),
           subtest: "TIU",
-          clue1: "Buat 5 slot kosong [1][2][3][4][5] di Scratchpad lalu kunci posisi mutlak terlebih dahulu (ujung pertama & ujung terakhir).",
+          clue1: "Buat 5 slot kosong [1][2][3][4][5] di kertas buram lalu kunci posisi mutlak terlebih dahulu (ujung pertama & ujung terakhir).",
           clue2: `Kunci ${p1} di [1] dan ${p5} di [5], lalu masukkan blok berdekatan (${p2} tepat sebelum ${p3}) sehingga posisi ${p4} langsung terkunci!`,
-          hint: "Gambar 5 kotak [1]-[2]-[3]-[4]-[5] di Scratchpad dan isi syarat paling mutlak dulu.",
+          hint: "Gambar 5 kotak [1]-[2]-[3]-[4]-[5] di kertas buram dan isi syarat paling mutlak dulu.",
           stemHtml: `<p class="font-medium">Lima peserta — <strong>${shuffle(ppl).join(", ")}</strong> — akan tampil berurutan dari urutan ke-1 sampai ke-5 dengan syarat: (1) <strong>${p1}</strong> tampil pertama; (2) <strong>${p5}</strong> tampil paling akhir; (3) <strong>${p2}</strong> tampil tepat sebelum <strong>${p3}</strong>; dan (4) <strong>${p4}</strong> tampil setelah <strong>${p3}</strong>. Siapakah yang tampil pada urutan <strong>${posWord}</strong>?</p>`,
           options: opts,
           answer: opts.indexOf(ans),
@@ -1929,7 +1929,7 @@ const LETTERS = ['A', 'B', 'C', 'D', 'E'];
     // Ensure every procedural question also exposes clue1 & clue2
     function enrichProceduralClues(q) {
       if (!q.clue1) q.clue1 = q.hint || "Scan pola hubungan angka/gambar di 5 detik pertama sebelum menghitung.";
-      if (!q.clue2) q.clue2 = "Tulis langkah awal di Scratchpad lalu eliminasi opsi yang jelas menyimpang (cek satuan / tanda / 1 elemen kunci).";
+      if (!q.clue2) q.clue2 = "Tulis langkah awal di kertas buram lalu eliminasi opsi yang jelas menyimpang (cek satuan / tanda / 1 elemen kunci).";
       return q;
     }
 
