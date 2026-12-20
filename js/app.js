@@ -92,8 +92,8 @@
     {
       id: 'tiu-ds', subtest: 'TIU',
       title: 'Kecukupan Data & Perbandingan',
-      desc: 'Bandingkan 2–3 nilai dan uji jebakan angka nol, negatif, serta pecahan.',
-      targetSec: 55, infinite: true, countLabel: 'Acak + 40 soal kurasi',
+      desc: 'Kecukupan data 5 opsi baku & perbandingan 2–3 nilai dengan jebakan nol, negatif, serta pecahan.',
+      targetSec: 55, infinite: true, countLabel: 'Acak + 35 soal HOTS',
       buildSet: (n) => buildHybridDSSet(n)
     },
     {
@@ -106,8 +106,8 @@
     {
       id: 'tiu-induktif', subtest: 'TIU',
       title: 'Silogisme & Penalaran Induktif',
-      desc: 'Menarik kesimpulan logis, menilai argumen, dan menyaring fakta pelemah.',
-      targetSec: 55, infinite: false, countLabel: '80 soal kurasi',
+      desc: 'Memperlemah/memperkuat argumen, generalisasi tren data, silogisme kontraposisi, & wacana analitis.',
+      targetSec: 55, infinite: false, countLabel: '45 soal HOTS',
       buildSet: (n) => drawUnseenCurated('tiu-induktif', n)
     },
     {
@@ -134,29 +134,29 @@
     {
       id: 'twk-eyd', subtest: 'TWK',
       title: 'Bahasa Indonesia & EYD V',
-      desc: 'Gagasan utama paragraf, kalimat efektif, tanda baca, dan kata baku.',
-      targetSec: 45, infinite: false, countLabel: '80 soal kurasi',
+      desc: 'Paragraf bernomor (1)–(5), gagasan utama vs penjelas, kalimat efektif, tanda koma, & kata baku.',
+      targetSec: 45, infinite: false, countLabel: '40 soal HOTS',
       buildSet: (n) => drawUnseenCurated('twk-eyd', n)
     },
     {
       id: 'twk-konsensus', subtest: 'TWK',
       title: 'Pilar Negara, Integritas & Bela Negara',
-      desc: 'Studi kasus HOTS Pancasila, UUD 1945, NKRI, integritas, dan bela negara.',
-      targetSec: 45, infinite: false, countLabel: '100 soal kurasi',
+      desc: 'Studi kasus HOTS Bhinneka Tunggal Ika, adu Sila, kombinasi 1–5, integritas mutlak, & bela negara.',
+      targetSec: 45, infinite: false, countLabel: '45 soal HOTS',
       buildSet: (n) => drawUnseenCurated('twk-konsensus', n)
     },
     {
       id: 'tkp-pelayanan', subtest: 'TKP',
       title: 'Pelayanan Publik & Jejaring Kerja',
-      desc: 'Latihan memilih respons skor 5 pada kasus loket, keluhan warga, dan tim.',
-      targetSec: 35, infinite: false, countLabel: '90 soal kurasi',
+      desc: 'Kasus singkat tanpa label aspek dengan 5 opsi setara — latih insting tajam Skor 5 vs Skor 4.',
+      targetSec: 35, infinite: false, countLabel: '40 soal HOTS',
       buildSet: (n) => drawUnseenCurated('tkp-pelayanan', n)
     },
     {
       id: 'tkp-tik', subtest: 'TKP',
       title: 'Adaptasi TIK, Profesional & Anti-Radikalisme',
-      desc: 'Keamanan digital/AI kantor, sosial budaya, profesionalisme, dan anti-radikalisme.',
-      targetSec: 35, infinite: false, countLabel: '90 soal kurasi',
+      desc: 'Kasus etika AI/keamanan digital, sosial budaya, profesionalisme, & anti-radikalisme tanpa label aspek.',
+      targetSec: 35, infinite: false, countLabel: '40 soal HOTS',
       buildSet: (n) => drawUnseenCurated('tkp-tik', n)
     }
   ];
@@ -939,12 +939,12 @@
           const pts = q.scores[i];
           if (i === bestIdx) {
             cls += ' is-correct';
-            tagHtml = `<span class="opt-tag">${isSel ? 'Pilihanmu · ' : ''}Skor ${pts}</span>`;
+            tagHtml = `<span class="opt-tag">${isSel ? 'Pilihanmu · ' : ''}Kunci +${pts} Poin</span>`;
           } else if (isSel) {
             cls += pts >= 4 ? ' is-selected' : ' is-wrong';
-            tagHtml = `<span class="opt-tag">Pilihanmu · Skor ${pts}</span>`;
+            tagHtml = `<span class="opt-tag">Pilihanmu (+${pts} Poin)</span>`;
           } else {
-            tagHtml = `<span class="opt-tag" style="background:var(--surface-muted);color:var(--ink-3);">Skor ${pts}</span>`;
+            tagHtml = `<span class="opt-tag" style="background:var(--surface-muted);color:var(--ink-3);">Bobot: +${pts} Poin</span>`;
           }
         } else {
           if (i === bestIdx) {

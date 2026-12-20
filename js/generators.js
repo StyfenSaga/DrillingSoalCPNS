@@ -23,12 +23,41 @@ const LETTERS = ['A', 'B', 'C', 'D', 'E'];
       return n.toLocaleString('id-ID');
     }
 
+    function remapOptionLetters(text, oldToNew) {
+      if (typeof text !== 'string' || !text) return text;
+      // Only remap explicit option references (never Kabupaten A / Kota B / Tim C)
+      return text
+        .replace(/\b(Opsi|opsi|Pilihan|pilihan|memilih|Memilih|Jawab:|jawab:|jawaban)\s+([A-E])(?=\b|[^A-Za-z])/g, (m, kw, ltr) => {
+          return kw + ' ' + (oldToNew[ltr] || ltr);
+        })
+        .replace(/\(([A-E])\)/g, (m, ltr) => '(' + (oldToNew[ltr] || ltr) + ')')
+        .replace(/\b(Opsi|opsi)\s+([A-E])([–-])([A-E])\b/g, (m, kw, l1, dash, l2) => {
+          return kw + ' ' + (oldToNew[l1] || l1) + dash + (oldToNew[l2] || l2);
+        });
+    }
+
     function shuffleQuestionOptions(q) {
+      // Jangan acak 5 opsi baku standar Kecukupan Data (A-E tetap baku seperti CAT BKN & Al Faiz)
+      if (Array.isArray(q.options) && typeof q.options[0] === 'string' && q.options[0].indexOf('Pernyataan (1) SAJA cukup') === 0) {
+        return { ...q };
+      }
       // Acak posisi opsi A-E agar kunci/Skor 5 tidak pernah bisa ditebak dari urutan huruf
       const idxs = q.options.map((_, i) => i);
       const perm = shuffle(idxs);
       const newOpts = perm.map(i => q.options[i]);
-      const out = { ...q, options: newOpts };
+      const oldToNew = {};
+      perm.forEach((oldIdx, newIdx) => {
+        oldToNew[LETTERS[oldIdx]] = LETTERS[newIdx];
+      });
+      const out = {
+        ...q,
+        options: newOpts,
+        trick: remapOptionLetters(q.trick, oldToNew),
+        trap: remapOptionLetters(q.trap, oldToNew),
+        clue1: remapOptionLetters(q.clue1, oldToNew),
+        clue2: remapOptionLetters(q.clue2, oldToNew),
+        hint: remapOptionLetters(q.hint, oldToNew)
+      };
       if (q.subtest === 'TKP' && Array.isArray(q.scores)) {
         out.scores = perm.map(i => q.scores[i]);
       } else if (typeof q.answer === 'number') {
@@ -374,25 +403,30 @@ const LETTERS = ['A', 'B', 'C', 'D', 'E'];
         });
       }
       if (mode === 5) {
-        // HOTS: Estimasi Pembagian Desimal ((A × B) / C ≈ ?)
+        // EXACT Al Faiz TO #2 No. 41 + HOTS Estimasi Pecahan Besar & Desimal ((A × B) / C ≈ ?)
         const pairs = [
-          { a: '128,4', b: '0,489', c: '1,003', approx: 60, exact: '62,6' },
-          { a: '198,6', b: '0,254', c: '1,008', approx: 50, exact: '50,0' },
-          { a: '241,2', b: '0,331', c: '0,996', approx: 80, exact: '80,2' },
-          { a: '358,9', b: '0,498', c: '2,004', approx: 90, exact: '89,2' },
-          { a: '149,7', b: '0,796', c: '2,995', approx: 40, exact: '39,8' }
+          { a: '736', b: '91', c: '1.080', approx: 60, clean: '(720 × 90) ÷ 1.080 = 60' },
+          { a: '487', b: '61', c: '720', approx: 40, clean: '(480 × 60) ÷ 720 = 40' },
+          { a: '644', b: '89', c: '720', approx: 80, clean: '(640 × 90) ÷ 720 = 80' },
+          { a: '548', b: '59', c: '450', approx: 70, clean: '(540 × 60) ÷ 450 = 72 ≈ 70' },
+          { a: '892', b: '49', c: '900', approx: 50, clean: '(900 × 50) ÷ 900 = 50' },
+          { a: '128,4', b: '0,489', c: '1,003', approx: 60, clean: '(128 × 0,5) ÷ 1 = 64 ≈ 60' },
+          { a: '241,2', b: '0,331', c: '0,996', approx: 80, clean: '(240 × 1/3) ÷ 1 = 80' },
+          { a: '358,9', b: '0,498', c: '2,004', approx: 90, clean: '(360 × 0,5) ÷ 2 = 90' }
         ];
         const p = pick(pairs);
         const { options, answer } = makeNumericOptions(p.approx, [-20, -10, 10, 20, 30]);
         return {
-          id: 'gen-eq-af39-' + Date.now() + '-' + idx + '-' + randInt(10, 99),
+          id: 'gen-eq-af41-' + Date.now() + '-' + idx + '-' + randInt(10, 99),
           subtest: 'TIU',
-          hint: 'Bulatkan tiap bilangan desimal ke angka bulat/pecahan istimewa terdekat (misal 0,489 ≈ 0,5; 1,003 ≈ 1) sebelum menghitung!',
-          stemHtml: `<p class="font-medium">Nilai pendekatan paling tepat dari operasi <strong>(${p.a} × ${p.b}) ÷ ${p.c}</strong> adalah ....</p>`,
+          clue1: 'Jangan hitung persis! Bulatkan pembilang dan penyebut ke kelipatan cantik yang mudah dicoret.',
+          clue2: `Coba sederhanakan bentuk pendekatan: ${p.clean.split('=')[0].trim()}.`,
+          hint: 'Gunakan pembulatan ke kelipatan cantik terdekat (pola Al Faiz TO #2 No. 41) sebelum mencoret faktor!',
+          stemHtml: `<p class="font-medium">Nilai yang paling mendekati hasil perhitungan <strong>(${p.a} × ${p.b}) ÷ ${p.c}</strong> adalah ....</p>`,
           options,
           answer,
-          trick: `Pembulatan cepat: (${p.a} × ${p.b}) ÷ ${p.c} ≈ ${p.exact}, paling dekat ke ${p.approx}. Di soal pendekatan CAT BKN, jangan pernah kalikan 3 digit di belakang koma!`,
-          trap: 'Menghitung perkalian desimal eksak secara manual hingga 3 angka di belakang koma.'
+          trick: `Gunakan pendekatan kelipatan cantik: ${p.clean}. Jadi jawaban paling mendekati adalah ${p.approx}. Di soal pendekatan BKN, haram menghitung eksak manual!`,
+          trap: 'Menghitung perkalian dan pembagian susun ke bawah secara eksak sehingga membuang lebih dari 90 detik.'
         };
       }
       if (mode === 0) {
@@ -1358,16 +1392,18 @@ const LETTERS = ['A', 'B', 'C', 'D', 'E'];
       const optWrap = (svg, lbl) => `<div class="inline-flex items-center gap-3"><div class="border border-slate-300 rounded-lg p-1 bg-white">${svg}</div><span class="text-xs text-slate-500 font-medium">${lbl}</span></div>`;
 
       if (mode === 0) {
-        // Analogi 4 Kotak: Rotasi +90° + Inversi warna + Titik geser +1 sudut
+        // Analogi 4 Kotak (termasuk varian Al Faiz TO #1 No. 60: "?" di posisi (3)!)
+        const reverseAsk = (idx % 2 === 1);
         const shapes = shuffle(["arrow", "tri", "bowtie"]);
         const s1 = { shape: shapes[0], fill: "none", rot: pick([0, 90]), dotPos: randInt(0, 3), inner: "none" };
         const s2 = { ...s1, fill: "solid", rot: (s1.rot + 90) % 360, dotPos: (s1.dotPos + 1) % 4 };
         const s3 = { shape: shapes[1], fill: "none", rot: pick([90, 180, 270]), dotPos: randInt(0, 3), inner: "none" };
-        const ans = { ...s3, fill: "solid", rot: (s3.rot + 90) % 360, dotPos: (s3.dotPos + 1) % 4 };
+        const s4 = { ...s3, fill: "solid", rot: (s3.rot + 90) % 360, dotPos: (s3.dotPos + 1) % 4 };
+        const ans = reverseAsk ? s3 : s4;
         const cands = [
           { ...ans, rot: (ans.rot + 90) % 360 },
           { ...ans, dotPos: (ans.dotPos + 1) % 4 },
-          { ...ans, fill: "none" },
+          { ...ans, fill: reverseAsk ? "solid" : "none" },
           { ...ans, rot: (ans.rot + 180) % 360 },
           { ...ans, fill: "cobalt", dotPos: (ans.dotPos + 2) % 4 }
         ];
@@ -1379,28 +1415,44 @@ const LETTERS = ['A', 'B', 'C', 'D', 'E'];
           if (!seen.has(sv)) { seen.add(sv); opts.push(c); }
         }
         const sh = shuffle(opts);
+        const slot3Html = reverseAsk
+          ? `<div class="border-2 border-[#1D56E8] rounded-lg p-1.5 bg-[#EEF4FF] w-[78px] h-[78px] flex items-center justify-center font-extrabold text-2xl text-[#1D56E8]">?</div>`
+          : `<div class="border-2 border-[#181C24] rounded-lg p-1.5 bg-white">${renderAnalogyCellSvg(s3)}</div>`;
+        const slot4Html = reverseAsk
+          ? `<div class="border-2 border-[#181C24] rounded-lg p-1.5 bg-white">${renderAnalogyCellSvg(s4)}</div>`
+          : `<div class="border-2 border-[#1D56E8] rounded-lg p-1.5 bg-[#EEF4FF] w-[78px] h-[78px] flex items-center justify-center font-extrabold text-2xl text-[#1D56E8]">?</div>`;
         return {
           id: "gen-fig-ana-" + Date.now() + "-" + idx + "-" + randInt(10, 99),
           subtest: "TIU",
-          clue1: "Jangan amati seluruh gambar sekaligus! Cek 1 elemen paling mencolok dulu (arah rotasi 90° searah jarum jam) dari (1) ke (2).",
-          clue2: "Setelah mencoret opsi yang arahnya salah, cek 2 aturan sisanya: warna terbalik (putih → hitam) dan titik biru bergeser +1 sudut searah jarum jam.",
-          hint: "Cek rotasi +90° searah jarum jam, warna terbalik, dan pergeseran titik biru 1 sudut.",
+          clue1: reverseAsk
+            ? "Waspada posisi tanda tanya di (3)! Temukan dulu aturan (1)→(2), lalu BALIKKAN arahnya dari (4) mundur ke (3)!"
+            : "Jangan amati seluruh gambar sekaligus! Cek 1 elemen paling mencolok dulu (arah rotasi 90° searah jarum jam) dari (1) ke (2).",
+          clue2: reverseAsk
+            ? "Karena (1)→(2) putar +90°, putih→hitam, titik +1 sudut; maka mundur (4)→(3): putar −90° (berlawanan jarum jam), hitam→putih, titik mundur −1 sudut!"
+            : "Setelah mencoret opsi yang arahnya salah, cek 2 aturan sisanya: warna terbalik (putih → hitam) dan titik biru bergeser +1 sudut searah jarum jam.",
+          hint: reverseAsk
+            ? "Pola Al Faiz TO #1 No. 60: balikkan transformasi (4) → (3) (putar −90°, balik warna, mundur 1 sudut titik)."
+            : "Cek rotasi +90° searah jarum jam, warna terbalik, dan pergeseran titik biru 1 sudut.",
           stemHtml: `
-            <p class="font-medium"><strong>Analogi Gambar 4 Kotak (674/2026):</strong> Tentukan gambar (4) yang memiliki hubungan sama seperti (1) ke (2)!</p>
+            <p class="font-medium"><strong>Analogi Gambar 4 Kotak (674/2026):</strong> Tentukan gambar <strong>(${reverseAsk ? '3' : '4'})</strong> agar pasangan (3)→(4) memiliki hubungan sama dengan (1)→(2)!</p>
             <div class="flex flex-wrap items-center gap-2 pt-1">
               <div class="text-center"><div class="border-2 border-[#181C24] rounded-lg p-1.5 bg-white">${renderAnalogyCellSvg(s1)}</div><div class="text-[11px] font-bold mt-1">(1)</div></div>
               <span class="font-extrabold text-lg text-[#1D56E8]">→</span>
               <div class="text-center"><div class="border-2 border-[#181C24] rounded-lg p-1.5 bg-white">${renderAnalogyCellSvg(s2)}</div><div class="text-[11px] font-bold mt-1">(2)</div></div>
               <span class="font-extrabold text-xl px-1 text-[#181C24]">=</span>
-              <div class="text-center"><div class="border-2 border-[#181C24] rounded-lg p-1.5 bg-white">${renderAnalogyCellSvg(s3)}</div><div class="text-[11px] font-bold mt-1">(3)</div></div>
+              <div class="text-center">${slot3Html}<div class="text-[11px] font-bold mt-1">(3)</div></div>
               <span class="font-extrabold text-lg text-[#1D56E8]">→</span>
-              <div class="text-center"><div class="border-2 border-[#1D56E8] rounded-lg p-1.5 bg-[#EEF4FF] w-[78px] h-[78px] flex items-center justify-center font-extrabold text-2xl text-[#1D56E8]">?</div><div class="text-[11px] font-bold mt-1">(4)</div></div>
+              <div class="text-center">${slot4Html}<div class="text-[11px] font-bold mt-1">(4)</div></div>
             </div>
           `,
-          options: sh.map(sp => optWrap(renderAnalogyCellSvg(sp), "Gambar (4)")),
+          options: sh.map(sp => optWrap(renderAnalogyCellSvg(sp), reverseAsk ? "Gambar (3)" : "Gambar (4)")),
           answer: sh.indexOf(ans),
-          trick: "Trik Eliminasi 1-Elemen: (1)→(2) berputar +90° searah jarum jam, isi berubah putih→hitam, dan titik sudut biru bergeser 1 sudut searah jarum jam. Terapkan ke (3) langsung mengunci 1 opsi!",
-          trap: "Hanya mengecek arah rotasi bentuk utama tapi lupa memeriksa posisi titik biru di sudut."
+          trick: reverseAsk
+            ? "Pola Analogi Terbalik (Al Faiz TO #1 No. 60): (1)→(2) berputar +90° searah jarum jam, putih→hitam, titik +1 sudut. Karena yang ditanya (3), BALIKKAN dari (4): putar −90°, hitam→putih, titik mundur −1 sudut!"
+            : "Trik Eliminasi 1-Elemen: (1)→(2) berputar +90° searah jarum jam, isi berubah putih→hitam, dan titik sudut biru bergeser 1 sudut searah jarum jam. Terapkan ke (3) langsung mengunci 1 opsi!",
+          trap: reverseAsk
+            ? "Lupa membalik arah transformasi sehingga malah memutar (4) maju +90° lagi!"
+            : "Hanya mengecek arah rotasi bentuk utama tapi lupa memeriksa posisi titik biru di sudut."
         };
       } else if (mode === 1) {
         // Analogi 4 Kotak: +1 Sisi Poligon (tri->sq, pent->hex) + Inner Symbol muncul + Titik pindah diagonal (+2)
@@ -1631,25 +1683,30 @@ const LETTERS = ['A', 'B', 'C', 'D', 'E'];
           trap: `Langsung mengurutkan kenaikan terbesar sehingga memasukkan ${trapBigGain} (+14) padahal nilai Tahap II-nya di bawah 80!`
         };
       } else if (kind === 2) {
-        // Exact Al Faiz TO #1 No. 53 / FR Sekdin pattern: Urutan Tampil 5 Orang
-        const ppl = shuffle(["Radit", "Lili", "Ayu", "Raden", "Dodi", "Nadia", "Bintang"]).slice(0, 5);
-        // True fixed order: [0, 1, 2, 3, 4]
-        const [p1, p2, p3, p4, p5] = ppl;
-        const askPos = pick([1, 2, 3]); // 2nd, 3rd, or 4th
-        const posWord = ["pertama", "kedua", "ketiga", "keempat", "kelima"][askPos];
-        const ans = ppl[askPos];
+        // EXACT Al Faiz TO #1 No. 53 Partial-Order DAG HOTS Pattern: Urutan Parsial 5 Peserta
+        const ppl = shuffle(["Radit", "Lili", "Ayu", "Raden", "Dodi", "Nadia", "Bintang", "Gita", "Farhan"]).slice(0, 5);
+        const [b1, a1, ext, d1, e1] = ppl;
+        const askLast = (idx % 2 === 0);
+        // If askLast: b1 < a1 < ext AND d1 < e1 < ext -> unique last = ext (no explicit "pertama/terakhir"!)
+        // If !askLast: ext < a1 < b1 AND ext < e1 < d1 -> unique first = ext!
+        const ans = ext;
         const opts = shuffle(ppl);
+        const stem = askLast
+          ? `Dalam sebuah acara terdapat lima peserta, yaitu <strong>${shuffle(ppl).join(", ")}</strong> yang akan tampil secara berurutan. <strong>${a1}</strong> tampil setelah <strong>${b1}</strong> dan sebelum <strong>${ext}</strong>. Selain itu, <strong>${d1}</strong> tampil sebelum <strong>${e1}</strong>, sedangkan <strong>${e1}</strong> tampil sebelum <strong>${ext}</strong>. Siapakah peserta yang <strong>PASTI tampil terakhir</strong>?`
+          : `Dalam sebuah seleksi presentasi terdapat lima peserta, yaitu <strong>${shuffle(ppl).join(", ")}</strong> yang akan tampil secara berurutan. <strong>${a1}</strong> tampil sebelum <strong>${b1}</strong> dan setelah <strong>${ext}</strong>. Selain itu, <strong>${d1}</strong> tampil setelah <strong>${e1}</strong>, sedangkan <strong>${e1}</strong> tampil setelah <strong>${ext}</strong>. Siapakah peserta yang <strong>PASTI tampil pertama</strong>?`;
+        const chain1 = askLast ? `${b1} → ${a1} → ${ext}` : `${ext} → ${a1} → ${b1}`;
+        const chain2 = askLast ? `${d1} → ${e1} → ${ext}` : `${ext} → ${e1} → ${d1}`;
         return {
           id: "gen-ana-ord-" + Date.now() + "-" + idx + "-" + randInt(10, 99),
           subtest: "TIU",
-          clue1: "Buat 5 slot kosong [1][2][3][4][5] di kertas buram lalu kunci posisi mutlak terlebih dahulu (ujung pertama & ujung terakhir).",
-          clue2: `Kunci ${p1} di [1] dan ${p5} di [5], lalu masukkan blok berdekatan (${p2} tepat sebelum ${p3}) sehingga posisi ${p4} langsung terkunci!`,
-          hint: "Gambar 5 kotak [1]-[2]-[3]-[4]-[5] di kertas buram dan isi syarat paling mutlak dulu.",
-          stemHtml: `<p class="font-medium">Lima peserta — <strong>${shuffle(ppl).join(", ")}</strong> — akan tampil berurutan dari urutan ke-1 sampai ke-5 dengan syarat: (1) <strong>${p1}</strong> tampil pertama; (2) <strong>${p5}</strong> tampil paling akhir; (3) <strong>${p2}</strong> tampil tepat sebelum <strong>${p3}</strong>; dan (4) <strong>${p4}</strong> tampil setelah <strong>${p3}</strong>. Siapakah yang tampil pada urutan <strong>${posWord}</strong>?</p>`,
+          clue1: "Jangan mencari urutan lengkap semua 5 orang! Tulis dua rantai panah terpisah di kertas buram, lalu cari 1 nama yang menjadi muara akhir/awal kedua rantai.",
+          clue2: `Rantai 1: ${chain1}. Rantai 2: ${chain2}. Lihat peserta mana yang selalu berada di ujung ${askLast ? 'kanan (setelah semua)' : 'kiri (sebelum semua)'}!`,
+          hint: "Pola Al Faiz TO #1 No. 53: ubah syarat menjadi 2 rantai tanda panah (A → B) dan temukan simpul ujung tunggal!",
+          stemHtml: `<p class="font-medium">${stem}</p>`,
           options: opts,
           answer: opts.indexOf(ans),
-          trick: `Slot [1] = ${p1}, Slot [5] = ${p5}. Sisa slot [2][3][4] diisi ${p2}, ${p3}, ${p4}. Karena ${p2} tepat sebelum ${p3} dan ${p4} setelah ${p3}, urutan tunggalnya: ${p1} – ${p2} – ${p3} – ${p4} – ${p5}. Urutan ${posWord} = ${ans}.`,
-          trap: 'Membaca syarat di kepala tanpa menulis 5 slot sehingga tertukar antara "tepat sebelum" dan "setelah".'
+          trick: `Tulis 2 rantai urutan: (1) ${chain1} dan (2) ${chain2}. Meski urutan di tengah bisa bertukar, keempat peserta lain (${b1}, ${a1}, ${d1}, ${e1}) semuanya berada ${askLast ? 'SEBELUM' : 'SETELAH'} ${ext}. Maka ${ext} PASTI tampil paling ${askLast ? 'terakhir' : 'pertama'}!`,
+          trap: 'Mencoba memaksakan urutan tunggal 1–5 padahal informasi sengaja dibuat parsial, lalu keliru menebak peserta di ujung rantai lain.'
         };
       } else {
         // Exact FR CPNS 2024 Silogisme Syarat Ganda (A DAN B)
