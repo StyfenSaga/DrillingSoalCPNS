@@ -1,0 +1,10 @@
+{
+  "name": "Drilling Studio HOTS · CPNS 2027",
+  "short_name": "Drilling 2027",
+  "description": "Platform drilling soal HOTS SKD CPNS 2027 (TIU, TWK, TKP) sesuai KepmenPANRB 674/2026.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F3F5F9",
+  "theme_color": "#1D56E8",
+  "lang": "id"
+}

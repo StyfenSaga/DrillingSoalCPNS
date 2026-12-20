@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-20T15:49:00+07:00",
+  "title": "Design System: Drilling Studio HOTS · CPNS 2027",
+  "extensions": {
+    "colorMeta": {
+      "marker-cobalt": {
+        "role": "primary",
+        "displayName": "Marker Cobalt",
+        "canonical": "#1D56E8",
+        "tonalRamp": ["#0A1C4D", "#102E7A", "#1541B8", "#1D56E8", "#4D88FF", "#88B2FF", "#C4DBFF", "#EEF4FF"]
+      },
+      "marker-cobalt-deep": {
+        "role": "primary",
+        "displayName": "Marker Cobalt Deep",
+        "canonical": "#1541B8",
+        "tonalRamp": ["#08163D", "#0E2563", "#123491", "#1541B8", "#2B5EDB", "#638DF0", "#A6C2FA", "#E6EEFF"]
+      },
+      "marker-cobalt-tint": {
+        "role": "primary",
+        "displayName": "Marker Cobalt Tint",
+        "canonical": "#EEF4FF",
+        "tonalRamp": ["#0F1F45", "#1C3570", "#2C4FA1", "#4670CF", "#799DF0", "#AFC8FA", "#D8E6FF", "#EEF4FF"]
+      },
+      "dry-erase-ink": {
+        "role": "neutral",
+        "displayName": "Dry-Erase Ink",
+        "canonical": "#181C24",
+        "tonalRamp": ["#0B0D12", "#181C24", "#282F3D", "#3F4759", "#5F697D", "#8994A8", "#C4CCD9", "#F1F3F7"]
+      },
+      "dry-erase-muted": {
+        "role": "neutral",
+        "displayName": "Dry-Erase Muted",
+        "canonical": "#525B6B",
+        "tonalRamp": ["#161920", "#292E38", "#3E4554", "#525B6B", "#737D8F", "#9AA3B3", "#CBD1DC", "#F2F4F8"]
+      },
+      "whiteboard-paper": {
+        "role": "neutral",
+        "displayName": "Whiteboard Paper",
+        "canonical": "#FFFFFF",
+        "tonalRamp": ["#1F242D", "#3B4250", "#5C6575", "#838C9C", "#ADB4C2", "#D5DAE3", "#F1F4F8", "#FFFFFF"]
+      },
+      "desk-canvas": {
+        "role": "neutral",
+        "displayName": "Desk Canvas",
+        "canonical": "#F3F5F9",
+        "tonalRamp": ["#1A1E26", "#333A47", "#525B6B", "#798396", "#A4AEBE", "#CBD2DE", "#E4E8F0", "#F3F5F9"]
+      },
+      "sketch-line": {
+        "role": "neutral",
+        "displayName": "Sketch Line",
+        "canonical": "#CBD5E1",
+        "tonalRamp": ["#1B222C", "#333E4D", "#4F5D70", "#718096", "#97A5B8", "#B6C2D1", "#CBD5E1", "#EEF2F6"]
+      },
+      "hollow-stroke": {
+        "role": "neutral",
+        "displayName": "Hollow Stroke",
+        "canonical": "#94A3B8",
+        "tonalRamp": ["#18202B", "#2F3C4E", "#48586E", "#657790", "#8293AA", "#94A3B8", "#C5D0DF", "#EDF1F6"]
+      },
+      "correct-emerald": {
+        "role": "secondary",
+        "displayName": "Correct Emerald",
+        "canonical": "#15803D",
+        "tonalRamp": ["#062B14", "#0C4A23", "#116630", "#15803D", "#22A353", "#56C77F", "#A7E6BD", "#ECFDF5"]
+      },
+      "trap-crimson": {
+        "role": "secondary",
+        "displayName": "Trap Crimson",
+        "canonical": "#DC2626",
+        "tonalRamp": ["#450A0A", "#7F1D1D", "#B91C1C", "#DC2626", "#EF4444", "#F87171", "#FCA5A5", "#FEF2F2"]
+      },
+      "ragu-amber": {
+        "role": "secondary",
+        "displayName": "Ragu Amber",
+        "canonical": "#D97706",
+        "tonalRamp": ["#451A03", "#78350F", "#B45309", "#D97706", "#F59E0B", "#FBBF24", "#FDE68A", "#FFFBEB"]
+      },
+      "chalkboard-night": {
+        "role": "neutral",
+        "displayName": "Chalkboard Night",
+        "canonical": "#111622",
+        "tonalRamp": ["#090C14", "#111622", "#192030", "#252F45", "#3C4A69", "#657699", "#A5B3CC", "#E6ECF5"]
+      },
+      "chalkboard-card": {
+        "role": "neutral",
+        "displayName": "Chalkboard Card",
+        "canonical": "#192030",
+        "tonalRamp": ["#0B0F18", "#131926", "#192030", "#263047", "#3F4E6E", "#6C7C9E", "#ABB7CF", "#E9EEF7"]
+      },
+      "chalkboard-cobalt": {
+        "role": "primary",
+        "displayName": "Chalkboard Cobalt",
+        "canonical": "#4D88FF",
+        "tonalRamp": ["#0F214D", "#193885", "#2452BD", "#356CE8", "#4D88FF", "#80ABFF", "#B8D0FF", "#EBF2FF"]
+      }
+    },
+    "typographyMeta": {
+      "marker-display": { "displayName": "Marker Display", "purpose": "Short whiteboard hero headings (1–5 words) and solid+hollow display titles." },
+      "marker-stat": { "displayName": "Marker Stat", "purpose": "Hand-lettered step numbers (01, 02) and big mastery metrics (84%, 145+)." },
+      "headline": { "displayName": "Headline", "purpose": "Primary section and view headings." },
+      "title": { "displayName": "Title", "purpose": "Topic card titles, modal headers, and explanation callouts." },
+      "body": { "displayName": "Body / Question Stem", "purpose": "HOTS reading passages, TWK/TKP case studies, and A–E options." },
+      "label": { "displayName": "Label / Micro Tag", "purpose": "Subtest badges, error tags, and inline TKP score weights." },
+      "mono-math": { "displayName": "Mono Math", "purpose": "Tabular numbers for TIU series, tables, pace timers, and keyboard shortcuts." }
+    },
+    "shadows": [
+      { "name": "flat-paper", "value": "none", "purpose": "Default reading cards separated strictly by 1.5px solid #CBD5E1." },
+      { "name": "ink-lift", "value": "3px 3px 0px #1D56E8", "purpose": "Crisp tactile cobalt lift on interactive topic cards and hovered controls." },
+      { "name": "charcoal-stamp", "value": "3px 3px 0px #181C24", "purpose": "Hard ink offset on primary buttons, daily mission card, and modals." },
+      { "name": "focus-ring", "value": "0 0 0 3px rgba(29, 86, 232, 0.28)", "purpose": "Keyboard accessibility focus indicator." }
+    ],
+    "motion": [
+      { "name": "ease-marker", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Snappy tactile shift on button press and card hover (140ms)." },
+      { "name": "ease-reveal", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Clean reveal for progressive clue clouds and instant explanation boxes (200ms)." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Marker Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary cobalt marker CTA with tactile hard ink-offset hover.",
+      "html": "<button class=\"ds-btn-primary\">Mulai Drilling HOTS →</button>",
+      "css": ".ds-btn-primary { font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: 13px; font-weight: 700; background: #1D56E8; color: #FFFFFF; border: 2px solid #1D56E8; border-radius: 10px; padding: 11px 22px; cursor: pointer; transition: transform 140ms cubic-bezier(0.22,1,0.36,1), box-shadow 140ms ease, background 140ms ease; } .ds-btn-primary:hover { background: #1541B8; transform: translate(-1px, -1px); box-shadow: 3px 3px 0px #181C24; } .ds-btn-primary:active { transform: translate(1px, 1px); box-shadow: none; } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(29,86,232,0.28); }"
+    },
+    {
+      "name": "Marker Swipe Badge",
+      "kind": "chip",
+      "refersTo": "badge-swipe",
+      "description": "Organic dry-erase swipe tag in charcoal or cobalt for priority & subtest callouts.",
+      "html": "<div class=\"ds-swipe-row\"><span class=\"ds-swipe ds-swipe-ink\">KISI 674/2026</span><span class=\"ds-swipe ds-swipe-cobalt\">PRIORITAS TIU</span></div>",
+      "css": ".ds-swipe-row { display: inline-flex; gap: 8px; } .ds-swipe { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 0.05em; padding: 5px 14px; border-radius: 6px 10px 7px 9px; display: inline-block; } .ds-swipe-ink { background: #181C24; color: #FFFFFF; } .ds-swipe-cobalt { background: #1D56E8; color: #FFFFFF; }"
+    },
+    {
+      "name": "Whiteboard Topic Card",
+      "kind": "card",
+      "refersTo": "card-whiteboard",
+      "description": "Topic card with hand-lettered index number, mastery bar, and cobalt ink-lift hover.",
+      "html": "<div class=\"ds-topic-card\"><div class=\"ds-topic-top\"><span class=\"ds-topic-num\">01</span><span class=\"ds-topic-tag\">TIU · PRIORITAS</span></div><div class=\"ds-topic-title\">Analitis Kotak Angka &amp; Urutan</div><p class=\"ds-topic-desc\">Latihan syarat ketat kata kunci \"hanya\", posisi duduk, dan tabel seleksi 2 tahap.</p><div class=\"ds-topic-bar\"><span style=\"width:72%\"></span></div></div>",
+      "css": ".ds-topic-card { font-family: Inter, sans-serif; background: #FFFFFF; border: 1.5px solid #CBD5E1; border-radius: 14px; padding: 20px; max-width: 320px; transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease; } .ds-topic-card:hover { border-color: #1D56E8; transform: translate(-2px, -2px); box-shadow: 3px 3px 0px #1D56E8; } .ds-topic-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; } .ds-topic-num { font-family: Kalam, cursive; font-size: 26px; font-weight: 700; color: #1D56E8; line-height: 1; } .ds-topic-tag { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 800; background: #EEF4FF; color: #1D56E8; padding: 3px 10px; border-radius: 6px; } .ds-topic-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 700; color: #181C24; margin-bottom: 6px; } .ds-topic-desc { font-size: 13px; color: #525B6B; line-height: 1.5; margin: 0 0 14px 0; } .ds-topic-bar { height: 6px; background: #EEF4FF; border-radius: 9999px; overflow: hidden; } .ds-topic-bar span { display: block; height: 100%; background: #1D56E8; border-radius: 9999px; }"
+    },
+    {
+      "name": "Question Option Card (Active, Crossed & TKP Review)",
+      "kind": "custom",
+      "refersTo": "option-item",
+      "description": "Option button supporting cobalt selection, marker strikethrough elimination, and inline TKP weights.",
+      "html": "<div class=\"ds-opt-stack\"><button class=\"ds-opt ds-opt-sel\"><span class=\"ds-opt-ltr ds-opt-ltr-sel\">B</span><span class=\"ds-opt-txt\">Verifikasi data bersama tim lalu selesaikan sesuai SOP.</span><span class=\"ds-opt-pill ds-pill-ok\">Skor 5</span></button><button class=\"ds-opt ds-opt-cut\"><span class=\"ds-opt-ltr\">C</span><span class=\"ds-opt-txt\">Menunggu arahan tertulis pimpinan tanpa menindaklanjuti.</span><span class=\"ds-opt-pill ds-pill-cut\">Dicoret</span></button></div>",
+      "css": ".ds-opt-stack { display: flex; flex-direction: column; gap: 10px; max-width: 520px; font-family: Inter, sans-serif; } .ds-opt { width: 100%; display: flex; align-items: center; gap: 12px; text-align: left; padding: 13px 15px; border-radius: 10px; border: 1.5px solid #CBD5E1; background: #FFFFFF; color: #181C24; cursor: pointer; } .ds-opt-sel { border: 2px solid #15803D; background: #ECFDF5; } .ds-opt-cut { opacity: 0.52; background: #F8FAFC; } .ds-opt-cut .ds-opt-txt { text-decoration: line-through; text-decoration-color: #DC2626; text-decoration-thickness: 2px; } .ds-opt-ltr { width: 28px; height: 28px; border-radius: 8px; background: #F3F5F9; color: #181C24; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; } .ds-opt-ltr-sel { background: #15803D; color: #FFFFFF; } .ds-opt-txt { font-size: 14px; line-height: 1.45; flex: 1; } .ds-opt-pill { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 6px; white-space: nowrap; } .ds-pill-ok { background: #15803D; color: #FFFFFF; } .ds-pill-cut { background: #E2E8F0; color: #525B6B; }"
+    },
+    {
+      "name": "Progressive Clue Cloud",
+      "kind": "custom",
+      "refersTo": "card-whiteboard",
+      "description": "Dashed cobalt whiteboard clue bubble revealing 2-stage active recall hints.",
+      "html": "<div class=\"ds-clue\"><div class=\"ds-clue-head\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#1D56E8\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 18h6\"/><path d=\"M10 22h4\"/><path d=\"M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z\"/></svg><span>CLUE 1 · SCAN 5 DETIK PERTAMA</span></div><p class=\"ds-clue-body\">Lingkari kata kunci <strong>\"hanya\"</strong> pada syarat Kotak C terlebih dahulu sebelum menempatkan angka ganjil terbesar.</p></div>",
+      "css": ".ds-clue { font-family: Inter, sans-serif; background: #EEF4FF; border: 1.5px dashed #1D56E8; border-radius: 14px; padding: 14px 16px; max-width: 480px; } .ds-clue-head { display: flex; align-items: center; gap: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 0.05em; color: #1D56E8; margin-bottom: 6px; } .ds-clue-body { margin: 0; font-size: 13.5px; color: #181C24; line-height: 1.55; }"
+    },
+    {
+      "name": "Crossing-Corner Diagnosis Box",
+      "kind": "card",
+      "refersTo": "card-whiteboard",
+      "description": "Signature hand-framed whiteboard metric box inspired by the bottom-left reference frames.",
+      "html": "<div class=\"ds-sketch-frame\"><div class=\"ds-sketch-num\">145+</div><div class=\"ds-sketch-lbl\">TARGET AMAN TIU</div></div>",
+      "css": ".ds-sketch-frame { position: relative; display: inline-block; padding: 16px 24px; background: #FFFFFF; border: 2px solid #1D56E8; border-radius: 3px; text-align: center; } .ds-sketch-frame::before { content: ''; position: absolute; inset: -6px 6px -6px 6px; border-left: 2px solid #1D56E8; border-right: 2px solid #1D56E8; pointer-events: none; } .ds-sketch-frame::after { content: ''; position: absolute; inset: 6px -6px 6px -6px; border-top: 2px solid #1D56E8; border-bottom: 2px solid #1D56E8; pointer-events: none; } .ds-sketch-num { font-family: Kalam, cursive; font-size: 32px; font-weight: 700; color: #1D56E8; line-height: 1; } .ds-sketch-lbl { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 0.05em; color: #181C24; margin-top: 4px; }"
+    },
+    {
+      "name": "Cobalt Navigation Spine",
+      "kind": "nav",
+      "refersTo": "button-primary",
+      "description": "Vertical solid cobalt marker spine anchoring the 4 focused drilling tabs.",
+      "html": "<nav class=\"ds-spine\"><div class=\"ds-spine-brand\">DRILLING 2027</div><a class=\"ds-spine-item ds-spine-active\">01 Drilling Harian</a><a class=\"ds-spine-item\">02 Topik HOTS</a><a class=\"ds-spine-item\">03 Klinik Salah</a><a class=\"ds-spine-item\">04 Kamus Pola</a></nav>",
+      "css": ".ds-spine { width: 210px; background: #1D56E8; padding: 18px 14px; border-radius: 14px; display: flex; flex-direction: column; gap: 6px; font-family: 'Plus Jakarta Sans', sans-serif; } .ds-spine-brand { font-family: Kalam, cursive; font-size: 20px; font-weight: 700; color: #FFFFFF; padding: 4px 10px 12px; } .ds-spine-item { font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.88); padding: 10px 12px; border-radius: 10px; text-decoration: none; cursor: pointer; } .ds-spine-item:hover { background: rgba(255,255,255,0.14); color: #FFFFFF; } .ds-spine-active { background: #FFFFFF; color: #1D56E8; box-shadow: 2px 2px 0px #1541B8; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Whiteboard Study Desk",
+    "overview": "Bayangkan duduk di depan papan tulis putih yang bersih bersama tutor pribadi terbaik. Tidak ada hiruk-pikuk gradasi neon, kartu kaca buram, atau warna-warni gamifikasi yang melelahkan mata. Yang ada hanyalah permukaan putih matte yang lapang, tinta spidol biru kobalt untuk menggariskan pola dan ilustrasi konsep, serta tinta spidol arang untuk judul, catatan inti, dan teks soal yang setajam cetakan buku.\n\nIdentitas visual ini mengawinkan energi organik papan tulis—angka bertulis tangan (01, 02, 80%), panah lengkung spidol, gelembung pikiran (clue cloud), dan garis coretan eliminasi opsi—dengan disiplin tipografi modern yang presisi. Setiap elemen dekoratif punya fungsi belajar: bilah biru kobalt di sisi kiri mengikat navigasi 4 menu utama; blok sapuan spidol menyorot Trik Cepat BKN; kotak bergaris sketsa membingkai grafik 4 Kuadran dan Scratchpad hitungan TIU.\n\nKami secara tegas menolak estetika dark-glassmorphism SaaS yang berisik, latar belakang biru penuh yang memaksa mata bekerja keras membaca paragraf TWK panjang, serta aksen warna acak (seperti sisa warna merah yang bercampur dengan status aktif biru). Untuk sesi belajar malam hari yang panjang, tersedia pasangan mode gelap tenang (Midnight Study Board, terinspirasi kenyamanan baca alfaiz.id) dengan logika tinta yang konsisten.",
+    "keyCharacteristics": [
+      "Kanvas Papan Tulis Lapang: Latar belakang putih matte (#FFFFFF) di atas meja abu sangat lembut (#F3F5F9), memberi ruang bernapas tinggi bagi soal HOTS panjang dan tabel numerik.",
+      "Disiplin Dua Tinta Utama: Biru spidol kobalt (#1D56E8) sebagai aksen kognitif & ilustrasi monoline, dipadukan arang kering (#181C24) untuk struktur dan teks.",
+      "Aksen Hand-Drawn Fungsional: Ilustrasi SVG monoline biru (stroke-width: 1.8–2.2px), angka bertulis tangan (01, 145+), kotak sudut bersilang (crossing-corner marker frame), dan pita sapuan spidol hitam/biru.",
+      "Hirarki Baca Tanpa Gangguan: Font tulisan tangan hanya dipakai untuk judul besar, nomor langkah, dan label mikro papan tulis—teks soal, opsi A–E, dan pembahasan 100% memakai sans-serif & monospace super jernih."
+    ],
+    "rules": [
+      {
+        "name": "The Two-Ink Whiteboard Rule",
+        "body": "Sebelum pengguna menekan Cek Kunci, seluruh layar soal hanya boleh menampilkan tinta papan tulis: Whiteboard Paper, Desk Canvas, Dry-Erase Ink, dan Marker Cobalt. Warna hijau (Correct Emerald) dan merah (Trap Crimson) dilarang muncul sebagai dekorasi agar mata langsung menangkap maknanya saat evaluasi.",
+        "section": "colors"
+      },
+      {
+        "name": "The Single-Fill Illustration Rule",
+        "body": "Seluruh ilustrasi SVG bergaya referensi (figur belajar, lampu ide, bintang target, grafik batang) wajib memakai garis luar Marker Cobalt (#1D56E8, stroke-width: 2px, stroke-linecap: round, stroke-linejoin: round) dengan isian arsiran biru (scribble/hatch fill) atau putih polos—jangan pernah memakai ilustrasi warna-warni flat corporate generik.",
+        "section": "colors"
+      },
+      {
+        "name": "The Legible Passage Rule",
+        "body": "Kalam dilarang keras digunakan untuk teks soal, paragraf bacaan TWK, opsi jawaban A–E, maupun teks pembahasan panjang. Penggunaannya dibatasi maksimal 1–5 kata pendek (judul papan tulis, angka metrik, dan label catatan pinggir) agar kecepatan baca soal HOTS tetap maksimal.",
+        "section": "typography"
+      },
+      {
+        "name": "The Dry-Erase Flatness Rule",
+        "body": "Hindari backdrop-filter: blur() dan bayangan abu-abu lebar (0 20px 40px rgba(...)) pada antarmuka drilling. Gunakan batas garis tegas 1.5px–2px dan bayangan hard-offset 2px–3px agar nuansa ilustrasi papan tulis tetap autentik dan ringan dirender di semua perangkat.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do pertahankan latar belakang ruang belajar di Desk Canvas (#F3F5F9) dan kartu soal di Whiteboard Paper (#FFFFFF) pada Mode Terang agar mata tetap segar saat drilling 1–2 jam.",
+      "Do gunakan Kalam secara hemat hanya untuk judul papan tulis, nomor langkah (01, 02), angka statistik besar (145+, 84%), dan catatan margin singkat.",
+      "Do tampilkan seluruh ilustrasi dan aksen lengkung (swirls, panah, awan clue, bingkai sudut bersilang) dalam garis monoline Marker Cobalt (#1D56E8, ketebalan 1.8px–2.2px).",
+      "Do gunakan pill bobot inline (+5 Poin, +4 Poin, Pilihan Kamu, Kunci Jawaban) di dalam kartu opsi saat mode pembahasan agar selisih Skor 5 vs 4 langsung terbaca dalam sekali pandang.",
+      "Do sediakan tombol toggle Mode Gelap (Midnight Study Board, #111622 / #192030) untuk kenyamanan belajar malam hari tanpa merusak struktur komponen."
+    ],
+    "donts": [
+      "Don't gunakan latar belakang biru penuh (#0044E5) atau grid biru mencolok di belakang kartu soal—pindahkan biru kobalt ke Left Spine Rail, tombol aksi, ilustrasi, dan sorotan kunci agar nuansa papan tulis putih tetap dominan.",
+      "Don't pakai font tulisan tangan (Kalam) untuk teks soal, paragraf TWK, tabel TIU, atau opsi jawaban A–E.",
+      "Don't gunakan glassmorphism (backdrop-filter: blur), gradasi pelangi, atau bayangan kabur tebal yang bertentangan dengan kejernihan papan tulis kering (dry-erase).",
+      "Don't campurkan warna merah (#DC2626) sebagai status \"sedang dipilih\" sebelum jawaban dicek—opsi terpilih sebelum dicek wajib selalu Marker Cobalt (#1D56E8 + #EEF4FF).",
+      "Don't menambahkan menu atau banner Simulasi CAT 110 Soal ke dalam navigasi utama; jaga arsitektur tetap ramping pada 4 menu drilling inti."
+    ]
+  }
+}

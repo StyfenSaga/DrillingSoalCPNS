@@ -1,0 +1,697 @@
+/* ==========================================================================
+   DESIGN SYSTEM: The Whiteboard Study Desk (DESIGN.md)
+   Drilling Studio HOTS · CPNS 2027
+   ========================================================================== */
+
+:root {
+  --marker-cobalt: #1D56E8;
+  --marker-cobalt-deep: #1541B8;
+  --marker-cobalt-tint: #EEF4FF;
+  --dry-erase-ink: #181C24;
+  --dry-erase-muted: #525B6B;
+  --whiteboard-paper: #FFFFFF;
+  --desk-canvas: #F3F5F9;
+  --sketch-line: #CBD5E1;
+  --hollow-stroke: #94A3B8;
+
+  --correct-emerald: #15803D;
+  --correct-tint: #ECFDF5;
+  --trap-crimson: #DC2626;
+  --trap-tint: #FEF2F2;
+  --ragu-amber: #D97706;
+  --ragu-tint: #FFFBEB;
+
+  --surface-subtle: #F8FAFC;
+  --spine-bg: #1D56E8;
+  --spine-active-bg: #FFFFFF;
+  --spine-active-fg: #1D56E8;
+  --scratch-dot: #CBD5E1;
+  --shadow-offset-ink: rgba(24, 28, 36, 0.14);
+  --shadow-offset-cobalt: rgba(29, 86, 232, 0.18);
+}
+
+html.dark {
+  --marker-cobalt: #4D88FF;
+  --marker-cobalt-deep: #3B73E6;
+  --marker-cobalt-tint: rgba(77, 136, 255, 0.15);
+  --dry-erase-ink: #F1F5F9;
+  --dry-erase-muted: #94A3B8;
+  --whiteboard-paper: #192030;
+  --desk-canvas: #111622;
+  --sketch-line: #2B354C;
+  --hollow-stroke: #64748B;
+
+  --correct-emerald: #22C55E;
+  --correct-tint: rgba(34, 197, 94, 0.14);
+  --trap-crimson: #F87171;
+  --trap-tint: rgba(248, 113, 113, 0.14);
+  --ragu-amber: #FBBF24;
+  --ragu-tint: rgba(251, 191, 36, 0.14);
+
+  --surface-subtle: #141B29;
+  --spine-bg: #162340;
+  --spine-active-bg: #4D88FF;
+  --spine-active-fg: #0B1120;
+  --scratch-dot: #334155;
+  --shadow-offset-ink: rgba(0, 0, 0, 0.35);
+  --shadow-offset-cobalt: rgba(77, 136, 255, 0.25);
+}
+
+/* Browser Surface Theming */
+::selection {
+  background-color: var(--marker-cobalt-tint);
+  color: var(--marker-cobalt);
+}
+
+* {
+  box-sizing: border-box;
+  caret-color: var(--marker-cobalt);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--desk-canvas);
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--desk-canvas);
+  color: var(--dry-erase-ink);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--sketch-line); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--hollow-stroke); }
+
+/* Typography Helpers */
+.font-marker {
+  font-family: 'Kalam', 'Patrick Hand', cursive;
+}
+
+.font-heading {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.font-math {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.hollow-marker {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--hollow-stroke);
+}
+
+/* Focus Accessibility */
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(29, 86, 232, 0.28);
+}
+
+/* App Shell: Left Cobalt Spine + Whiteboard Stage */
+.wb-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.wb-spine {
+  width: 244px;
+  flex-shrink: 0;
+  background-color: var(--spine-bg);
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 22px 16px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  z-index: 30;
+}
+
+.wb-stage {
+  flex: 1;
+  min-width: 0;
+  background-color: var(--desk-canvas);
+  padding: 28px 34px 48px;
+}
+
+.wb-stage-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+/* Spine Navigation Buttons */
+.spine-nav-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  border: 1.5px solid transparent;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.88);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, transform 140ms ease;
+}
+
+.spine-nav-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+}
+
+.spine-nav-btn.is-active {
+  background: var(--spine-active-bg);
+  color: var(--spine-active-fg);
+  box-shadow: 0 4px 12px rgba(10, 28, 77, 0.18);
+}
+
+/* Mobile Header & Bottom Tab Bar */
+.wb-mobile-bar {
+  display: none;
+}
+
+.wb-mobile-tabs {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .wb-shell {
+    flex-direction: column;
+  }
+  .wb-spine {
+    display: none;
+  }
+  .wb-mobile-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 35;
+    height: 58px;
+    padding: 0 16px;
+    background-color: var(--whiteboard-paper);
+    border-top: 4px solid var(--marker-cobalt);
+    border-bottom: 1.5px solid var(--sketch-line);
+  }
+  .wb-stage {
+    padding: 20px 16px 88px;
+  }
+  .wb-mobile-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    background-color: var(--whiteboard-paper);
+    border-top: 1.5px solid var(--sketch-line);
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+    gap: 4px;
+  }
+}
+
+.mob-tab-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 4px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: var(--dry-erase-muted);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mob-tab-btn.is-active {
+  background: var(--marker-cobalt-tint);
+  color: var(--marker-cobalt);
+}
+
+/* Whiteboard Paper Card */
+.wb-card {
+  background-color: var(--whiteboard-paper);
+  border: 1.5px solid var(--sketch-line);
+  border-radius: 14px;
+  color: var(--dry-erase-ink);
+}
+
+.wb-card-interactive {
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.wb-card-interactive:hover {
+  border-color: var(--marker-cobalt);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -6px var(--shadow-offset-cobalt);
+}
+
+/* Signature Crossing-Corner Frame (from Whiteboard Reference) */
+.sketch-frame {
+  position: relative;
+  background-color: var(--whiteboard-paper);
+  border: 2px solid var(--marker-cobalt);
+  border-radius: 4px;
+}
+
+.sketch-frame::before {
+  content: '';
+  position: absolute;
+  inset: -6px 7px -6px 7px;
+  border-left: 2px solid var(--marker-cobalt);
+  border-right: 2px solid var(--marker-cobalt);
+  pointer-events: none;
+}
+
+.sketch-frame::after {
+  content: '';
+  position: absolute;
+  inset: 7px -6px 7px -6px;
+  border-top: 2px solid var(--marker-cobalt);
+  border-bottom: 2px solid var(--marker-cobalt);
+  pointer-events: none;
+}
+
+/* Marker Swipe Badges (Organic brush-pill from reference "Assets") */
+.marker-swipe-ink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--dry-erase-ink);
+  color: var(--whiteboard-paper);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 5px 13px;
+  border-radius: 6px 10px 7px 9px;
+}
+
+.marker-swipe-cobalt {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--marker-cobalt);
+  color: #FFFFFF;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 5px 13px;
+  border-radius: 6px 10px 7px 9px;
+}
+
+/* Buttons */
+.btn-wb-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--marker-cobalt);
+  color: #FFFFFF;
+  border: 2px solid var(--marker-cobalt);
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.btn-wb-primary:hover:not(:disabled) {
+  background-color: var(--marker-cobalt-deep);
+  border-color: var(--marker-cobalt-deep);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px -4px var(--shadow-offset-cobalt);
+}
+
+.btn-wb-primary:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.btn-wb-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-wb-ink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--dry-erase-ink);
+  color: var(--whiteboard-paper);
+  border: 2px solid var(--dry-erase-ink);
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+
+.btn-wb-ink:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.btn-wb-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background-color: var(--whiteboard-paper);
+  color: var(--dry-erase-ink);
+  border: 1.5px solid var(--sketch-line);
+  border-radius: 10px;
+  padding: 9px 16px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+
+.btn-wb-outline:hover:not(:disabled) {
+  border-color: var(--marker-cobalt);
+  color: var(--marker-cobalt);
+  background-color: var(--marker-cobalt-tint);
+}
+
+.btn-wb-outline:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Segmented Filter Pills */
+.seg-pill {
+  padding: 7px 14px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--sketch-line);
+  background: var(--whiteboard-paper);
+  color: var(--dry-erase-muted);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 140ms ease;
+}
+
+.seg-pill:hover {
+  border-color: var(--marker-cobalt);
+  color: var(--marker-cobalt);
+}
+
+.seg-pill.is-active {
+  background: var(--marker-cobalt);
+  border-color: var(--marker-cobalt);
+  color: #FFFFFF;
+}
+
+/* Question Option Row + Coret Opsi */
+.opt-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.opt-card {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  padding: 13px 15px;
+  border-radius: 10px;
+  border: 1.5px solid var(--sketch-line);
+  background-color: var(--whiteboard-paper);
+  color: var(--dry-erase-ink);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease, opacity 140ms ease;
+}
+
+.opt-card:hover:not(:disabled) {
+  border-color: var(--marker-cobalt);
+  background-color: var(--marker-cobalt-tint);
+}
+
+.opt-card.is-selected {
+  border: 2px solid var(--marker-cobalt);
+  background-color: var(--marker-cobalt-tint);
+}
+
+.opt-card.is-correct {
+  border: 2px solid var(--correct-emerald);
+  background-color: var(--correct-tint);
+}
+
+.opt-card.is-wrong {
+  border: 2px solid var(--trap-crimson);
+  background-color: var(--trap-tint);
+}
+
+.opt-card.is-eliminated {
+  opacity: 0.46;
+  background-color: var(--surface-subtle);
+}
+
+.opt-card.is-eliminated .opt-text {
+  text-decoration: line-through;
+  text-decoration-color: var(--trap-crimson);
+  text-decoration-thickness: 2px;
+}
+
+.opt-letter {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  background-color: var(--desk-canvas);
+  color: var(--dry-erase-ink);
+}
+
+.opt-card.is-selected .opt-letter {
+  background-color: var(--marker-cobalt);
+  color: #FFFFFF;
+}
+
+.opt-card.is-correct .opt-letter {
+  background-color: var(--correct-emerald);
+  color: #FFFFFF;
+}
+
+.opt-card.is-wrong .opt-letter {
+  background-color: var(--trap-crimson);
+  color: #FFFFFF;
+}
+
+.opt-cut-btn {
+  width: 36px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  border: 1.5px solid var(--sketch-line);
+  background-color: var(--whiteboard-paper);
+  color: var(--dry-erase-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 140ms ease;
+}
+
+.opt-cut-btn:hover {
+  border-color: var(--trap-crimson);
+  color: var(--trap-crimson);
+  background-color: var(--trap-tint);
+}
+
+.opt-cut-btn.is-cut {
+  border-color: var(--trap-crimson);
+  background-color: var(--trap-tint);
+  color: var(--trap-crimson);
+}
+
+/* Progressive Clue Cloud */
+.clue-cloud {
+  background-color: var(--marker-cobalt-tint);
+  border: 1.5px dashed var(--marker-cobalt);
+  border-radius: 14px;
+  padding: 14px 16px;
+  animation: revealSlide 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes revealSlide {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Math Tables & Figural Matrix inside Questions */
+.math-box {
+  border-collapse: collapse;
+  margin: 0.65rem 0;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.math-box td,
+.math-box th {
+  border: 1.8px solid var(--dry-erase-ink);
+  min-width: 58px;
+  height: 42px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.94rem;
+  padding: 0.3rem 0.75rem;
+  background: var(--whiteboard-paper);
+  color: var(--dry-erase-ink);
+}
+
+.math-box th {
+  background: var(--marker-cobalt-tint);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.8rem;
+  color: var(--marker-cobalt);
+}
+
+.math-box td.unknown {
+  background: var(--marker-cobalt-tint);
+  color: var(--marker-cobalt);
+  font-weight: 800;
+}
+
+.fig-matrix {
+  border-collapse: collapse;
+  margin: 0.65rem 0;
+}
+
+.fig-matrix td {
+  border: 2px solid #181C24;
+  width: 82px;
+  height: 82px;
+  padding: 4px;
+  background: #FFFFFF;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.fig-matrix td.unknown {
+  background: #EEF4FF;
+  color: #1D56E8;
+  font-weight: 800;
+  font-size: 1.5rem;
+}
+
+/* Scratchpad Canvas (Dot-grid Whiteboard) */
+.scratchpad-surface {
+  background-color: #FFFFFF;
+  background-image: radial-gradient(#CBD5E1 1.2px, transparent 1.2px);
+  background-size: 16px 16px;
+  border: 1.5px solid var(--sketch-line);
+  border-radius: 12px;
+  touch-action: none;
+  cursor: crosshair;
+  display: block;
+  width: 100%;
+}
+
+html.dark .scratchpad-surface {
+  background-color: #131926;
+  background-image: radial-gradient(#334155 1.2px, transparent 1.2px);
+}
+
+/* Question Reading Measure */
+.stem-readable {
+  max-width: 68ch;
+  line-height: 1.68;
+  font-size: 0.97rem;
+}
+
+/* Error Tag Pills */
+.err-tag-btn {
+  padding: 5px 11px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--sketch-line);
+  background: var(--whiteboard-paper);
+  color: var(--dry-erase-muted);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 140ms ease;
+}
+
+.err-tag-btn:hover {
+  border-color: var(--trap-crimson);
+  color: var(--trap-crimson);
+}
+
+.err-tag-btn.is-active {
+  background: var(--trap-crimson);
+  border-color: var(--trap-crimson);
+  color: #FFFFFF;
+}
+
+/* Flash Drill Countdown Bar */
+.flash-bar-track {
+  width: 100%;
+  height: 8px;
+  background: var(--marker-cobalt-tint);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.flash-bar-fill {
+  height: 100%;
+  background: var(--marker-cobalt);
+  transition: width 250ms linear, background-color 200ms ease;
+}
+
+/* Dark mode tweaks for Tailwind utility text inside dynamic stems */
+html.dark .text-slate-900,
+html.dark .text-slate-800 {
+  color: #F1F5F9 !important;
+}
+html.dark .text-slate-600,
+html.dark .text-slate-500 {
+  color: #94A3B8 !important;
+}
+html.dark .bg-slate-100,
+html.dark .bg-slate-50 {
+  background-color: #141B29 !important;
+}
+html.dark .border-slate-200,
+html.dark .border-slate-300 {
+  border-color: #2B354C !important;
+}
