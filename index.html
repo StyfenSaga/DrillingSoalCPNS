@@ -3,428 +3,465 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#1B4FD8" />
-  <title>Drilling HOTS · SKD CPNS 2027</title>
+  <title>Drilling CPNS 2027 — Latihan HOTS TIU, TWK &amp; TKP</title>
+  <meta name="description" content="Platform latihan soal HOTS SKD CPNS 2027 (TIU, TWK, TKP) sesuai KepmenPANRB 674/2026 dengan petunjuk bertahap, coret opsi, dan pembahasan cara cepat." />
+  <meta name="theme-color" content="#F7F7F5" />
   <link rel="manifest" href="manifest.json" />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/whiteboard.css" />
 </head>
 <body>
-  <!-- ARCHITECTURAL 56PX TOP BAR -->
-  <header class="top-bar">
-    <!-- Standard Idle Header -->
-    <div id="hdr-main" class="wrap flex items-center justify-between gap-6">
-      <div class="flex items-center gap-8">
-        <button id="btn-brand-home" type="button" class="flex items-center gap-2 text-left">
-          <span class="w-2.5 h-2.5 rounded-sm bg-[var(--cobalt)]"></span>
-          <span class="font-semibold text-[14.5px] tracking-tight text-[var(--ink)]">Drilling SKD</span>
-          <span class="font-mono-data text-[11px] text-[var(--ink-3)]">2027</span>
-        </button>
 
-        <nav class="nav-tabs" aria-label="Navigasi Utama">
-          <button data-nav="daily" type="button" class="nav-tab is-active">
-            <span>Harian</span>
-            <span id="nav-due-badge" class="hidden font-mono-data text-[10px] font-bold px-1.5 py-0.5 rounded bg-[var(--warn-tint)] text-[var(--warn)]">0</span>
-          </button>
-          <button data-nav="topics" type="button" class="nav-tab">
-            <span>Topik HOTS</span>
-          </button>
-          <button data-nav="clinic" type="button" class="nav-tab">
-            <span>Klinik Salah</span>
-            <span id="nav-vault-badge" class="hidden font-mono-data text-[10px] font-bold px-1.5 py-0.5 rounded bg-[var(--bg-subtle)] text-[var(--ink-2)]">0</span>
-          </button>
-          <button data-nav="kamus" type="button" class="nav-tab">
-            <span>Kamus Pola</span>
-          </button>
-        </nav>
-      </div>
-
-      <div class="flex items-center gap-3">
-        <span class="hidden sm:inline-flex items-center gap-1.5 font-mono-data text-xs text-[var(--ink-3)]">
-          <span>Streak</span>
-          <strong id="hdr-streak-val" class="text-[var(--ink)]">0d</strong>
+  <!-- ================= TOP NAVIGATION ================= -->
+  <header class="topbar" id="main-topbar">
+    <div class="topbar-inner">
+      <button type="button" class="brand" id="btn-brand-home" aria-label="Kembali ke Beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
         </span>
-        <span class="hidden sm:block h-4 w-px bg-[var(--line)]"></span>
-        <button id="btn-theme-toggle" type="button" class="w-8 h-8 rounded-md hover:bg-[var(--bg-subtle)] flex items-center justify-center text-[var(--ink-2)] transition" title="Ganti Mode Terang / Gelap" aria-label="Ganti Mode Terang atau Gelap">
-          <svg id="theme-icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-          <svg id="theme-icon-sun" class="hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-        </button>
-      </div>
-    </div>
+        <span class="brand-name">Drilling CPNS</span>
+        <span class="brand-year">2027</span>
+      </button>
 
-    <!-- Distraction-Free Drill Header -->
-    <div id="hdr-drill" class="hidden wrap flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3 min-w-0">
-        <button id="btn-exit-drill" type="button" class="text-xs font-medium text-[var(--ink-3)] hover:text-[var(--ink)] transition shrink-0">
-          ← Keluar
+      <nav class="nav-pill-group" id="desktop-nav" aria-label="Navigasi Utama">
+        <button type="button" class="nav-pill is-active" data-nav="beranda">Beranda</button>
+        <button type="button" class="nav-pill" data-nav="evaluasi">
+          Evaluasi
+          <span class="nav-count is-hidden" id="nav-eval-badge">0</span>
         </button>
-        <span class="h-4 w-px bg-[var(--line)]"></span>
-        <span id="d-sub-badge" class="font-mono-data text-[11px] font-bold text-[var(--cobalt)] shrink-0">TIU</span>
-        <span id="d-topic-title" class="text-sm font-semibold truncate text-[var(--ink)]">Topik Drilling</span>
-        <span id="d-mode-pill" class="hidden md:inline text-xs text-[var(--ink-3)] shrink-0">· Bedah Pola</span>
-      </div>
+        <button type="button" class="nav-pill" data-nav="ringkasan">Ringkasan</button>
+      </nav>
 
-      <div class="flex items-center gap-3 shrink-0">
-        <div id="q-pace-pill" class="inline-flex items-center gap-1.5 font-mono-data text-xs font-semibold px-2.5 py-1 rounded border border-[var(--line)] bg-[var(--bg-subtle)]">
-          <span id="q-sec-display">0 dtk</span>
-          <span id="d-target-short" class="text-[var(--ink-3)]">/ 45 dtk</span>
+      <div class="topbar-right">
+        <div class="streak-chip" title="Hari latihan berturut-turut">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+          <span id="nav-streak">0 hari</span>
         </div>
-        <button id="btn-theme-toggle-drill" type="button" class="w-8 h-8 rounded-md hover:bg-[var(--bg-subtle)] flex items-center justify-center text-[var(--ink-2)] transition" title="Ganti Tema" aria-label="Ganti Tema">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <button type="button" class="icon-btn" id="btn-theme-toggle" aria-label="Ganti mode terang atau gelap" title="Mode gelap / terang">
+          <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg id="theme-icon-sun" class="is-hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
         </button>
       </div>
     </div>
   </header>
 
-  <main class="main-wrap">
-
-    <!-- ============================================================
-         VIEW 01: DRILLING HARIAN (SWISS EDITORIAL WORKSPACE)
-         ============================================================ -->
-    <section id="view-daily" class="space-y-10">
-      <!-- Editorial Header Band (Directly on Paper — Zero Card Wrapper!) -->
-      <div class="pb-8 border-b border-[var(--line)] flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-        <div class="space-y-3 max-w-xl">
-          <h1 class="font-serif-editorial text-4xl sm:text-5xl leading-[1.05] text-[var(--ink)]">
-            Latihan HOTS SKD <span class="italic text-[var(--cobalt)]">CPNS 2027</span>
-          </h1>
-          <p class="text-[15px] text-[var(--ink-2)] leading-relaxed">
-            Acuan resmi KepmenPANRB 674/2026 (TIU, TWK, TKP). Pahami pola dulu, coret pengecoh, lalu kunci kecepatan lewat review berkala.
-          </p>
-          <div class="flex flex-wrap items-center gap-3 pt-2">
-            <button id="btn-start-adaptive" type="button" class="btn-cobalt">
-              <span>Mulai Micro-Drill 10 Soal</span>
-              <span>→</span>
-            </button>
-            <button id="btn-start-flash15" type="button" class="btn-line">
-              <span>Hitung Kilat 15 dtk</span>
-            </button>
-            <button id="btn-goto-topics" type="button" class="text-sm font-medium text-[var(--ink-3)] hover:text-[var(--ink)] underline underline-offset-4 px-1">
-              Lihat 13 Topik
-            </button>
-          </div>
-        </div>
-
-        <!-- Inline Metric Strip (Replaces 4 floating bottom KPI cards!) -->
-        <div id="global-stats" class="grid grid-cols-2 sm:grid-cols-4 gap-6 lg:gap-7 shrink-0 pt-2 lg:pt-0"></div>
-      </div>
-
-      <!-- Two-Column Architectural Workspace: Misi Hari Ini (Left) + 2x2 Matrix (Right) -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-        <!-- Left 7 cols: Borderless Rule List -->
-        <div class="lg:col-span-7 space-y-4">
-          <div class="flex items-baseline justify-between gap-2">
-            <h2 class="text-base font-semibold tracking-tight">Misi Hari Ini</h2>
-            <span id="daily-date-label" class="font-mono-data text-xs text-[var(--ink-3)]"></span>
-          </div>
-
-          <div id="daily-mission-list" class="rule-list"></div>
-
-          <!-- Minimal Weekly Focus Strip -->
-          <div class="pt-4 space-y-2">
-            <div class="flex items-center justify-between text-xs text-[var(--ink-3)]">
-              <span class="font-semibold text-[var(--ink)]">Fokus Jadwal Mingguan</span>
-              <span class="font-mono-data">Target 465+ · 45–60 mnt/hari</span>
-            </div>
-            <p id="daily-tutor-tip" class="text-sm text-[var(--ink-2)] leading-relaxed"></p>
-          </div>
-        </div>
-
-        <!-- Right 5 cols: Crisp 2x2 Crosshair Quadrant Matrix -->
-        <div class="lg:col-span-5 space-y-4">
-          <div class="flex items-baseline justify-between gap-2">
-            <h2 class="text-base font-semibold tracking-tight">Matriks 4 Kuadran</h2>
-            <span class="font-mono-data text-xs text-[var(--ink-3)]">Kecepatan × Akurasi</span>
-          </div>
-
-          <div id="quadrant-grid" class="quad-matrix"></div>
-          <p id="quadrant-diagnosis" class="text-xs sm:text-[13px] text-[var(--ink-2)] leading-relaxed"></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         VIEW 02: TOPIK HOTS (STRUCTURED MASTER INDEX — NO CARD BLOAT!)
-         ============================================================ -->
-    <section id="view-topics" class="hidden space-y-6">
-      <div class="pb-6 border-b border-[var(--line)] flex flex-col lg:flex-row lg:items-end justify-between gap-5">
-        <div class="space-y-1.5">
-          <h1 class="font-serif-editorial text-3xl sm:text-4xl leading-none">Indeks Topik HOTS (674/2026)</h1>
-          <p id="cfg-mode-hint" class="text-sm text-[var(--ink-2)]"></p>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-3 shrink-0">
-          <div class="inline-flex items-center gap-1 p-0.5 rounded-md border border-[var(--line-strong)] bg-[var(--bg-subtle)]">
-            <button id="cfg-mode-learn" type="button" class="filter-tab is-active !py-1 !px-3 !text-xs">Bedah Pola</button>
-            <button id="cfg-mode-pace" type="button" class="filter-tab !py-1 !px-3 !text-xs">Refleks Pace</button>
-          </div>
-          <div class="inline-flex items-center gap-0.5 p-0.5 rounded-md border border-[var(--line-strong)] bg-[var(--bg-subtle)]">
-            <button id="cfg-count-5" type="button" class="filter-tab !py-1 !px-2.5 !text-xs font-mono-data">5</button>
-            <button id="cfg-count-10" type="button" class="filter-tab is-active !py-1 !px-2.5 !text-xs font-mono-data">10</button>
-            <button id="cfg-count-15" type="button" class="filter-tab !py-1 !px-2.5 !text-xs font-mono-data">15</button>
-          </div>
+  <!-- ================= DRILL FOCUS TOPBAR ================= -->
+  <header class="drill-topbar is-hidden" id="drill-topbar">
+    <div class="drill-topbar-inner">
+      <div class="drill-topbar-left">
+        <button type="button" class="btn-back" id="btn-exit-drill">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          <span>Kembali</span>
+        </button>
+        <div class="drill-title-group">
+          <span class="cat-badge" id="drill-cat-badge">TIU</span>
+          <h1 class="drill-topic-title" id="drill-topic-title">Materi Latihan</h1>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-1.5">
-          <button data-sub="ALL" type="button" class="sub-tab filter-tab is-active">Semua (13)</button>
-          <button data-sub="TIU" type="button" class="sub-tab filter-tab">TIU · 9</button>
-          <button data-sub="TWK" type="button" class="sub-tab filter-tab">TWK · 2</button>
-          <button data-sub="TKP" type="button" class="sub-tab filter-tab">TKP · 2</button>
+      <div class="drill-topbar-center">
+        <span class="drill-step-label" id="drill-step-label">Soal 1 dari 10</span>
+        <div class="drill-progress-bar">
+          <div class="drill-progress-fill" id="drill-progress-fill"></div>
         </div>
-        <button id="btn-reset-stats" type="button" class="text-xs text-[var(--ink-3)] hover:text-[var(--err)] transition">
-          Reset statistik lokal
+      </div>
+
+      <div class="drill-topbar-right">
+        <span class="drill-mode-pill" id="drill-mode-badge">Mode Belajar</span>
+        <div class="timer-chip" id="timer-pill" title="Waktu pengerjaan soal ini">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span id="timer-elapsed">0 dtk</span>
+          <span class="timer-sep">/</span>
+          <span id="timer-target" class="timer-target">50 dtk</span>
+        </div>
+        <button type="button" class="icon-btn" id="btn-drill-theme" aria-label="Ganti tema">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
       </div>
+    </div>
+  </header>
 
-      <!-- Master Index Table/List -->
-      <div id="topics-grid" class="rule-list"></div>
-    </section>
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="main-shell" id="main-shell">
 
-    <!-- ============================================================
-         VIEW 03: KLINIK SALAH, SRS & CATATAN PRIBADI
-         ============================================================ -->
-    <section id="view-clinic" class="hidden space-y-6">
-      <div class="pb-6 border-b border-[var(--line)] flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div class="space-y-1.5">
-          <h1 class="font-serif-editorial text-3xl sm:text-4xl leading-none">Klinik Salah &amp; Spaced Repetition</h1>
-          <p class="text-sm text-[var(--ink-2)]">Antrean review otomatis H+1 → H+3 → H+7 → H+14, peta penyebab kesalahan, dan catatan pribadi Anda.</p>
-        </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <button id="btn-export-data" type="button" class="btn-line !py-1.5 !px-3 !text-xs">Export JSON</button>
-          <label class="btn-line !py-1.5 !px-3 !text-xs cursor-pointer">
-            <span>Import JSON</span>
-            <input id="input-import-data" type="file" accept="application/json" class="hidden" />
-          </label>
-        </div>
-      </div>
+    <!-- ==================== VIEW 1: BERANDA ==================== -->
+    <section class="view-page" id="view-beranda">
 
-      <!-- Inline Error Taxonomy Bar -->
-      <div id="clinic-error-summary" class="grid grid-cols-2 sm:grid-cols-4 border border-[var(--line)] rounded-lg divide-y sm:divide-y-0 sm:divide-x divide-[var(--line)]"></div>
-
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-1.5">
-          <button id="clinic-tab-bank" type="button" class="filter-tab is-active">Antrean SRS &amp; Bank</button>
-          <button id="clinic-tab-history" type="button" class="filter-tab">Riwayat Sesi</button>
-        </div>
-        <div id="clinic-bank-actions" class="flex flex-wrap items-center gap-2">
-          <button id="btn-drill-due" type="button" class="hidden btn-cobalt !py-1.5 !px-3.5 !text-xs">Review Jatuh Tempo</button>
-          <button id="btn-drill-vault" type="button" class="hidden btn-ink !py-1.5 !px-3.5 !text-xs">Drilling Filter Ini</button>
-          <button id="btn-clear-vault" type="button" class="hidden text-xs text-[var(--err)] hover:underline px-2 py-1">Kosongkan</button>
-        </div>
-      </div>
-
-      <div id="clinic-panel-bank" class="space-y-4">
-        <div class="flex flex-wrap items-center gap-1.5">
-          <button data-vfilter="ALL" type="button" class="vfilter-btn filter-tab is-active !text-xs">Semua</button>
-          <button data-vfilter="DUE" type="button" class="vfilter-btn filter-tab !text-xs">Jatuh Tempo</button>
-          <button data-vfilter="BOOKMARK" type="button" class="vfilter-btn filter-tab !text-xs">Disimpan</button>
-          <button data-vfilter="TIU" type="button" class="vfilter-btn filter-tab !text-xs">TIU</button>
-          <button data-vfilter="TWK" type="button" class="vfilter-btn filter-tab !text-xs">TWK</button>
-          <button data-vfilter="TKP" type="button" class="vfilter-btn filter-tab !text-xs">TKP</button>
-        </div>
-        <div id="clinic-bank-list" class="rule-list"></div>
-      </div>
-
-      <div id="clinic-panel-history" class="hidden">
-        <div id="clinic-history-list" class="rule-list"></div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         VIEW 04: KAMUS POLA 674/2026
-         ============================================================ -->
-    <section id="view-kamus" class="hidden space-y-6">
-      <div class="pb-6 border-b border-[var(--line)] flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div class="space-y-1.5">
-          <h1 class="font-serif-editorial text-3xl sm:text-4xl leading-none">Kamus Pola 674/2026</h1>
-          <p class="text-sm text-[var(--ink-2)]">Pecahan istimewa TIU, pembeda konsep kembar TWK, radar EYD V, dan filter 3 langkah Skor 5 vs 4 TKP.</p>
-        </div>
-        <button id="btn-kamus-flash" type="button" class="btn-cobalt !py-2 !px-4 !text-xs shrink-0">Uji Hitung Kilat 15 dtk →</button>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-1.5">
-        <button data-ktab="peta" type="button" class="ktab-btn filter-tab is-active">Peta 674/2026</button>
-        <button data-ktab="tiu" type="button" class="ktab-btn filter-tab">TIU · Pecahan &amp; Rumus</button>
-        <button data-ktab="twk" type="button" class="ktab-btn filter-tab">TWK · Konsep &amp; EYD V</button>
-        <button data-ktab="tkp" type="button" class="ktab-btn filter-tab">TKP · Filter Skor 5 vs 4</button>
-      </div>
-
-      <div id="kamus-content" class="space-y-6"></div>
-    </section>
-
-    <!-- ============================================================
-         VIEW 05: ACTIVE DRILLING (EDITORIAL EXAM PAPER — ZERO CARD BLOAT)
-         ============================================================ -->
-    <section id="view-drill" class="hidden space-y-5">
-      <!-- Thin Progress Hairline -->
-      <div class="w-full h-[2px] bg-[var(--line)] overflow-hidden">
-        <div id="d-progress-bar" class="h-full bg-[var(--cobalt)] transition-all duration-300" style="width: 10%"></div>
-      </div>
-
-      <!-- Flash 15s Strip -->
-      <div id="flash-bar-wrap" class="hidden space-y-1.5">
-        <div class="flex items-center justify-between text-xs font-medium text-[var(--ink-2)]">
-          <span>Klinik Hitung Kilat · Target 15 detik</span>
-          <span id="flash-sec-left" class="font-mono-data font-bold text-[var(--cobalt)]">15 dtk</span>
-        </div>
-        <div class="flash-track"><div id="flash-bar-fill" class="flash-fill" style="width:100%"></div></div>
-      </div>
-
-      <div class="flex flex-col lg:flex-row lg:items-start gap-10">
-        <!-- Left: Pure Paper Question Column -->
-        <div class="flex-1 min-w-0 space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-2.5">
-              <span id="d-q-counter" class="font-mono-data text-sm font-semibold text-[var(--ink)]">Soal 1 / 10</span>
-              <span id="d-srs-tag" class="hidden text-[11px] font-semibold px-2 py-0.5 rounded bg-[var(--warn-tint)] text-[var(--warn)]">Review SRS</span>
-            </div>
-
-            <div class="flex items-center gap-1.5">
-              <button id="btn-clue" type="button" class="btn-line !py-1 !px-2.5 !text-xs" title="Petunjuk Bertahap (H)">
-                <span id="btn-clue-label">Clue 1</span>
-              </button>
-              <button id="btn-flag-q" type="button" class="btn-line !py-1 !px-2.5 !text-xs" title="Tandai Ragu (R)">
-                <span>Ragu</span>
-              </button>
-              <button id="btn-bookmark-q" type="button" class="btn-line !py-1 !px-2.5 !text-xs" title="Simpan ke Klinik (B)">
-                <span id="btn-bm-label">Simpan</span>
-              </button>
-            </div>
-          </div>
-
-          <div id="d-clue-box" class="hidden clue-box space-y-2 text-xs sm:text-sm"></div>
-
-          <div id="d-stem" class="stem-paper space-y-3 overflow-x-auto"></div>
-
-          <div id="d-options" class="space-y-2"></div>
-
-          <div id="d-instant-box" class="hidden explain-box space-y-3 text-sm"></div>
-
-          <!-- Clean Bottom Action Bar -->
-          <div class="pt-5 border-t border-[var(--line)] flex flex-wrap items-center justify-between gap-3">
-            <button id="btn-d-prev" type="button" class="btn-line !py-2 !px-3.5 !text-xs sm:!text-sm">
-              ← Sebelumnya
+      <!-- Clean Hero Action Card -->
+      <div class="hero-card">
+        <div class="hero-main">
+          <div class="hero-greeting" id="hero-greeting">Fokus Latihan Hari Ini</div>
+          <h1 class="hero-title" id="hero-title">Siap latihan soal CPNS 2027?</h1>
+          <p class="hero-desc" id="hero-desc">
+            Kerjakan 10 soal HOTS sesuai kisi-kisi terbaru, pelajari trik cepatnya langsung di tempat, dan ulangi soal yang masih keliru.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn-primary btn-lg" id="btn-hero-start">
+              <span id="btn-hero-start-label">Mulai Latihan Hari Ini (10 Soal)</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </button>
+            <button type="button" class="btn-soft btn-lg" id="btn-hero-flash">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <span>Hitung Cepat 15 dtk</span>
+            </button>
+          </div>
+        </div>
 
-            <div class="hidden xl:flex items-center gap-2 text-[11px] text-[var(--ink-3)] font-mono-data">
-              <span>A–E Pilih</span> · <span>Enter Cek/Lanjut</span> · <span>H Clue</span> · <span>R Ragu</span>
+        <div class="hero-summary" aria-label="Ringkasan progres">
+          <div class="summary-item">
+            <span class="summary-label">Soal Dikerjakan</span>
+            <strong class="summary-value" id="home-total-done">0</strong>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Rata-rata Akurasi</span>
+            <strong class="summary-value is-accent" id="home-avg-acc">&mdash;</strong>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Perlu Diulang</span>
+            <button type="button" class="summary-link-val" id="btn-home-due">
+              <strong id="home-due-count">0 soal</strong>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review Reminder Banner (only visible when there are due review items) -->
+      <div class="reminder-bar is-hidden" id="home-reminder-bar">
+        <div class="reminder-text">
+          <span class="reminder-dot" aria-hidden="true"></span>
+          <span id="home-reminder-msg">Ada soal yang siap diulang hari ini agar makin ingat polanya.</span>
+        </div>
+        <button type="button" class="btn-outline btn-sm" id="btn-home-review-now">Ulangi Sekarang</button>
+      </div>
+
+      <!-- Core Section: Pilih Materi Latihan -->
+      <section class="section-block" aria-labelledby="heading-pilih-materi">
+        <div class="section-top">
+          <div>
+            <h2 class="section-title" id="heading-pilih-materi">Pilih Materi Latihan</h2>
+            <p class="section-sub" id="mode-helper-text">Mode Belajar: dilengkapi petunjuk bertahap, coret opsi, dan pembahasan langsung tiap soal.</p>
+          </div>
+
+          <div class="session-controls" aria-label="Pengaturan sesi latihan">
+            <div class="seg-control" role="group" aria-label="Mode latihan">
+              <button type="button" class="seg-btn is-active" id="mode-btn-guided" data-mode="guided">Mode Belajar</button>
+              <button type="button" class="seg-btn" id="mode-btn-pace" data-mode="pace">Uji Kecepatan</button>
             </div>
-
-            <div class="flex items-center gap-2">
-              <button id="btn-d-check" type="button" class="hidden btn-ink !py-2 !px-4 !text-xs sm:!text-sm">
-                Cek Kunci
-              </button>
-              <button id="btn-d-next" type="button" class="btn-cobalt !py-2 !px-4 !text-xs sm:!text-sm">
-                Lanjut →
-              </button>
+            <div class="seg-control" role="group" aria-label="Jumlah soal">
+              <button type="button" class="seg-btn" data-count="5">5</button>
+              <button type="button" class="seg-btn is-active" data-count="10">10</button>
+              <button type="button" class="seg-btn" data-count="15">15</button>
             </div>
           </div>
         </div>
 
-        <!-- Right: Minimal Vertical-Ruled Peta Sesi -->
-        <aside class="w-full lg:w-[230px] shrink-0 lg:pl-7 lg:border-l border-[var(--line)] lg:sticky lg:top-20 space-y-4">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-[var(--ink-2)]">Peta Sesi</span>
-            <span id="nav-answered-count" class="font-mono-data text-xs font-semibold text-[var(--cobalt)]">0 / 10</span>
-          </div>
-
-          <div id="d-nav-grid" class="grid grid-cols-5 gap-1.5"></div>
-
-          <div class="grid grid-cols-2 gap-y-1.5 gap-x-2 pt-3 border-t border-[var(--line)] text-[11px] text-[var(--ink-3)]">
-            <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[var(--cobalt)]"></span> Terjawab</div>
-            <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[var(--warn)]"></span> Ragu</div>
-            <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[var(--ok)]"></span> Tepat</div>
-            <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[var(--err)]"></span> Meleset</div>
-          </div>
-
-          <button id="btn-finish-now" type="button" class="btn-line w-full !py-2 !text-xs font-semibold">
-            Selesai &amp; Evaluasi
+        <!-- 3 Clear Subtes Pillar Tabs (+ Semua) -->
+        <div class="subtes-tabs" id="subtes-tabs" role="tablist" aria-label="Pilih subtes SKD">
+          <button type="button" class="subtes-tab is-active" data-cat="tiu" role="tab" aria-selected="true">
+            <span class="subtes-dot is-tiu"></span>
+            <span class="subtes-name">TIU</span>
+            <span class="subtes-desc">Hitungan &amp; Logika</span>
+            <span class="subtes-count">9 materi</span>
           </button>
-        </aside>
+          <button type="button" class="subtes-tab" data-cat="twk" role="tab" aria-selected="false">
+            <span class="subtes-dot is-twk"></span>
+            <span class="subtes-name">TWK</span>
+            <span class="subtes-desc">Pilar &amp; Bahasa</span>
+            <span class="subtes-count">2 materi</span>
+          </button>
+          <button type="button" class="subtes-tab" data-cat="tkp" role="tab" aria-selected="false">
+            <span class="subtes-dot is-tkp"></span>
+            <span class="subtes-name">TKP</span>
+            <span class="subtes-desc">Situasi Kerja</span>
+            <span class="subtes-count">2 materi</span>
+          </button>
+          <button type="button" class="subtes-tab" data-cat="all" role="tab" aria-selected="false">
+            <span class="subtes-name">Semua</span>
+            <span class="subtes-count">13</span>
+          </button>
+        </div>
+
+        <!-- Clean 2-Column Topic Cards -->
+        <div class="topic-grid" id="topic-list"></div>
+      </section>
+
+    </section>
+
+    <!-- ==================== VIEW 2: EVALUASI ==================== -->
+    <section class="view-page is-hidden" id="view-evaluasi">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Evaluasi &amp; Progres</h1>
+          <p class="page-desc">Pantau kecepatan, akurasi, dan ulangi soal yang masih keliru atau kamu simpan.</p>
+        </div>
+        <div class="page-head-actions">
+          <button type="button" class="btn-primary" id="btn-eval-drill-all">Latih Ulang Soal Ini</button>
+          <button type="button" class="btn-ghost-danger" id="btn-reset-stats">Reset Data</button>
+        </div>
+      </div>
+
+      <!-- Clean 4-Metric Progress Strip -->
+      <div class="eval-metrics">
+        <div class="metric-card">
+          <span class="metric-label">Materi Dikuasai (&ge;80%)</span>
+          <strong class="metric-val"><span id="eval-mastered">0</span><span class="metric-unit"> / 13</span></strong>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Total Soal Dikerjakan</span>
+          <strong class="metric-val" id="eval-total-q">0</strong>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Sesi Selesai</span>
+          <strong class="metric-val" id="eval-sessions">0</strong>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Rata-rata Penguasaan</span>
+          <strong class="metric-val is-accent" id="eval-avg-acc">&mdash;</strong>
+        </div>
+      </div>
+
+      <!-- Speed & Accuracy Breakdown -->
+      <div class="surface-panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Peta Kecepatan &amp; Ketepatan</h2>
+            <p class="panel-sub" id="quad-advice">Selesaikan 1 sesi latihan untuk melihat kebiasaan menjawabmu.</p>
+          </div>
+          <span class="panel-meta" id="eval-weekly-tip">Tips hari ini</span>
+        </div>
+
+        <div class="pace-grid">
+          <div class="pace-item">
+            <div class="pace-item-top">
+              <span class="status-dot is-ok"></span>
+              <span class="pace-name">Cepat &amp; Benar</span>
+            </div>
+            <strong class="pace-num" id="q-fast-right">0</strong>
+            <span class="pace-hint">Pola sudah dikuasai</span>
+          </div>
+          <div class="pace-item">
+            <div class="pace-item-top">
+              <span class="status-dot is-warn"></span>
+              <span class="pace-name">Benar tapi Masih Lama</span>
+            </div>
+            <strong class="pace-num" id="q-slow-right">0</strong>
+            <span class="pace-hint">Latih trik lebih singkat</span>
+          </div>
+          <div class="pace-item">
+            <div class="pace-item-top">
+              <span class="status-dot is-err"></span>
+              <span class="pace-name">Cepat tapi Keliru</span>
+            </div>
+            <strong class="pace-num" id="q-fast-wrong">0</strong>
+            <span class="pace-hint">Hati-hati jebakan opsi</span>
+          </div>
+          <div class="pace-item">
+            <div class="pace-item-top">
+              <span class="status-dot is-muted"></span>
+              <span class="pace-name">Belum Pahami Pola</span>
+            </div>
+            <strong class="pace-num" id="q-slow-wrong">0</strong>
+            <span class="pace-hint">Baca ulang pembahasan</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review Queue / Mistakes / Bookmarks -->
+      <div class="surface-panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Daftar Soal untuk Diulang</h2>
+          <div class="filter-pills" id="clinic-filter-bar">
+            <button type="button" class="filter-pill is-active" data-clinic="due">Perlu Diulang (<span id="count-due">0</span>)</button>
+            <button type="button" class="filter-pill" data-clinic="wrong">Salah (<span id="count-wrong">0</span>)</button>
+            <button type="button" class="filter-pill" data-clinic="saved">Disimpan (<span id="count-saved">0</span>)</button>
+          </div>
+        </div>
+        <div class="review-list" id="clinic-list"></div>
       </div>
     </section>
 
-    <!-- ============================================================
-         VIEW 06: SUMMARY & 4-QUADRANT REVIEW
-         ============================================================ -->
-    <section id="view-summary" class="hidden space-y-8">
-      <div class="pb-6 border-b border-[var(--line)] flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+    <!-- ==================== VIEW 3: RINGKASAN ==================== -->
+    <section class="view-page is-hidden" id="view-ringkasan">
+      <div class="page-head">
         <div>
-          <h1 id="sum-title" class="font-serif-editorial text-3xl sm:text-4xl leading-none">Evaluasi Sesi</h1>
-          <p id="sum-topic-label" class="text-sm text-[var(--ink-2)] mt-1.5"></p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="btn-retry-wrong" type="button" class="hidden btn-ink !py-2 !px-3.5 !text-xs sm:!text-sm">Ulangi Meleset</button>
-          <button id="btn-drill-again" type="button" class="btn-cobalt !py-2 !px-4 !text-xs sm:!text-sm">Drilling Baru →</button>
-          <button id="btn-sum-home" type="button" class="btn-line !py-2 !px-3.5 !text-xs sm:!text-sm">Kembali</button>
+          <h1 class="page-title">Ringkasan Materi &amp; Trik</h1>
+          <p class="page-desc">Catatan singkat rumus TIU, aturan EYD V &amp; pasal penting TWK, serta panduan skor 5 TKP.</p>
         </div>
       </div>
 
-      <div id="sum-kpis" class="grid grid-cols-2 sm:grid-cols-4 border border-[var(--line)] rounded-lg divide-y sm:divide-y-0 sm:divide-x divide-[var(--line)]"></div>
-      <div id="sum-quadrants" class="grid grid-cols-2 sm:grid-cols-4 border border-[var(--line)] rounded-lg divide-y sm:divide-y-0 sm:divide-x divide-[var(--line)]"></div>
-      <div id="sum-verdict" class="p-4 rounded-lg text-sm leading-relaxed border"></div>
+      <div class="filter-pills kamus-tabs" id="kamus-tabs" role="tablist">
+        <button type="button" class="filter-pill is-active" data-kamus="tiu">Rumus TIU</button>
+        <button type="button" class="filter-pill" data-kamus="twk">EYD &amp; UUD (TWK)</button>
+        <button type="button" class="filter-pill" data-kamus="tkp">Trik Skor 5 (TKP)</button>
+        <button type="button" class="filter-pill" data-kamus="kisi">Kisi-Kisi 2027</button>
+      </div>
 
-      <div class="space-y-4 pt-2">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-baseline gap-2.5">
-            <h2 class="text-base font-semibold">Bedah Soal &amp; Catatan</h2>
-            <span id="sum-review-count" class="font-mono-data text-xs text-[var(--ink-3)]"></span>
+      <div class="kamus-body" id="kamus-content"></div>
+    </section>
+
+    <!-- ==================== VIEW 4: RUANG LATIHAN ==================== -->
+    <section class="drill-page is-hidden" id="view-drill">
+      <div class="drill-layout">
+
+        <!-- Left: Clean Exam Question Paper -->
+        <article class="question-surface">
+          <div class="question-head">
+            <span class="q-badge" id="q-counter">Soal 1</span>
+            <div class="q-tools">
+              <button type="button" class="tool-pill" id="btn-clue">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+                <span id="btn-clue-label">Petunjuk</span>
+              </button>
+              <button type="button" class="tool-pill" id="btn-ragu">Ragu</button>
+              <button type="button" class="tool-pill" id="btn-bookmark">Simpan</button>
+            </div>
           </div>
-          <div class="flex flex-wrap items-center gap-1">
-            <button data-rfilter="ALL" type="button" class="rfilter-btn filter-tab is-active !text-xs">Semua</button>
-            <button data-rfilter="WRONG" type="button" class="rfilter-btn filter-tab !text-xs">Meleset (&lt;5)</button>
-            <button data-rfilter="SLOW" type="button" class="rfilter-btn filter-tab !text-xs">Lambat</button>
-            <button data-rfilter="FLAGGED" type="button" class="rfilter-btn filter-tab !text-xs">Ragu</button>
+
+          <!-- Progressive Clue Drawer -->
+          <div class="clue-card is-hidden" id="clue-box">
+            <div class="clue-label" id="clue-title">Petunjuk 1 · Langkah Awal</div>
+            <div class="clue-body" id="clue-text"></div>
+          </div>
+
+          <!-- Optional Visual / SVG / Table -->
+          <div class="q-visual is-hidden" id="q-visual"></div>
+
+          <!-- Question Text -->
+          <div class="q-text" id="q-text">Memuat soal...</div>
+
+          <!-- Options A-E -->
+          <div class="options-stack" id="options-list" role="radiogroup" aria-label="Pilihan jawaban"></div>
+
+          <!-- Tutor Explanation Panel -->
+          <div class="explain-card is-hidden" id="explain-box">
+            <div class="explain-head">
+              <div class="explain-verdict" id="explain-status"></div>
+              <span class="explain-time" id="explain-time"></span>
+            </div>
+            <div class="explain-content" id="explain-body"></div>
+
+            <!-- Collapsible Personal Note -->
+            <div class="note-area">
+              <button type="button" class="note-toggle-btn" id="btn-toggle-note">+ Tambah catatan pribadi</button>
+              <div class="note-editor is-hidden" id="note-editor-wrap">
+                <input type="text" id="inline-note-input" class="note-input" placeholder="Tulis trik singkat versi kamu agar tidak lupa..." />
+                <button type="button" class="btn-outline btn-sm" id="btn-save-inline-note">Simpan</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clear Bottom Navigation -->
+          <div class="question-foot">
+            <button type="button" class="btn-outline" id="btn-prev-q">Sebelumnya</button>
+            <div class="question-foot-right">
+              <button type="button" class="btn-primary is-hidden" id="btn-check-q">Periksa Jawaban</button>
+              <button type="button" class="btn-primary" id="btn-next-q">Berikutnya</button>
+              <button type="button" class="btn-primary is-hidden" id="btn-finish-q">Lihat Hasil</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Right: Clean Question Map -->
+        <aside class="drill-rail" aria-label="Nomor soal">
+          <div class="rail-card">
+            <div class="rail-head">
+              <span class="rail-title">Nomor Soal</span>
+              <span class="rail-progress" id="nav-answered">0 / 10</span>
+            </div>
+            <div class="q-grid" id="q-nav-grid"></div>
+            <div class="rail-legend">
+              <span><i class="leg-dot is-ans"></i>Dijawab</span>
+              <span><i class="leg-dot is-ok"></i>Benar</span>
+              <span><i class="leg-dot is-err"></i>Keliru</span>
+              <span><i class="leg-dot is-ragu"></i>Ragu</span>
+            </div>
+            <button type="button" class="btn-outline btn-full" id="btn-rail-finish">Selesaikan Sesi</button>
+          </div>
+          <p class="rail-tip">Tips: Klik ikon <strong>&times;</strong> di kanan opsi untuk mencoret jawaban yang pasti salah.</p>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: HASIL SESI ==================== -->
+    <section class="view-page is-hidden" id="view-summary">
+      <div class="summary-sheet">
+        <div class="summary-top">
+          <span class="summary-kicker">Sesi Selesai</span>
+          <h1 class="summary-title" id="sum-topic-title">Hasil Latihan</h1>
+          <p class="summary-verdict" id="sum-verdict-msg"></p>
+        </div>
+
+        <div class="summary-score-row">
+          <div class="score-tile">
+            <span class="score-tile-label">Akurasi</span>
+            <strong class="score-tile-val is-accent" id="sum-accuracy">0%</strong>
+          </div>
+          <div class="score-tile">
+            <span class="score-tile-label">Skor</span>
+            <strong class="score-tile-val" id="sum-score">0 / 50</strong>
+          </div>
+          <div class="score-tile">
+            <span class="score-tile-label">Rata-rata Waktu</span>
+            <strong class="score-tile-val" id="sum-avg-time">0 dtk</strong>
+          </div>
+          <div class="score-tile">
+            <span class="score-tile-label">Cepat &amp; Benar</span>
+            <strong class="score-tile-val is-ok" id="sum-fast-right">0</strong>
           </div>
         </div>
-        <div id="sum-review-list" class="rule-list"></div>
+
+        <div class="summary-actions">
+          <button type="button" class="btn-primary" id="btn-sum-retry-wrong">Ulangi yang Salah</button>
+          <button type="button" class="btn-outline" id="btn-sum-next-set">Latihan Set Baru</button>
+          <button type="button" class="btn-ghost" id="btn-sum-home">Kembali ke Beranda</button>
+        </div>
+
+        <div class="summary-review-block">
+          <h2 class="panel-title">Pembahasan Tiap Soal</h2>
+          <div class="summary-review-list" id="sum-review-list"></div>
+        </div>
       </div>
     </section>
 
   </main>
 
-  <!-- MOBILE BOTTOM NAV -->
-  <nav id="mob-bottom-nav" class="mob-bar" aria-label="Navigasi Mobile">
-    <button data-nav="daily" type="button" class="mob-btn is-active">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><path d="m9 16 2 2 4-4"/></svg>
-      <span>Harian</span>
+  <!-- ================= MOBILE BOTTOM NAVIGATION ================= -->
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Navigasi Mobile">
+    <button type="button" class="mnav-btn is-active" data-nav="beranda">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Beranda</span>
     </button>
-    <button data-nav="topics" type="button" class="mob-btn">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-      <span>Topik</span>
+    <button type="button" class="mnav-btn" data-nav="evaluasi">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+      <span>Evaluasi</span>
     </button>
-    <button data-nav="clinic" type="button" class="mob-btn">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
-      <span>Klinik</span>
-    </button>
-    <button data-nav="kamus" type="button" class="mob-btn">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-      <span>Kamus</span>
+    <button type="button" class="mnav-btn" data-nav="ringkasan">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+      <span>Ringkasan</span>
     </button>
   </nav>
 
-  <!-- Confirmation Modal -->
-  <div id="modal-confirm" class="hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
-    <div class="bg-[var(--bg)] border border-[var(--line-strong)] rounded-lg max-w-sm w-full p-6 space-y-4 shadow-xl">
-      <h3 id="modal-title" class="text-base font-semibold">Konfirmasi</h3>
-      <p id="modal-desc" class="text-sm text-[var(--ink-2)] leading-relaxed"></p>
-      <div class="flex items-center justify-end gap-2 pt-1">
-        <button id="btn-modal-cancel" type="button" class="btn-line !py-1.5 !px-3.5 !text-xs">Batal</button>
-        <button id="btn-modal-ok" type="button" class="btn-cobalt !py-1.5 !px-3.5 !text-xs">Ya, Lanjutkan</button>
+  <!-- ================= CONFIRM MODAL ================= -->
+  <div class="modal-backdrop is-hidden" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <h3 class="modal-title" id="modal-title">Konfirmasi</h3>
+      <p class="modal-desc" id="modal-desc"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn-outline" id="modal-cancel">Batal</button>
+        <button type="button" class="btn-primary" id="modal-confirm">Lanjutkan</button>
       </div>
     </div>
   </div>
 
-  <!-- Toast -->
-  <div id="toast-box" class="hidden fixed bottom-20 md:bottom-6 right-6 z-50 px-4 py-2 rounded-md bg-[var(--ink)] text-[var(--bg)] text-xs font-medium shadow-lg"></div>
+  <!-- ================= TOAST ================= -->
+  <div class="toast-box" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/generators.js"></script>
+  <!-- ================= SCRIPTS ================= -->
   <script src="js/banks.js"></script>
+  <script src="js/generators.js"></script>
   <script src="js/kamus.js"></script>
   <script src="js/app.js"></script>
 </body>

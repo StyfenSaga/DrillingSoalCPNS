@@ -1,5 +1,6 @@
 // =============================================================================
-// Drilling Studio HOTS · CPNS 2027 — Swiss Editorial Engine
+// Drilling CPNS 2027 — Calm Studio Engine (v5.0)
+// Fokus 100% Latihan HOTS TIU, TWK, TKP (KepmenPANRB 674/2026)
 // =============================================================================
 (function () {
   const G = window.DRILL_GENERATORS;
@@ -11,22 +12,15 @@
     STATS: 'skd_wb_stats_v3',
     SEEN: 'skd_wb_seen_v3',
     VAULT: 'skd_wb_vault_v3',
-    HISTORY: 'skd_wb_history_v3',
     QUAD: 'skd_wb_quad_v3',
     STREAK: 'skd_wb_streak_v3',
     THEME: 'skd_wb_theme_v3'
   };
 
   const SRS_DAYS = [1, 3, 7, 14];
-  const ERROR_TAGS = [
-    { id: 'SalahPola', label: '#SalahPola' },
-    { id: 'KenaJebakan', label: '#KenaJebakan' },
-    { id: 'SalahHitung', label: '#SalahHitung' },
-    { id: 'Kelamaan', label: '#Kelamaan' }
-  ];
 
   // ===========================================================================
-  // SEEN QUEUE & HYBRID TOPIC BUILDERS
+  // SEEN QUEUE & HYBRID BUILDERS
   // ===========================================================================
   let seenMemory = {};
   function loadSeenMap() {
@@ -40,14 +34,9 @@
     seenMemory = map;
     try { localStorage.setItem(KEYS.SEEN, JSON.stringify(map)); } catch (e) {}
   }
-  function getUnseenCount(topicId) {
-    const bank = CURATED_BANKS[topicId] || [];
-    const seen = new Set(loadSeenMap()[topicId] || []);
-    return bank.filter(q => !seen.has(q.id)).length;
-  }
   function drawUnseenCurated(topicId, n) {
     const bank = CURATED_BANKS[topicId] || [];
-    if (bank.length === 0 || n <= 0) return [];
+    if (!bank.length || n <= 0) return [];
     const map = loadSeenMap();
     let seenSet = new Set(Array.isArray(map[topicId]) ? map[topicId] : []);
     const unseen = bank.filter(q => !seenSet.has(q.id));
@@ -76,1541 +65,1434 @@
   }
 
   // ===========================================================================
-  // 13 HOTS TOPICS
+  // 13 MATERI LATIHAN HOTS (TIU · TWK · TKP)
   // ===========================================================================
   const TOPICS = [
     {
       id: 'tiu-analitis-pro', subtest: 'TIU',
-      title: 'Analitis Kotak Angka, Urutan & Tabel 2 Syarat',
-      desc: 'Kotak angka 1–8/1–9 kata kunci "hanya", tabel seleksi 2 tahap, urutan 5 orang, & silogisme ganda.',
-      targetSec: 50, infinite: true, badge: '∞ 4 Pola', priority: true,
+      title: 'Penalaran Analitis & Urutan',
+      desc: 'Latihan urutan posisi, kotak angka bersyarat "hanya", dan tabel seleksi dua tahap.',
+      targetSec: 50, infinite: true, countLabel: 'Soal acak tak terbatas',
       buildSet: (n) => G.buildProceduralSet(G.generateAnalitisProseduralQuestion, n, 4)
     },
     {
       id: 'tiu-fig-anaser', subtest: 'TIU',
-      title: 'Figural Analogi 4 Kotak & Serial Rotasi SVG',
-      desc: 'Analogi (1)(2)=(3)(4), rotasi ganda + balik warna, +1 sisi poligon, dan serial progresif.',
-      targetSec: 40, infinite: true, badge: '∞ 6 SVG', priority: true,
+      title: 'Figural Analogi & Serial Gambar',
+      desc: 'Pola rotasi gambar, perubahan warna, jumlah sisi bangun, dan kelanjutan pola.',
+      targetSec: 40, infinite: true, countLabel: 'Soal gambar tak terbatas',
       buildSet: (n) => G.buildProceduralSet(G.generateFiguralAnalogySerialQuestion, n, 6)
     },
     {
       id: 'tiu-matrix', subtest: 'TIU',
-      title: 'Penalaran Matriks 3×3 Figural (674/2026)',
-      desc: '3 simbol berderet geser+flip, titik cermin horizontal, grid 3×3 AND, XOR garis, & Latin Square.',
-      targetSec: 45, infinite: true, badge: '∞ 6 SVG', priority: true,
+      title: 'Matriks Gambar 3×3',
+      desc: 'Menebak gambar kosong pada pola baris dan kolom 3×3 sesuai kisi-kisi terbaru.',
+      targetSec: 45, infinite: true, countLabel: 'Soal gambar tak terbatas',
       buildSet: (n) => G.buildProceduralSet(G.generateMatrixFiguralQuestion, n, 6)
     },
     {
       id: 'tiu-ds', subtest: 'TIU',
-      title: 'Kecukupan Data & Perbandingan 2–3 Data',
-      desc: 'Generator DS acak (jebakan 0/negatif/pecahan) + 40 soal terkurasi perbandingan kuantitatif.',
-      targetSec: 55, infinite: true, badge: 'DS + 40', priority: true,
+      title: 'Kecukupan Data & Perbandingan',
+      desc: 'Bandingkan 2–3 nilai dan uji jebakan angka nol, negatif, serta pecahan.',
+      targetSec: 55, infinite: true, countLabel: 'Acak + 40 soal kurasi',
       buildSet: (n) => buildHybridDSSet(n)
     },
     {
       id: 'tiu-word', subtest: 'TIU',
-      title: 'Soal Cerita HOTS (Papas/Susul, Proyek, Diskon)',
-      desc: 'Kecepatan berpapasan & menyusul, proyek terhenti (tambahan pekerja), diskon ganda, & rata-rata gabungan.',
-      targetSec: 50, infinite: true, badge: '∞ 5 Pola', priority: true,
+      title: 'Soal Cerita Hitungan',
+      desc: 'Berpapasan & menyusul, tambahan pekerja proyek, diskon ganda, dan rata-rata.',
+      targetSec: 50, infinite: true, countLabel: 'Soal acak tak terbatas',
       buildSet: (n) => G.buildProceduralSet(G.generateWordProblemQuestion, n, 5)
     },
     {
       id: 'tiu-induktif', subtest: 'TIU',
-      title: 'Penalaran Induktif, Silogisme & Wacana Analitis',
-      desc: 'Evaluasi 2 argumen, generalisasi tren data, fakta pelemah, kursi 8 orang, & silogisme.',
-      targetSec: 55, infinite: false, badge: '80 Soal', priority: true,
+      title: 'Silogisme & Penalaran Induktif',
+      desc: 'Menarik kesimpulan logis, menilai argumen, dan menyaring fakta pelemah.',
+      targetSec: 55, infinite: false, countLabel: '80 soal kurasi',
       buildSet: (n) => drawUnseenCurated('tiu-induktif', n)
     },
     {
       id: 'tiu-box', subtest: 'TIU',
-      title: 'Pola Kotak 2×2, Kotak I/II & Tabel 4×4',
-      desc: 'Kotak I/II 2×2, Tabel 4×4, diagonal 2 tahap, x di baris 1, dan operasi non-linear.',
-      targetSec: 45, infinite: true, badge: '∞ 8 Pola', priority: false,
+      title: 'Pola Angka Kotak & Tabel',
+      desc: 'Mencari angka tersembunyi di kotak 2×2 dan tabel 4×4 secara cepat.',
+      targetSec: 45, infinite: true, countLabel: 'Soal acak tak terbatas',
       buildSet: (n) => G.buildProceduralSet(G.generateBoxOrTableQuestion, n, 8)
     },
     {
       id: 'tiu-equiv', subtest: 'TIU',
-      title: 'Operasi Setara 4-Digit & Estimasi Desimal',
-      desc: 'Perkalian & pembagian 4-digit setara, estimasi pendekatan desimal, pecahan campuran, & persen istimewa.',
-      targetSec: 40, infinite: true, badge: '∞ 6 Pola', priority: false,
+      title: 'Berhitung Cepat & Estimasi',
+      desc: 'Perkalian setara 4-digit, pendekatan desimal, pecahan campuran, dan persen.',
+      targetSec: 40, infinite: true, countLabel: 'Soal acak tak terbatas',
       buildSet: (n) => G.buildProceduralSet(G.generateEquivOpQuestion, n, 6)
     },
     {
       id: 'tiu-series', subtest: 'TIU',
-      title: 'Deret Tabel Negatif, 2–3 Larik & Pecahan',
-      desc: 'Tabel urutan menurun hingga negatif, suku ke-12, 3 larik, 2 larik, pecahan, & Fibonacci modifikasi.',
-      targetSec: 45, infinite: true, badge: '∞ 8 Pola', priority: false,
+      title: 'Deret Angka & Tabel Urutan',
+      desc: 'Deret 2–3 larik, deret pecahan, serta tabel angka menurun hingga negatif.',
+      targetSec: 45, infinite: true, countLabel: 'Soal acak tak terbatas',
       buildSet: (n) => G.buildProceduralSet(G.generateSeriesQuestion, n, 8)
     },
     {
       id: 'twk-eyd', subtest: 'TWK',
-      title: 'Bahasa Indonesia, Gagasan Utama & EYD V',
-      desc: 'Paragraf bernomor (1)–(5), gagasan utama vs kalimat penjelas, SPOK, kata baku, & luluh K-P-T-S.',
-      targetSec: 45, infinite: false, badge: '80 Soal', priority: true,
+      title: 'Bahasa Indonesia & EYD V',
+      desc: 'Gagasan utama paragraf, kalimat efektif, tanda baca, dan kata baku.',
+      targetSec: 45, infinite: false, countLabel: '80 soal kurasi',
       buildSet: (n) => drawUnseenCurated('twk-eyd', n)
     },
     {
       id: 'twk-konsensus', subtest: 'TWK',
-      title: 'Empat Konsensus, Integritas & Bela Negara',
-      desc: 'Studi kasus HOTS: pembeda Sila 2+3 vs 4, Integritas anti-kompromi, Bela Negara digital, & Pasal UUD 1945.',
-      targetSec: 45, infinite: false, badge: '100 Soal', priority: false,
+      title: 'Pilar Negara, Integritas & Bela Negara',
+      desc: 'Studi kasus HOTS Pancasila, UUD 1945, NKRI, integritas, dan bela negara.',
+      targetSec: 45, infinite: false, countLabel: '100 soal kurasi',
       buildSet: (n) => drawUnseenCurated('twk-konsensus', n)
     },
     {
       id: 'tkp-pelayanan', subtest: 'TKP',
-      title: 'Pelayanan Publik & Jejaring Kerja (Skor 5 vs 4)',
-      desc: 'Kasus tanpa label aspek: loket darurat, keluhan viral, pemohon rentan, & kolaborasi lintas unit.',
-      targetSec: 35, infinite: false, badge: '90 Soal', priority: false,
+      title: 'Pelayanan Publik & Jejaring Kerja',
+      desc: 'Latihan memilih respons skor 5 pada kasus loket, keluhan warga, dan tim.',
+      targetSec: 35, infinite: false, countLabel: '90 soal kurasi',
       buildSet: (n) => drawUnseenCurated('tkp-pelayanan', n)
     },
     {
       id: 'tkp-tik', subtest: 'TKP',
-      title: 'Adaptasi TIK, Sosbud, Prof & Anti-Radikalisme',
-      desc: 'Kasus tanpa label aspek: keamanan aplikasi/AI kantor, pendampingan senior, konten intoleran, & kemajemukan.',
-      targetSec: 35, infinite: false, badge: '90 Soal', priority: true,
+      title: 'Adaptasi TIK, Profesional & Anti-Radikalisme',
+      desc: 'Keamanan digital/AI kantor, sosial budaya, profesionalisme, dan anti-radikalisme.',
+      targetSec: 35, infinite: false, countLabel: '90 soal kurasi',
       buildSet: (n) => drawUnseenCurated('tkp-tik', n)
     }
   ];
 
   // ===========================================================================
-  // STATE & PERSISTENCE
+  // STATE
   // ===========================================================================
   const state = {
-    view: 'daily',
-    lastIdleView: 'daily',
-    subFilter: 'ALL',
-    drillMode: 'learn',
+    view: 'beranda',
+    lastTab: 'beranda',
+    selectedCat: 'tiu',
+    drillMode: 'guided', // 'guided' (Mode Belajar) | 'pace' (Uji Kecepatan)
     drillCount: 10,
-    isFlashMode: false,
-    isSrsSession: false,
+    clinicTab: 'due',
+    kamusTab: 'tiu',
+
+    // Active session
     activeTopic: null,
+    isFlash: false,
+    isReview: false,
     questions: [],
     currIdx: 0,
     answers: {},
     checked: {},
-    flagged: {},
+    clues: {},
     eliminated: {},
-    clueLevel: {},
-    timeSpent: {},
-    flashLeft: 15,
-    timerId: null,
-    reviewFilter: 'ALL',
-    clinicTab: 'bank',
-    clinicFilter: 'ALL',
-    kamusTab: 'peta',
-    kamusSearch: '',
-    modalAction: null
+    ragu: {},
+    qTimes: {},
+    qStartMs: 0,
+    timerHandle: null,
+    lastSummaryWrong: []
   };
 
-  function readJson(key, fallback) {
-    try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
+  // ===========================================================================
+  // LOCAL STORAGE HELPERS
+  // ===========================================================================
+  function readJSON(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) {
+      return fallback;
+    }
   }
-  function writeJson(key, val) {
+  function writeJSON(key, val) {
     try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
   }
 
-  function loadStats() { return readJson(KEYS.STATS, {}); }
-  function saveTopicStat(topicId, pct, avgSec, solvedCount) {
-    if (!topicId || ['adaptive-10', 'flash-15s', 'srs-drill', 'vault-drill'].includes(topicId)) return;
-    const stats = loadStats();
-    const prev = stats[topicId] || { bestPct: 0, bestAvgSec: null, sessions: 0, totalSolved: 0, lastAt: 0 };
-    stats[topicId] = {
-      bestPct: Math.max(prev.bestPct, pct),
-      bestAvgSec: prev.bestAvgSec === null ? avgSec : Math.min(prev.bestAvgSec, avgSec),
-      sessions: prev.sessions + 1,
-      totalSolved: prev.totalSolved + solvedCount,
-      lastAt: Date.now()
+  function getStats() { return readJSON(KEYS.STATS, {}); }
+  function saveStats(s) { writeJSON(KEYS.STATS, s); }
+
+  function getVault() { return readJSON(KEYS.VAULT, {}); }
+  function saveVault(v) { writeJSON(KEYS.VAULT, v); }
+
+  function getQuad() {
+    return readJSON(KEYS.QUAD, { fastRight: 0, slowRight: 0, fastWrong: 0, slowWrong: 0 });
+  }
+  function saveQuad(q) { writeJSON(KEYS.QUAD, q); }
+
+  function getStreak() { return readJSON(KEYS.STREAK, { count: 0, lastDate: '' }); }
+  function bumpStreak() {
+    const today = new Date().toISOString().slice(0, 10);
+    const s = getStreak();
+    if (s.lastDate === today) return s;
+    const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+    const next = {
+      count: s.lastDate === yesterday ? (s.count || 0) + 1 : 1,
+      lastDate: today
     };
-    writeJson(KEYS.STATS, stats);
-  }
-
-  function loadQuad() { return readJson(KEYS.QUAD, { fastRight: 0, slowRight: 0, fastWrong: 0, slowWrong: 0 }); }
-  function addQuadDelta(delta) {
-    const q = loadQuad();
-    q.fastRight += delta.fastRight;
-    q.slowRight += delta.slowRight;
-    q.fastWrong += delta.fastWrong;
-    q.slowWrong += delta.slowWrong;
-    writeJson(KEYS.QUAD, q);
-  }
-
-  function loadVault() { return readJson(KEYS.VAULT, {}); }
-  function saveVault(vault) {
-    const entries = Object.entries(vault);
-    if (entries.length > 150) {
-      entries.sort((a, b) => (b[1].updatedAt || 0) - (a[1].updatedAt || 0));
-      vault = Object.fromEntries(entries.slice(0, 150));
-    }
-    writeJson(KEYS.VAULT, vault);
-    updateNavBadges();
-  }
-
-  function loadHistory() { return readJson(KEYS.HISTORY, []); }
-  function pushHistory(item) {
-    const list = loadHistory();
-    list.unshift(item);
-    writeJson(KEYS.HISTORY, list.slice(0, 25));
-  }
-
-  function todayIso() {
-    const d = new Date();
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  }
-  function loadStreak() { return readJson(KEYS.STREAK, { count: 0, lastDate: null, todaySolved: 0 }); }
-  function recordDailyPractice(solvedN) {
-    const st = loadStreak();
-    const today = todayIso();
-    if (st.lastDate === today) {
-      st.todaySolved = (st.todaySolved || 0) + solvedN;
-    } else {
-      const y = new Date();
-      y.setDate(y.getDate() - 1);
-      const yIso = `${y.getFullYear()}-${String(y.getMonth() + 1).padStart(2, '0')}-${String(y.getDate()).padStart(2, '0')}`;
-      st.count = st.lastDate === yIso ? (st.count || 0) + 1 : 1;
-      st.lastDate = today;
-      st.todaySolved = solvedN;
-    }
-    writeJson(KEYS.STREAK, st);
-    updateNavBadges();
-  }
-
-  function isItemDue(item) {
-    if (!item || !item.nextReviewAt) return false;
-    return Date.now() >= item.nextReviewAt;
-  }
-  function getDueEntries() {
-    return Object.entries(loadVault()).filter(([, it]) => isItemDue(it));
-  }
-  function upsertVaultItem(q, topicTitle, opts = {}) {
-    const vault = loadVault();
-    const key = q.id;
-    const prev = vault[key] || {
-      question: q, topicTitle: topicTitle || q.subtest,
-      wrongCount: 0, bookmarked: false, box: 1, nextReviewAt: null,
-      errorTags: [], note: '', updatedAt: Date.now()
-    };
-    const next = { ...prev, question: q, topicTitle: topicTitle || prev.topicTitle, updatedAt: Date.now() };
-    if (opts.missed) {
-      next.wrongCount = (prev.wrongCount || 0) + 1;
-      next.box = 1;
-      next.nextReviewAt = Date.now() + SRS_DAYS[0] * 86400000;
-    }
-    if (opts.passedFast) {
-      const nextBox = Math.min(4, (prev.box || 1) + 1);
-      next.box = nextBox;
-      next.nextReviewAt = Date.now() + SRS_DAYS[nextBox - 1] * 86400000;
-    }
-    if (typeof opts.bookmarked === 'boolean') next.bookmarked = opts.bookmarked;
-    if (Array.isArray(opts.errorTags)) next.errorTags = opts.errorTags;
-    if (typeof opts.note === 'string') next.note = opts.note;
-    vault[key] = next;
-    saveVault(vault);
+    writeJSON(KEYS.STREAK, next);
     return next;
   }
-  function toggleBookmark(q, topicTitle) {
-    const vault = loadVault();
-    const prev = vault[q.id];
-    if (prev && prev.bookmarked) {
-      if (prev.wrongCount > 0 || prev.note || (prev.errorTags && prev.errorTags.length)) {
-        prev.bookmarked = false;
-        prev.updatedAt = Date.now();
-        vault[q.id] = prev;
-      } else {
-        delete vault[q.id];
-      }
-      saveVault(vault);
-      showToast('Simpanan dihapus');
-      return false;
-    }
-    upsertVaultItem(q, topicTitle, { bookmarked: true });
-    showToast('Disimpan ke Klinik Salah');
-    return true;
-  }
-  function toggleErrorTag(q, topicTitle, tagId) {
-    const vault = loadVault();
-    const prev = vault[q.id];
-    const tags = new Set((prev && prev.errorTags) || []);
-    if (tags.has(tagId)) tags.delete(tagId);
-    else tags.add(tagId);
-    upsertVaultItem(q, topicTitle, { errorTags: Array.from(tags) });
-  }
-  function savePersonalNote(q, topicTitle, noteText) {
-    upsertVaultItem(q, topicTitle, { note: noteText.trim() });
-    showToast('Catatan pribadi tersimpan');
+
+  function escapeHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
   }
 
+  function formatInline(str) {
+    // Allow simple **bold** markdown inside question/explanation text safely
+    const safe = escapeHtml(str);
+    return safe.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  }
+
+  function stripHtml(html) {
+    return String(html == null ? '' : html).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  function getQuestionTextPlain(q) {
+    if (!q) return '';
+    if (q.question) return q.question;
+    return stripHtml(q.stemHtml || '');
+  }
+
+  function getQuestionScore(q, optIdx) {
+    if (optIdx === undefined || optIdx === null) return 0;
+    if (Array.isArray(q.scores)) return Number(q.scores[optIdx]) || 0;
+    const keyIdx = q.answer !== undefined ? q.answer : q.correct;
+    return optIdx === keyIdx ? 5 : 0;
+  }
+
+  function getBestOptionIdx(q) {
+    if (Array.isArray(q.scores)) {
+      let best = 0;
+      for (let i = 1; i < q.scores.length; i++) {
+        if (q.scores[i] > q.scores[best]) best = i;
+      }
+      return best;
+    }
+    return q.answer !== undefined ? q.answer : q.correct;
+  }
+
+  function isCorrectAnswer(q, optIdx) {
+    if (optIdx === undefined || optIdx === null) return false;
+    return getQuestionScore(q, optIdx) === 5;
+  }
+
+  function getTopicMastery(topicId) {
+    const st = getStats()[topicId];
+    if (!st || !st.total) return null;
+    return Math.round((st.correct / st.total) * 100);
+  }
+
+  function getDueVaultItems() {
+    const now = Date.now();
+    const vault = getVault();
+    return Object.values(vault).filter(item => item.nextDue && item.nextDue <= now);
+  }
+
+  function getRecommendedTopic() {
+    const stats = getStats();
+    let pick = TOPICS[0];
+    let lowest = 101;
+    for (const t of TOPICS) {
+      const st = stats[t.id];
+      const acc = st && st.total ? Math.round((st.correct / st.total) * 100) : -1;
+      if (acc === -1) return t; // First unpracticed priority topic
+      if (acc < lowest) { lowest = acc; pick = t; }
+    }
+    return pick;
+  }
+
+  // ===========================================================================
+  // UI HELPERS: TOAST & MODAL & THEME
+  // ===========================================================================
   let toastTimer = null;
   function showToast(msg) {
-    const box = document.getElementById('toast-box');
-    if (!box) return;
-    box.textContent = msg;
-    box.classList.remove('hidden');
-    if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => box.classList.add('hidden'), 2400);
+    const el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('is-show'), 2600);
   }
-  function openModal(title, desc, okLabel, onOk) {
+
+  let modalConfirmCb = null;
+  function openModal(title, desc, confirmLabel, onConfirm) {
     document.getElementById('modal-title').textContent = title;
     document.getElementById('modal-desc').textContent = desc;
-    document.getElementById('btn-modal-ok').textContent = okLabel || 'Ya, Lanjutkan';
-    state.modalAction = onOk;
-    document.getElementById('modal-confirm').classList.remove('hidden');
+    document.getElementById('modal-confirm').textContent = confirmLabel || 'Lanjutkan';
+    modalConfirmCb = onConfirm;
+    document.getElementById('confirm-modal').classList.remove('is-hidden');
   }
   function closeModal() {
-    document.getElementById('modal-confirm').classList.add('hidden');
-    state.modalAction = null;
-  }
-  function stopTimer() {
-    if (state.timerId) { clearInterval(state.timerId); state.timerId = null; }
+    document.getElementById('confirm-modal').classList.add('is-hidden');
+    modalConfirmCb = null;
   }
 
-  // ===========================================================================
-  // THEME & NAVIGATION
-  // ===========================================================================
-  function applyTheme(theme) {
-    const isDark = theme === 'dark';
-    document.documentElement.classList.toggle('dark', isDark);
+  function applyTheme(dark) {
+    document.documentElement.classList.toggle('dark', !!dark);
     const moon = document.getElementById('theme-icon-moon');
     const sun = document.getElementById('theme-icon-sun');
-    if (moon) moon.classList.toggle('hidden', isDark);
-    if (sun) sun.classList.toggle('hidden', !isDark);
-    try { localStorage.setItem(KEYS.THEME, theme); } catch (e) {}
+    if (moon) moon.classList.toggle('is-hidden', !!dark);
+    if (sun) sun.classList.toggle('is-hidden', !dark);
+    writeJSON(KEYS.THEME, dark ? 'dark' : 'light');
   }
   function initTheme() {
-    applyTheme(localStorage.getItem(KEYS.THEME) === 'dark' ? 'dark' : 'light');
+    const saved = readJSON(KEYS.THEME, 'light');
+    applyTheme(saved === 'dark');
   }
-
-  function updateNavBadges() {
-    const vault = loadVault();
-    const totalVault = Object.keys(vault).length;
-    const dueCount = Object.values(vault).filter(isItemDue).length;
-    const st = loadStreak();
-
-    const dueBdg = document.getElementById('nav-due-badge');
-    if (dueBdg) { dueBdg.textContent = dueCount; dueBdg.classList.toggle('hidden', dueCount === 0); }
-    const vBdg = document.getElementById('nav-vault-badge');
-    if (vBdg) { vBdg.textContent = totalVault; vBdg.classList.toggle('hidden', totalVault === 0); }
-    const sVal = document.getElementById('hdr-streak-val');
-    if (sVal) sVal.textContent = `${st.count || 0}d`;
-  }
-
-  function showView(v) {
-    state.view = v;
-    if (['daily', 'topics', 'clinic', 'kamus'].includes(v)) state.lastIdleView = v;
-    ['daily', 'topics', 'clinic', 'kamus', 'drill', 'summary'].forEach(id => {
-      const el = document.getElementById('view-' + id);
-      if (el) el.classList.toggle('hidden', id !== v);
-    });
-
-    const inDrill = v === 'drill';
-    document.getElementById('hdr-main').classList.toggle('hidden', inDrill);
-    document.getElementById('hdr-drill').classList.toggle('hidden', !inDrill);
-    document.getElementById('mob-bottom-nav').classList.toggle('hidden', inDrill);
-
-    document.querySelectorAll('[data-nav]').forEach(btn => {
-      const target = btn.getAttribute('data-nav');
-      btn.classList.toggle('is-active', target === v || (v === 'summary' && target === state.lastIdleView));
-    });
-
-    updateNavBadges();
-    if (v === 'daily') renderDailyView();
-    else if (v === 'topics') renderTopicsView();
-    else if (v === 'clinic') renderClinicView();
-    else if (v === 'kamus') renderKamusView();
-    window.scrollTo(0, 0);
+  function toggleTheme() {
+    applyTheme(!document.documentElement.classList.contains('dark'));
   }
 
   // ===========================================================================
-  // VIEW 01: DRILLING HARIAN
+  // NAVIGATION
   // ===========================================================================
-  function getWeakestTopic() {
-    const stats = loadStats();
-    return TOPICS.map(t => {
-      const st = stats[t.id];
-      return { topic: t, rank: (st ? st.bestPct : -1) + (t.priority ? -10 : 0) + (t.subtest === 'TIU' ? -5 : 0) };
-    }).sort((a, b) => a.rank - b.rank)[0].topic;
-  }
+  function setView(viewName) {
+    state.view = viewName;
+    const isDrill = viewName === 'drill';
 
-  function renderDailyView() {
-    const d = new Date();
-    document.getElementById('daily-date-label').textContent = d.toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+    document.getElementById('main-topbar').classList.toggle('is-hidden', isDrill);
+    document.getElementById('drill-topbar').classList.toggle('is-hidden', !isDrill);
+    document.getElementById('mobile-nav').classList.toggle('is-hidden', isDrill);
 
-    const stats = loadStats();
-    const entries = Object.values(stats);
-    const mastered = TOPICS.filter(t => stats[t.id] && stats[t.id].bestPct >= 80).length;
-    const totalSolved = entries.reduce((a, b) => a + b.totalSolved, 0);
-    const history = loadHistory();
-    const avgBest = entries.length ? Math.round(entries.reduce((a, b) => a + b.bestPct, 0) / entries.length) : 0;
-
-    // Compact Inline Metric Strip (No floating boxes!)
-    document.getElementById('global-stats').innerHTML = `
-      <div class="pl-4 border-l border-[var(--line)]">
-        <div class="font-mono-data text-2xl font-semibold text-[var(--ink)]">${mastered}<span class="text-sm text-[var(--ink-3)]">/${TOPICS.length}</span></div>
-        <div class="text-xs text-[var(--ink-3)] mt-0.5">Topik ≥80%</div>
-      </div>
-      <div class="pl-4 border-l border-[var(--line)]">
-        <div class="font-mono-data text-2xl font-semibold text-[var(--ink)]">${totalSolved}</div>
-        <div class="text-xs text-[var(--ink-3)] mt-0.5">Soal Di-Drill</div>
-      </div>
-      <div class="pl-4 border-l border-[var(--line)]">
-        <div class="font-mono-data text-2xl font-semibold text-[var(--ink)]">${history.length}</div>
-        <div class="text-xs text-[var(--ink-3)] mt-0.5">Sesi Selesai</div>
-      </div>
-      <div class="pl-4 border-l border-[var(--line)]">
-        <div class="font-mono-data text-2xl font-semibold text-[var(--cobalt)]">${avgBest}%</div>
-        <div class="text-xs text-[var(--ink-3)] mt-0.5">Rata-rata</div>
-      </div>
-    `;
-
-    const dueEntries = getDueEntries();
-    const weakTopic = getWeakestTopic();
-    const streak = loadStreak();
-    const solvedToday = streak.lastDate === todayIso() ? (streak.todaySolved || 0) : 0;
-
-    document.getElementById('daily-mission-list').innerHTML = `
-      <div class="list-row">
-        <div class="flex items-start gap-3.5 min-w-0">
-          <span class="font-mono-data text-xs text-[var(--ink-3)] pt-0.5">01</span>
-          <div class="min-w-0">
-            <div class="text-sm font-semibold">Review Spaced Repetition Jatuh Tempo</div>
-            <div class="text-xs text-[var(--ink-3)] mt-0.5">${dueEntries.length > 0 ? `${dueEntries.length} soal siap diulang hari ini agar pola terkunci.` : 'Belum ada soal jatuh tempo hari ini.'}</div>
-          </div>
-        </div>
-        <button id="btn-mission-srs" type="button" class="${dueEntries.length > 0 ? 'btn-cobalt' : 'btn-line'} !py-1.5 !px-3 !text-xs shrink-0" ${dueEntries.length === 0 ? 'disabled' : ''}>
-          ${dueEntries.length > 0 ? `Review (${Math.min(dueEntries.length, 10)})` : 'Tuntas'}
-        </button>
-      </div>
-
-      <div class="list-row">
-        <div class="flex items-start gap-3.5 min-w-0">
-          <span class="font-mono-data text-xs text-[var(--cobalt)] font-bold pt-0.5">02</span>
-          <div class="min-w-0">
-            <div class="text-sm font-semibold">${weakTopic.title}</div>
-            <div class="text-xs text-[var(--ink-3)] mt-0.5">${weakTopic.subtest} · Rekomendasi prioritas · Target ≤ ${weakTopic.targetSec} dtk/soal</div>
-          </div>
-        </div>
-        <button id="btn-mission-weak" type="button" class="btn-ink !py-1.5 !px-3 !text-xs shrink-0">Latihan →</button>
-      </div>
-
-      <div class="list-row">
-        <div class="flex items-start gap-3.5 min-w-0">
-          <span class="font-mono-data text-xs text-[var(--ink-3)] pt-0.5">03</span>
-          <div class="min-w-0">
-            <div class="text-sm font-semibold">Pemanasan Hitung Kilat (15 dtk/soal)</div>
-            <div class="text-xs text-[var(--ink-3)] mt-0.5">Pecahan istimewa, ×125/×25, &amp; kuadrat cepat · Selesai hari ini: <strong class="text-[var(--ink)]">${solvedToday} soal</strong></div>
-          </div>
-        </div>
-        <button id="btn-mission-flash" type="button" class="btn-line !py-1.5 !px-3 !text-xs shrink-0">Mulai →</button>
-      </div>
-    `;
-
-    const bSrs = document.getElementById('btn-mission-srs');
-    if (bSrs && dueEntries.length > 0) bSrs.addEventListener('click', () => startSrsDrill(dueEntries));
-    document.getElementById('btn-mission-weak').addEventListener('click', () => startTopicDrill(weakTopic.id));
-    document.getElementById('btn-mission-flash').addEventListener('click', startFlashDrill);
-
-    const schedules = [
-      '<strong>Minggu:</strong> Review ringan catatan pribadi 10 menit, lalu istirahatkan otak untuk konsolidasi memori.',
-      '<strong>Senin:</strong> TIU Analitis Kotak Angka / Tabel 2 Syarat + Kecukupan Data, tutup dengan Hitung Kilat 15 dtk.',
-      '<strong>Selasa:</strong> TIU Figural Analogi 4 Kotak &amp; Matriks 3×3 (eliminasi 1 elemen), lalu review SRS.',
-      '<strong>Rabu:</strong> TWK Paragraf EYD V &amp; adu konsep Sila / Integritas / Bela Negara.',
-      '<strong>Kamis:</strong> TIU Soal Cerita (berpapasan/menyusul, proyek stop, diskon ganda, rata-rata gabungan).',
-      '<strong>Jumat:</strong> Pindahkan topik berakurasi ≥ 80% ke Mode <em>Refleks Pace</em> untuk memangkas detik.',
-      '<strong>Sabtu:</strong> TKP Skor 5 vs 4 (Pelayanan Publik &amp; Adaptasi TIK) + Micro-Drill Adaptif 10 soal.'
-    ];
-    document.getElementById('daily-tutor-tip').innerHTML = schedules[d.getDay()];
-
-    // Crisp 2x2 Architectural Hairline Matrix (NO pastel boxes!)
-    const qd = loadQuad();
-    const totalQ = qd.fastRight + qd.slowRight + qd.fastWrong + qd.slowWrong;
-    document.getElementById('quadrant-grid').innerHTML = `
-      <div class="quad-cell">
-        <div class="flex items-center gap-1.5 text-xs text-[var(--ink-2)] font-medium"><span class="w-2 h-2 rounded-full bg-[var(--ok)]"></span>Cepat &amp; Tepat</div>
-        <div class="font-mono-data text-3xl font-semibold mt-2">${qd.fastRight}</div>
-        <div class="text-[11px] text-[var(--ink-3)] mt-1">Refleks terbentuk</div>
-      </div>
-      <div class="quad-cell">
-        <div class="flex items-center gap-1.5 text-xs text-[var(--ink-2)] font-medium"><span class="w-2 h-2 rounded-full bg-[var(--warn)]"></span>Lambat · Tepat</div>
-        <div class="font-mono-data text-3xl font-semibold mt-2">${qd.slowRight}</div>
-        <div class="text-[11px] text-[var(--ink-3)] mt-1">Perlu trik pintas</div>
-      </div>
-      <div class="quad-cell">
-        <div class="flex items-center gap-1.5 text-xs text-[var(--ink-2)] font-medium"><span class="w-2 h-2 rounded-full bg-[var(--err)]"></span>Cepat · Salah</div>
-        <div class="font-mono-data text-3xl font-semibold mt-2">${qd.fastWrong}</div>
-        <div class="text-[11px] text-[var(--ink-3)] mt-1">Kena jebakan</div>
-      </div>
-      <div class="quad-cell">
-        <div class="flex items-center gap-1.5 text-xs text-[var(--ink-2)] font-medium"><span class="w-2 h-2 rounded-full bg-[var(--ink-3)]"></span>Lambat · Salah</div>
-        <div class="font-mono-data text-3xl font-semibold mt-2">${qd.slowWrong}</div>
-        <div class="text-[11px] text-[var(--ink-3)] mt-1">Belum kunci pola</div>
-      </div>
-    `;
-
-    let diag = 'Selesaikan 1 sesi drilling untuk memetakan profil kecepatan dan akurasi Anda.';
-    if (totalQ > 0) {
-      const frPct = Math.round((qd.fastRight / totalQ) * 100);
-      if (qd.slowWrong >= qd.fastWrong && qd.slowWrong >= qd.slowRight && qd.slowWrong > 0) {
-        diag = `Dominasi di <strong>Lambat · Salah</strong> (${qd.slowWrong} soal). Tetap pakai Mode <em>Bedah Pola</em> dan <em>Clue 2 Lapis</em> sebelum mengejar detik.`;
-      } else if (qd.fastWrong > qd.slowRight && qd.fastWrong > 0) {
-        diag = `Banyak tergelincir di <strong>Cepat · Salah</strong> (${qd.fastWrong} soal). Biasakan <em>Coret Opsi</em> sebelum mengunci jawaban.`;
-      } else if (qd.slowRight > 0 && frPct < 65) {
-        diag = `Pola mulai dikuasai (<strong>Lambat · Tepat</strong>: ${qd.slowRight} soal). Latih <em>Hitung Kilat 15 dtk</em> dan Mode <em>Refleks Pace</em>.`;
-      } else {
-        diag = `<strong>${frPct}%</strong> jawaban masuk kuadran <strong>Cepat &amp; Tepat</strong>. Pertahankan konsistensi lewat review SRS.`;
-      }
-    }
-    document.getElementById('quadrant-diagnosis').innerHTML = diag;
-  }
-
-  // ===========================================================================
-  // VIEW 02: TOPIK HOTS (STRUCTURED MASTER INDEX)
-  // ===========================================================================
-  function updateConfigUI() {
-    document.getElementById('cfg-mode-learn').classList.toggle('is-active', state.drillMode === 'learn');
-    document.getElementById('cfg-mode-pace').classList.toggle('is-active', state.drillMode === 'pace');
-    document.getElementById('cfg-mode-hint').textContent = state.drillMode === 'learn'
-      ? 'Mode Bedah Pola — Clue 2 Lapis, Coret Opsi, dan bedah trik cepat langsung tiap selesai 1 soal.'
-      : 'Mode Refleks Pace — tanpa clue, fokus ritme di bawah target detik per soal, evaluasi 4 Kuadran di akhir.';
-    [5, 10, 15].forEach(c => {
-      document.getElementById('cfg-count-' + c).classList.toggle('is-active', state.drillCount === c);
-    });
-  }
-
-  function renderTopicsView() {
-    updateConfigUI();
-    const stats = loadStats();
-    const filtered = state.subFilter === 'ALL' ? TOPICS : TOPICS.filter(t => t.subtest === state.subFilter);
-    const list = document.getElementById('topics-grid');
-
-    list.innerHTML = filtered.map((t, idx) => {
-      const numStr = String(idx + 1).padStart(2, '0');
-      const st = stats[t.id];
-      const pct = st ? st.bestPct : 0;
-      const paceTxt = st && st.bestAvgSec !== null ? `${st.bestAvgSec} dtk` : `≤ ${t.targetSec} dtk`;
-      const bankLen = (CURATED_BANKS[t.id] || []).length;
-      const unseenLeft = t.infinite ? null : getUnseenCount(t.id);
-      const countTxt = t.infinite ? t.badge : `${unseenLeft}/${bankLen} baru`;
-
-      return `
-        <div class="list-row flex-col sm:flex-row !items-start sm:!items-center">
-          <div class="flex items-start gap-4 min-w-0 flex-1">
-            <span class="font-mono-data text-xs text-[var(--ink-3)] pt-1 w-5 shrink-0">${numStr}</span>
-            <div class="min-w-0 space-y-0.5">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="font-mono-data text-[11px] font-bold text-[var(--cobalt)]">${t.subtest}</span>
-                <span class="text-[14.5px] font-semibold text-[var(--ink)]">${t.title}</span>
-                ${t.priority ? '<span class="w-1.5 h-1.5 rounded-full bg-[var(--cobalt)]" title="Prioritas"></span>' : ''}
-              </div>
-              <p class="text-xs text-[var(--ink-3)] leading-relaxed">${t.desc}</p>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-5 shrink-0 pl-9 sm:pl-0 w-full sm:w-auto justify-between sm:justify-end">
-            <div class="flex items-center gap-4 text-xs font-mono-data text-[var(--ink-3)]">
-              <span title="Ketersediaan soal">${countTxt}</span>
-              <span title="Pace">${paceTxt}</span>
-              <div class="flex items-center gap-2 w-24">
-                <div class="flex-1 h-1 bg-[var(--line)] rounded-full overflow-hidden">
-                  <div class="h-full ${pct >= 80 ? 'bg-[var(--ok)]' : 'bg-[var(--cobalt)]'}" style="width:${pct}%"></div>
-                </div>
-                <span class="w-8 text-right font-semibold text-[var(--ink)]">${pct}%</span>
-              </div>
-            </div>
-            <button data-start-topic="${t.id}" type="button" class="btn-topic-start btn-line !py-1.5 !px-3.5 !text-xs font-semibold">
-              Mulai →
-            </button>
-          </div>
-        </div>
-      `;
-    }).join('');
-
-    list.querySelectorAll('.btn-topic-start').forEach(btn => {
-      btn.addEventListener('click', () => startTopicDrill(btn.getAttribute('data-start-topic')));
-    });
-  }
-
-  // ===========================================================================
-  // VIEW 03: KLINIK SALAH, SRS & CATATAN
-  // ===========================================================================
-  function renderClinicView() {
-    const isBank = state.clinicTab === 'bank';
-    document.getElementById('clinic-panel-bank').classList.toggle('hidden', !isBank);
-    document.getElementById('clinic-panel-history').classList.toggle('hidden', isBank);
-    document.getElementById('clinic-bank-actions').classList.toggle('hidden', !isBank);
-    document.getElementById('clinic-tab-bank').classList.toggle('is-active', isBank);
-    document.getElementById('clinic-tab-history').classList.toggle('is-active', !isBank);
-
-    const vault = loadVault();
-    const tagCounts = { SalahPola: 0, KenaJebakan: 0, SalahHitung: 0, Kelamaan: 0 };
-    Object.values(vault).forEach(it => (it.errorTags || []).forEach(tg => { if (tagCounts[tg] !== undefined) tagCounts[tg]++; }));
-
-    document.getElementById('clinic-error-summary').innerHTML = ERROR_TAGS.map(t => `
-      <div class="p-4">
-        <div class="font-mono-data text-xs text-[var(--ink-3)]">${t.label}</div>
-        <div class="font-mono-data text-xl font-semibold mt-1">${tagCounts[t.id]}</div>
-      </div>
-    `).join('');
-
-    if (isBank) renderClinicBankList();
-    else renderClinicHistoryList();
-  }
-
-  function getFilteredClinicEntries() {
-    const entries = Object.entries(loadVault()).sort((a, b) => (b[1].updatedAt || 0) - (a[1].updatedAt || 0));
-    const f = state.clinicFilter;
-    return entries.filter(([, it]) => {
-      if (f === 'DUE') return isItemDue(it);
-      if (f === 'BOOKMARK') return it.bookmarked;
-      if (['TIU', 'TWK', 'TKP'].includes(f)) return it.question && it.question.subtest === f;
-      return true;
-    });
-  }
-
-  function formatDueLabel(item) {
-    if (!item.nextReviewAt) return 'Tersimpan';
-    const diffMs = item.nextReviewAt - Date.now();
-    if (diffMs <= 0) return `Jatuh Tempo · Box ${item.box || 1}`;
-    return `H+${Math.ceil(diffMs / 86400000)} · Box ${item.box || 1}`;
-  }
-
-  function renderClinicBankList() {
-    document.querySelectorAll('.vfilter-btn').forEach(b => {
-      b.classList.toggle('is-active', b.getAttribute('data-vfilter') === state.clinicFilter);
+    ['beranda', 'evaluasi', 'ringkasan', 'drill', 'summary'].forEach(v => {
+      const el = document.getElementById('view-' + v);
+      if (el) el.classList.toggle('is-hidden', v !== viewName);
     });
 
-    const entries = getFilteredClinicEntries();
-    const dueEntries = getDueEntries();
-    const totalAll = Object.keys(loadVault()).length;
-
-    const btnDue = document.getElementById('btn-drill-due');
-    const btnAll = document.getElementById('btn-drill-vault');
-    const btnClr = document.getElementById('btn-clear-vault');
-
-    btnDue.classList.toggle('hidden', dueEntries.length === 0);
-    btnDue.textContent = `Review Jatuh Tempo (${Math.min(dueEntries.length, 10)})`;
-    btnAll.classList.toggle('hidden', entries.length === 0);
-    btnAll.textContent = `Drilling Filter (${Math.min(entries.length, 15)})`;
-    btnClr.classList.toggle('hidden', totalAll === 0);
-
-    const listEl = document.getElementById('clinic-bank-list');
-    if (entries.length === 0) {
-      listEl.innerHTML = `<div class="py-12 text-center text-sm text-[var(--ink-3)]">Belum ada soal di daftar ini. Soal yang meleset, lambat, atau disimpan saat drilling akan otomatis masuk ke sini.</div>`;
-      return;
-    }
-
-    listEl.innerHTML = entries.map(([key, it]) => {
-      const q = it.question;
-      const bestIdx = q.subtest === 'TKP' ? q.scores.indexOf(5) : q.answer;
-      const tagsHtml = (it.errorTags || []).map(tg => `<span class="font-mono-data text-[11px] text-[var(--err)]">#${tg}</span>`).join(' ');
-      return `
-        <div class="py-5 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap items-center gap-2.5 text-xs">
-              <span class="font-mono-data font-bold text-[var(--cobalt)]">${q.subtest}</span>
-              <span class="font-semibold">${it.topicTitle || q.subtest}</span>
-              <span class="font-mono-data text-[var(--ink-3)]">· ${formatDueLabel(it)}</span>
-              ${it.wrongCount > 0 ? `<span class="font-mono-data text-[var(--err)]">· ${it.wrongCount}× meleset</span>` : ''}
-              ${tagsHtml}
-            </div>
-            <button data-del-key="${key}" type="button" class="btn-del-vault text-xs text-[var(--ink-3)] hover:text-[var(--ok)] transition">Tandai dikuasai</button>
-          </div>
-          <div class="text-sm leading-relaxed max-w-[68ch] overflow-x-auto">${q.stemHtml}</div>
-          ${it.note ? `<div class="text-xs px-3 py-2 border-l-2 border-[var(--warn)] bg-[var(--warn-tint)]">Catatan: <strong>${it.note}</strong></div>` : ''}
-          <div class="text-xs text-[var(--ink-2)] space-y-1 bg-[var(--bg-subtle)] p-3.5 rounded-md">
-            <div class="text-[var(--ok)] font-medium">Kunci / Skor 5: ${q.options[bestIdx]}</div>
-            <div><strong class="text-[var(--ink)]">Trik:</strong> ${q.trick}</div>
-          </div>
-        </div>
-      `;
-    }).join('');
-
-    listEl.querySelectorAll('.btn-del-vault').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const v = loadVault();
-        delete v[btn.getAttribute('data-del-key')];
-        saveVault(v);
-        renderClinicView();
-        showToast('Soal ditandai dikuasai');
+    if (viewName === 'beranda' || viewName === 'evaluasi' || viewName === 'ringkasan') {
+      state.lastTab = viewName;
+      document.querySelectorAll('[data-nav]').forEach(btn => {
+        btn.classList.toggle('is-active', btn.dataset.nav === viewName);
       });
-    });
+    }
+
+    if (viewName === 'beranda') renderBeranda();
+    if (viewName === 'evaluasi') renderEvaluasi();
+    if (viewName === 'ringkasan') renderRingkasan();
+
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
-  function renderClinicHistoryList() {
-    const history = loadHistory();
-    const listEl = document.getElementById('clinic-history-list');
-    if (history.length === 0) {
-      listEl.innerHTML = `<div class="py-12 text-center text-sm text-[var(--ink-3)]">Belum ada riwayat sesi selesai.</div>`;
+  function updateGlobalChrome() {
+    const streak = getStreak();
+    const sEl = document.getElementById('nav-streak');
+    if (sEl) sEl.textContent = (streak.count || 0) + ' hari';
+
+    const dueCount = getDueVaultItems().length;
+    const badge = document.getElementById('nav-eval-badge');
+    if (badge) {
+      badge.textContent = String(dueCount);
+      badge.classList.toggle('is-hidden', dueCount === 0);
+    }
+  }
+
+  // ===========================================================================
+  // VIEW 1: BERANDA
+  // ===========================================================================
+  function renderBeranda() {
+    updateGlobalChrome();
+    const stats = getStats();
+    let totalDone = 0;
+    let totalCorrect = 0;
+    Object.values(stats).forEach(s => {
+      totalDone += s.total || 0;
+      totalCorrect += s.correct || 0;
+    });
+
+    const avgAcc = totalDone > 0 ? Math.round((totalCorrect / totalDone) * 100) + '%' : '—';
+    const dueItems = getDueVaultItems();
+    const recTopic = getRecommendedTopic();
+
+    // Hero copy adapts naturally once user has started
+    const titleEl = document.getElementById('hero-title');
+    const descEl = document.getElementById('hero-desc');
+    const btnLabelEl = document.getElementById('btn-hero-start-label');
+
+    if (totalDone === 0) {
+      titleEl.textContent = 'Siap latihan soal CPNS 2027?';
+      descEl.textContent = 'Mulai dari 10 soal HOTS sesuai kisi-kisi terbaru. Setiap soal dilengkapi petunjuk bertahap, coret opsi, dan pembahasan cara cepat.';
+      btnLabelEl.textContent = 'Mulai Latihan Hari Ini (10 Soal)';
+    } else {
+      titleEl.textContent = 'Lanjutkan latihanmu hari ini';
+      descEl.textContent = 'Materi prioritas berikutnya: ' + recTopic.title + ' (' + recTopic.subtest + ').';
+      btnLabelEl.textContent = 'Latih ' + recTopic.subtest + ': ' + state.drillCount + ' Soal';
+    }
+
+    document.getElementById('home-total-done').textContent = String(totalDone);
+    document.getElementById('home-avg-acc').textContent = avgAcc;
+    document.getElementById('home-due-count').textContent = dueItems.length > 0 ? (dueItems.length + ' soal') : 'Belum ada';
+
+    const remBar = document.getElementById('home-reminder-bar');
+    if (dueItems.length > 0) {
+      remBar.classList.remove('is-hidden');
+      document.getElementById('home-reminder-msg').textContent =
+        'Ada ' + dueItems.length + ' soal yang siap kamu ulang hari ini agar polanya makin melekat.';
+    } else {
+      remBar.classList.add('is-hidden');
+    }
+
+    // Update mode helper text
+    const helper = document.getElementById('mode-helper-text');
+    if (state.drillMode === 'guided') {
+      helper.textContent = 'Mode Belajar: dilengkapi petunjuk bertahap, coret opsi, dan pembahasan langsung tiap soal.';
+    } else {
+      helper.textContent = 'Uji Kecepatan: kerjakan seluruh soal beruntun tanpa petunjuk, lalu lihat pembahasan di akhir sesi.';
+    }
+
+    renderTopicGrid();
+  }
+
+  function renderTopicGrid() {
+    const container = document.getElementById('topic-list');
+    const filtered = state.selectedCat === 'all'
+      ? TOPICS
+      : TOPICS.filter(t => t.subtest.toLowerCase() === state.selectedCat);
+
+    container.innerHTML = filtered.map(topic => {
+      const catCls = 'is-' + topic.subtest.toLowerCase();
+      const acc = getTopicMastery(topic.id);
+      const st = getStats()[topic.id];
+      const done = st ? (st.total || 0) : 0;
+      const pct = acc === null ? 0 : acc;
+      const progText = acc === null ? 'Belum dicoba' : (acc + '% benar · ' + done + ' soal');
+
+      return `
+        <button type="button" class="topic-card" data-topic-id="${topic.id}">
+          <div class="topic-card-top">
+            <span class="cat-badge ${catCls}">${topic.subtest}</span>
+            <span class="topic-meta-right">Target &plusmn;${topic.targetSec} dtk/soal</span>
+          </div>
+          <div class="topic-card-title">${escapeHtml(topic.title)}</div>
+          <div class="topic-card-desc">${escapeHtml(topic.desc)}</div>
+          <div class="topic-card-foot">
+            <div class="topic-prog-wrap">
+              <div class="topic-prog-track"><div class="topic-prog-fill" style="width:${pct}%"></div></div>
+              <span class="topic-prog-label">${progText}</span>
+            </div>
+            <span class="topic-start-cue">
+              Mulai
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
+          </div>
+        </button>
+      `;
+    }).join('');
+  }
+
+  // ===========================================================================
+  // VIEW 2: EVALUASI
+  // ===========================================================================
+  const WEEKLY_TIPS = [
+    'Minggu: Ulangi catatan soal yang keliru selama 10 menit, lalu istirahat.',
+    'Senin: Fokus pemanasan hitung cepat & penalaran analitis TIU.',
+    'Selasa: Latih figural gambar 3×3 & analogi agar mata terbiasa pola rotasi.',
+    'Rabu: Mantapkan TWK Bahasa Indonesia & EYD V.',
+    'Kamis: Latih soal cerita dan kecukupan data TIU.',
+    'Jumat: Asah ketepatan skor 5 TKP pada kasus pelayanan & TIK.',
+    'Sabtu: Ulangi seluruh daftar soal yang masih salah di Evaluasi.'
+  ];
+
+  function renderEvaluasi() {
+    updateGlobalChrome();
+    const stats = getStats();
+    let mastered = 0;
+    let totalQ = 0;
+    let totalCorrect = 0;
+    let sessions = 0;
+
+    TOPICS.forEach(t => {
+      const s = stats[t.id];
+      if (s && s.total) {
+        totalQ += s.total;
+        totalCorrect += s.correct || 0;
+        sessions += s.sessions || 0;
+        if ((s.correct / s.total) >= 0.8 && s.total >= 5) mastered++;
+      }
+    });
+
+    document.getElementById('eval-mastered').textContent = String(mastered);
+    document.getElementById('eval-total-q').textContent = String(totalQ);
+    document.getElementById('eval-sessions').textContent = String(sessions);
+    document.getElementById('eval-avg-acc').textContent = totalQ > 0 ? Math.round((totalCorrect / totalQ) * 100) + '%' : '—';
+    document.getElementById('eval-weekly-tip').textContent = WEEKLY_TIPS[new Date().getDay()];
+
+    const q = getQuad();
+    document.getElementById('q-fast-right').textContent = String(q.fastRight || 0);
+    document.getElementById('q-slow-right').textContent = String(q.slowRight || 0);
+    document.getElementById('q-fast-wrong').textContent = String(q.fastWrong || 0);
+    document.getElementById('q-slow-wrong').textContent = String(q.slowWrong || 0);
+
+    const sumQ = (q.fastRight || 0) + (q.slowRight || 0) + (q.fastWrong || 0) + (q.slowWrong || 0);
+    const advEl = document.getElementById('quad-advice');
+    if (sumQ === 0) {
+      advEl.textContent = 'Selesaikan 1 sesi latihan untuk melihat peta kecepatan dan ketepatan menjawabmu.';
+    } else if ((q.fastWrong || 0) >= (q.slowRight || 0) && (q.fastWrong || 0) > 0) {
+      advEl.textContent = 'Banyak jawaban terburu-buru yang keliru — biasakan mencoret 2 opsi jebakan sebelum memilih.';
+    } else if ((q.slowRight || 0) > (q.fastRight || 0)) {
+      advEl.textContent = 'Pemahamanmu sudah bagus! Sekarang mulai latih Uji Kecepatan agar makin refleks.';
+    } else {
+      advEl.textContent = 'Ritme latihanmu sudah seimbang. Pertahankan konsistensi dan ulangi soal yang keliru.';
+    }
+
+    renderClinicList();
+  }
+
+  function getFilteredVaultItems() {
+    const now = Date.now();
+    const all = Object.values(getVault()).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+    const due = all.filter(i => i.nextDue && i.nextDue <= now);
+    const wrong = all.filter(i => i.isWrong);
+    const saved = all.filter(i => i.saved);
+
+    document.getElementById('count-due').textContent = String(due.length);
+    document.getElementById('count-wrong').textContent = String(wrong.length);
+    document.getElementById('count-saved').textContent = String(saved.length);
+
+    if (state.clinicTab === 'due') return due;
+    if (state.clinicTab === 'wrong') return wrong;
+    return saved;
+  }
+
+  function renderClinicList() {
+    const items = getFilteredVaultItems();
+    const listEl = document.getElementById('clinic-list');
+    const drillBtn = document.getElementById('btn-eval-drill-all');
+    drillBtn.disabled = items.length === 0;
+    drillBtn.style.opacity = items.length === 0 ? '0.45' : '1';
+
+    if (items.length === 0) {
+      const emptyCopy = state.clinicTab === 'due'
+        ? { title: 'Belum ada soal yang jatuh tempo diulang', desc: 'Soal yang keliru saat latihan akan otomatis masuk ke sini untuk diulang secara berkala.' }
+        : state.clinicTab === 'wrong'
+        ? { title: 'Belum ada catatan soal salah', desc: 'Setiap soal yang belum tepat akan tersimpan rapi di sini agar mudah dipelajari ulang.' }
+        : { title: 'Belum ada soal yang disimpan', desc: 'Klik tombol "Simpan" saat mengerjakan soal penting untuk menaruhnya di daftar ini.' };
+      listEl.innerHTML = `<div class="empty-state"><h3>${emptyCopy.title}</h3><p>${emptyCopy.desc}</p></div>`;
       return;
     }
-    listEl.innerHTML = history.map(h => `
-      <div class="list-row">
-        <div class="space-y-0.5 min-w-0">
-          <div class="flex items-center gap-2 text-sm">
-            <span class="font-mono-data text-xs font-bold text-[var(--cobalt)]">${h.subtest}</span>
-            <span class="font-semibold truncate">${h.title}</span>
+
+    listEl.innerHTML = items.map(item => {
+      const sub = (item.subtest || 'TIU').toUpperCase();
+      const catCls = 'is-' + sub.toLowerCase();
+      const qText = getQuestionTextPlain(item.q) || 'Soal latihan tersimpan';
+      const snippet = qText.length > 170 ? qText.slice(0, 170) + '…' : qText;
+      const noteHtml = item.note ? `<div class="review-row-note">Catatan: ${escapeHtml(item.note)}</div>` : '';
+
+      return `
+        <div class="review-row">
+          <div class="review-row-main">
+            <div class="review-row-meta">
+              <span class="cat-badge ${catCls}">${sub}</span>
+              <span>${escapeHtml(item.topicTitle || 'Materi HOTS')}</span>
+            </div>
+            <div class="review-row-q">${formatInline(snippet)}</div>
+            ${noteHtml}
           </div>
-          <div class="text-xs text-[var(--ink-3)]">${h.date} · ${h.mode} · Cepat &amp; Tepat ${h.fastRight}/${h.total}</div>
+          <button type="button" class="btn-outline btn-sm" data-retry-key="${escapeHtml(item.key)}">Latih Soal</button>
         </div>
-        <div class="flex items-center gap-6 font-mono-data text-xs shrink-0">
-          <span class="font-semibold text-[var(--ink)]">${h.pct}% <span class="text-[var(--ink-3)]">(${h.score}/${h.maxScore})</span></span>
-          <span class="text-[var(--ink-2)]">${h.avgSec} dtk</span>
-        </div>
-      </div>
-    `).join('');
+      `;
+    }).join('');
   }
 
   // ===========================================================================
-  // VIEW 04: KAMUS POLA 674/2026
+  // VIEW 3: RINGKASAN (KAMUS)
   // ===========================================================================
-  function renderKamusView() {
-    document.querySelectorAll('.ktab-btn').forEach(b => {
-      b.classList.toggle('is-active', b.getAttribute('data-ktab') === state.kamusTab);
-    });
-    const wrap = document.getElementById('kamus-content');
+  function renderRingkasan() {
+    const box = document.getElementById('kamus-content');
     const tab = state.kamusTab;
 
-    if (tab === 'peta') {
-      wrap.innerHTML = `
-        <div class="grid grid-cols-1 md:grid-cols-3 border border-[var(--line)] rounded-lg divide-y md:divide-y-0 md:divide-x divide-[var(--line)]">
-          ${(KAMUS.regulasi.ringkasan || []).map(r => `
-            <div class="p-5 space-y-3">
-              <div class="flex items-center justify-between">
-                <span class="font-mono-data text-xs font-bold text-[var(--cobalt)]">${r.subtes}</span>
-                <span class="font-mono-data text-xs text-[var(--ink-3)]">${r.jumlah}</span>
-              </div>
-              <div class="flex items-baseline gap-6">
-                <div><div class="text-[11px] text-[var(--ink-3)]">Ambang Batas</div><div class="font-mono-data text-xl font-semibold">${r.pg}</div></div>
-                <div><div class="text-[11px] text-[var(--ink-3)]">Target Aman</div><div class="font-mono-data text-xl font-semibold text-[var(--cobalt)]">${r.aman}</div></div>
-              </div>
-              <p class="text-xs text-[var(--ink-2)] leading-relaxed pt-2 border-t border-[var(--line)]">${r.update}</p>
-            </div>
-          `).join('')}
+    if (tab === 'tiu') {
+      const rumusRows = (KAMUS.tiuRumus || []).map(r => `
+        <tr>
+          <td><strong>${escapeHtml(r.judul)}</strong></td>
+          <td><span class="mono-code">${escapeHtml(r.rumus)}</span></td>
+          <td>${escapeHtml(r.catatan)}</td>
+        </tr>
+      `).join('');
+      const fracRows = (KAMUS.tiuPecahan || []).map(f => `
+        <div class="baku-item">
+          <span class="mono-code">${escapeHtml(f.frac)}</span>
+          <div style="font-size:12.5px;color:var(--ink-2);margin-top:2px;">${escapeHtml(f.dec)} &middot; <strong>${escapeHtml(f.pct)}</strong></div>
         </div>
-        <div class="text-xs sm:text-sm text-[var(--ink-2)] leading-relaxed bg-[var(--bg-subtle)] p-4 rounded-md border border-[var(--line)]">
-          <strong class="text-[var(--ink)]">${KAMUS.regulasi.nomor} (${KAMUS.regulasi.tanggal}):</strong> Kebutuhan Khusus Cumlaude &amp; Diaspora (Kumulatif ≥ 311, TIU ≥ 85); Disabilitas &amp; Putra/Putri Papua (Kumulatif ≥ 286, TIU ≥ 60).
-        </div>
-      `;
-    } else if (tab === 'tiu') {
-      wrap.innerHTML = `
-        <div class="space-y-3">
-          <h2 class="text-sm font-semibold">Tabel Pecahan Istimewa (Refleks ≤ 3 Detik)</h2>
-          <div class="grid grid-cols-2 sm:grid-cols-7 border border-[var(--line)] rounded-lg overflow-hidden">
-            ${(KAMUS.tiuPecahan || []).map(p => `
-              <div class="p-3 border-b border-r border-[var(--line)] text-center">
-                <div class="font-mono-data text-sm font-bold text-[var(--cobalt)]">${p.frac}</div>
-                <div class="font-mono-data text-xs font-semibold mt-0.5">${p.pct}</div>
-                <div class="font-mono-data text-[11px] text-[var(--ink-3)]">${p.dec}</div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-        <div class="space-y-3">
-          <h2 class="text-sm font-semibold">Rumus Pintas TIU</h2>
-          <div class="rule-list">
-            ${(KAMUS.tiuRumus || []).map(r => `
-              <div class="py-3.5 grid grid-cols-1 md:grid-cols-12 gap-2 items-baseline">
-                <div class="md:col-span-3 text-sm font-semibold">${r.judul}</div>
-                <div class="md:col-span-4 font-mono-data text-xs font-semibold text-[var(--cobalt)]">${r.rumus}</div>
-                <div class="md:col-span-5 text-xs text-[var(--ink-2)]">${r.catatan}</div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      `;
-    } else if (tab === 'twk') {
-      const q = (state.kamusSearch || '').toLowerCase();
-      const bakuFiltered = (KAMUS.twkEyd.kataBaku || []).filter(([b, tb]) => !q || b.toLowerCase().includes(q) || tb.toLowerCase().includes(q));
-      wrap.innerHTML = `
-        <div class="space-y-3">
-          <h2 class="text-sm font-semibold">Pembeda 4 Konsep Kembar TWK</h2>
-          <div class="rule-list">
-            ${(KAMUS.twkKonsepKembar || []).map(k => `
-              <div class="py-3.5 grid grid-cols-1 md:grid-cols-12 gap-2">
-                <div class="md:col-span-3 text-sm font-semibold text-[var(--cobalt)]">${k.konsep}</div>
-                <div class="md:col-span-4 text-xs text-[var(--ink-2)] leading-relaxed">${k.inti}</div>
-                <div class="md:col-span-5 text-xs font-medium leading-relaxed">${k.pembeda}</div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
+      `).join('');
 
-        <div class="space-y-3">
-          <h2 class="text-sm font-semibold">Radar EYD V · 4 Penyakit Kalimat Efektif</h2>
-          <div class="rule-list">
-            ${(KAMUS.twkEyd.penyakitKalimat || []).map(p => `
-              <div class="py-3.5 grid grid-cols-1 md:grid-cols-12 gap-2 text-xs">
-                <div class="md:col-span-3 font-semibold">${p.nama}</div>
-                <div class="md:col-span-4 text-[var(--err)]">Salah: ${p.salah}</div>
-                <div class="md:col-span-5 text-[var(--ok)] font-medium">Benar: ${p.benar}</div>
-              </div>
-            `).join('')}
-          </div>
+      box.innerHTML = `
+        <div class="kamus-card">
+          <div class="kamus-card-head"><h2 class="kamus-card-title">Rumus &amp; Trik Cepat TIU</h2></div>
+          <table class="kamus-table">
+            <thead><tr><th>Pola Soal</th><th>Rumus Singkat</th><th>Catatan Penting</th></tr></thead>
+            <tbody>${rumusRows}</tbody>
+          </table>
         </div>
-
-        <div class="space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-sm font-semibold">Kata Baku vs Tidak Baku (EYD V)</h2>
-            <input id="kamus-baku-search" type="text" value="${state.kamusSearch}" placeholder="Cari kata (mis. risiko, antre)..." class="px-3 py-1.5 rounded-md border border-[var(--line-strong)] bg-[var(--bg)] text-xs w-56" />
-          </div>
-          <div id="kamus-baku-grid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-2">
-            ${bakuFiltered.map(([b, tb]) => `
-              <div class="px-3 py-2 rounded-md border border-[var(--line)] text-xs">
-                <div class="font-semibold text-[var(--ok)]">${b}</div>
-                <div class="text-[11px] text-[var(--ink-3)] line-through">${tb}</div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-
-        <div class="space-y-3">
-          <h2 class="text-sm font-semibold">Pasal Krusial UUD NRI 1945</h2>
-          <div class="rule-list text-xs">
-            ${(KAMUS.twkEyd.pasalUud || []).map(p => `
-              <div class="py-2.5 flex flex-col sm:flex-row gap-1 sm:gap-4">
-                <span class="font-mono-data font-bold text-[var(--cobalt)] sm:w-32 shrink-0">${p.pasal}</span>
-                <span class="text-[var(--ink-2)]">${p.isi}</span>
-              </div>
-            `).join('')}
-          </div>
+        <div class="kamus-card">
+          <div class="kamus-card-head"><h2 class="kamus-card-title">Pecahan Istimewa Wajib Hafal</h2></div>
+          <div class="baku-grid">${fracRows}</div>
         </div>
       `;
-      const sInp = document.getElementById('kamus-baku-search');
-      if (sInp) {
-        sInp.addEventListener('input', (e) => {
-          state.kamusSearch = e.target.value;
-          const q2 = state.kamusSearch.toLowerCase();
-          const f2 = (KAMUS.twkEyd.kataBaku || []).filter(([b, tb]) => !q2 || b.toLowerCase().includes(q2) || tb.toLowerCase().includes(q2));
-          const gEl = document.getElementById('kamus-baku-grid');
-          if (gEl) {
-            gEl.innerHTML = f2.map(([b, tb]) => `
-              <div class="px-3 py-2 rounded-md border border-[var(--line)] text-xs">
-                <div class="font-semibold text-[var(--ok)]">${b}</div>
-                <div class="text-[11px] text-[var(--ink-3)] line-through">${tb}</div>
-              </div>
-            `).join('');
-          }
-        });
-      }
-    } else if (tab === 'tkp') {
-      wrap.innerHTML = `
-        <div class="grid grid-cols-1 md:grid-cols-3 border border-[var(--line)] rounded-lg divide-y md:divide-y-0 md:divide-x divide-[var(--line)]">
-          ${(KAMUS.tkpFilter || []).map(f => `
-            <div class="p-5 space-y-1.5">
-              <div class="font-mono-data text-xs font-bold text-[var(--cobalt)]">${f.langkah}</div>
-              <div class="text-sm font-semibold">${f.judul}</div>
-              <p class="text-xs text-[var(--ink-2)] leading-relaxed">${f.detail}</p>
-            </div>
-          `).join('')}
-        </div>
-        <div class="rule-list">
-          ${(KAMUS.tkpAspek || []).map(a => `
-            <div class="py-3.5 grid grid-cols-1 md:grid-cols-12 gap-2 text-xs">
-              <div class="md:col-span-3 text-sm font-semibold">${a.aspek}</div>
-              <div class="md:col-span-5 text-[var(--ok)] font-medium">Skor 5: ${a.skor5}</div>
-              <div class="md:col-span-4 text-[var(--ink-2)]">Skor 4: ${a.jebakan4}</div>
-            </div>
-          `).join('')}
-        </div>
-      `;
+      return;
     }
+
+    if (tab === 'twk') {
+      const konsepRows = (KAMUS.twkKonsepKembar || []).map(k => `
+        <tr>
+          <td><strong>${escapeHtml(k.konsep)}</strong></td>
+          <td>${escapeHtml(k.inti)}</td>
+          <td>${escapeHtml(k.pembeda)}</td>
+        </tr>
+      `).join('');
+
+      const eydRows = ((KAMUS.twkEyd && KAMUS.twkEyd.penyakitKalimat) || []).map(p => `
+        <tr>
+          <td><strong>${escapeHtml(p.nama)}</strong></td>
+          <td style="color:var(--err);">${escapeHtml(p.salah)}</td>
+          <td style="color:var(--ok);">${escapeHtml(p.benar)}</td>
+        </tr>
+      `).join('');
+
+      const pasalRows = ((KAMUS.twkEyd && KAMUS.twkEyd.pasalUud) || []).map(p => `
+        <tr>
+          <td><span class="mono-code">${escapeHtml(p.pasal)}</span></td>
+          <td>${escapeHtml(p.isi)}</td>
+        </tr>
+      `).join('');
+
+      box.innerHTML = `
+        <div class="kamus-card">
+          <div class="kamus-card-head"><h2 class="kamus-card-title">Pembeda Konsep TWK</h2></div>
+          <table class="kamus-table">
+            <thead><tr><th>Konsep</th><th>Inti Materi</th><th>Cara Membedakan di Soal</th></tr></thead>
+            <tbody>${konsepRows}</tbody>
+          </table>
+        </div>
+        <div class="kamus-card">
+          <div class="kamus-card-head"><h2 class="kamus-card-title">4 Kesalahan Kalimat Paling Sering (EYD V)</h2></div>
+          <table class="kamus-table">
+            <thead><tr><th>Jenis</th><th>Contoh Keliru</th><th>Perbaikan Baku</th></tr></thead>
+            <tbody>${eydRows}</tbody>
+          </table>
+        </div>
+        <div class="kamus-card">
+          <div class="kamus-card-head">
+            <h2 class="kamus-card-title">Daftar Kata Baku vs Tidak Baku</h2>
+            <input type="search" id="kamus-baku-search" class="baku-search" placeholder="Cari kata (mis. apotek, risiko)..." />
+          </div>
+          <div class="baku-grid" id="kamus-baku-grid"></div>
+        </div>
+        <div class="kamus-card">
+          <div class="kamus-card-head"><h2 class="kamus-card-title">Pasal Penting UUD 1945</h2></div>
+          <table class="kamus-table">
+            <thead><tr><th>Pasal</th><th>Ringkasan Isi</th></tr></thead>
+            <tbody>${pasalRows}</tbody>
+          </table>
+        </div>
+      `;
+
+      const renderBaku = (query) => {
+        const list = ((KAMUS.twkEyd && KAMUS.twkEyd.kataBaku) || []).filter(([ok, no]) => {
+          if (!query) return true;
+          const q = query.toLowerCase();
+          return ok.toLowerCase().includes(q) || no.toLowerCase().includes(q);
+        });
+        const grid = document.getElementById('kamus-baku-grid');
+        if (!grid) return;
+        grid.innerHTML = list.length
+          ? list.map(([ok, no]) => `<div class="baku-item"><span class="baku-ok">${escapeHtml(ok)}</span><span class="baku-no">${escapeHtml(no)}</span></div>`).join('')
+          : '<p style="font-size:13.5px;color:var(--ink-3);">Kata tidak ditemukan di daftar ringkasan.</p>';
+      };
+
+      renderBaku('');
+      const inp = document.getElementById('kamus-baku-search');
+      if (inp) inp.addEventListener('input', (e) => renderBaku(e.target.value.trim()));
+      return;
+    }
+
+    if (tab === 'tkp') {
+      const steps = (KAMUS.tkpFilter || []).map(s => `
+        <div class="tkp-step-box">
+          <div class="tkp-step-num">${escapeHtml(s.langkah)}</div>
+          <div class="tkp-step-title">${escapeHtml(s.judul)}</div>
+          <div class="tkp-step-desc">${escapeHtml(s.detail)}</div>
+        </div>
+      `).join('');
+
+      const aspekRows = (KAMUS.tkpAspek || []).map(a => `
+        <tr>
+          <td><strong>${escapeHtml(a.aspek)}</strong></td>
+          <td style="color:var(--ok);">${escapeHtml(a.skor5)}</td>
+          <td>${escapeHtml(a.jebakan4)}</td>
+        </tr>
+      `).join('');
+
+      box.innerHTML = `
+        <div class="kamus-card">
+          <div class="kamus-card-head"><h2 class="kamus-card-title">3 Langkah Memilih Jawaban Skor 5</h2></div>
+          <div class="tkp-steps-grid">${steps}</div>
+        </div>
+        <div class="kamus-card">
+          <div class="kamus-card-head"><h2 class="kamus-card-title">Ciri Skor 5 vs Jebakan Skor 4 per Aspek</h2></div>
+          <table class="kamus-table">
+            <thead><tr><th>Aspek TKP</th><th>Ciri Jawaban Skor 5</th><th>Jebakan Umum Skor 4</th></tr></thead>
+            <tbody>${aspekRows}</tbody>
+          </table>
+        </div>
+      `;
+      return;
+    }
+
+    // Kisi-kisi 2027
+    const reg = KAMUS.regulasi || {};
+    const rows = (reg.ringkasan || []).map(r => `
+      <tr>
+        <td><strong>${escapeHtml(r.subtes)}</strong></td>
+        <td><span class="mono-code">${escapeHtml(r.jumlah)}</span></td>
+        <td>${escapeHtml(r.pg)} &middot; Target aman <strong>${escapeHtml(r.aman)}</strong></td>
+        <td>${escapeHtml(r.update)}</td>
+      </tr>
+    `).join('');
+
+    box.innerHTML = `
+      <div class="kamus-card">
+        <div class="kamus-card-head">
+          <h2 class="kamus-card-title">Acuan Resmi: ${escapeHtml(reg.nomor || 'KepmenPANRB 674/2026')}</h2>
+        </div>
+        <table class="kamus-table">
+          <thead><tr><th>Subtes</th><th>Jumlah</th><th>Ambang Batas</th><th>Pembaruan Penting</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    `;
   }
 
   // ===========================================================================
-  // DRILLING ENGINE
+  // VIEW 4: RUANG LATIHAN (ACTIVE DRILLING)
   // ===========================================================================
-  function startSession(topicObj, questions, opts = {}) {
+  function stopTimer() {
+    if (state.timerHandle) {
+      clearInterval(state.timerHandle);
+      state.timerHandle = null;
+    }
+  }
+
+  function recordCurrentTime() {
+    if (!state.qStartMs) return;
+    const elapsed = Math.max(0, Math.round((Date.now() - state.qStartMs) / 1000));
+    state.qTimes[state.currIdx] = (state.qTimes[state.currIdx] || 0) + elapsed;
+    state.qStartMs = Date.now();
+  }
+
+  function updateTimerDisplay() {
+    const base = state.qTimes[state.currIdx] || 0;
+    const live = state.qStartMs ? Math.max(0, Math.round((Date.now() - state.qStartMs) / 1000)) : 0;
+    const sec = base + live;
+    const target = state.activeTopic ? state.activeTopic.targetSec : 45;
+
+    document.getElementById('timer-elapsed').textContent = sec + ' dtk';
+    document.getElementById('timer-target').textContent = target + ' dtk';
+    document.getElementById('timer-pill').classList.toggle('is-over', sec > target);
+  }
+
+  function startSession(topic, questions, opts) {
     stopTimer();
-    state.activeTopic = topicObj;
-    state.isFlashMode = !!opts.flash;
-    state.isSrsSession = !!opts.srs;
+    const o = opts || {};
+    state.activeTopic = topic;
+    state.isFlash = !!o.isFlash;
+    state.isReview = !!o.isReview;
     state.questions = questions;
     state.currIdx = 0;
     state.answers = {};
     state.checked = {};
-    state.flagged = {};
+    state.clues = {};
     state.eliminated = {};
-    state.clueLevel = {};
-    state.timeSpent = {};
-    state.flashLeft = 15;
-    questions.forEach(q => { state.timeSpent[q.id] = 0; });
+    state.ragu = {};
+    state.qTimes = {};
+    state.qStartMs = Date.now();
 
-    document.getElementById('d-topic-title').textContent = topicObj.title;
-    document.getElementById('d-mode-pill').textContent = state.isFlashMode
-      ? '· Hitung Kilat 15 dtk'
-      : (state.drillMode === 'learn' ? '· Bedah Pola' : '· Refleks Pace');
-    document.getElementById('flash-bar-wrap').classList.toggle('hidden', !state.isFlashMode);
+    const badge = document.getElementById('drill-cat-badge');
+    badge.textContent = topic.subtest;
+    badge.className = 'cat-badge is-' + topic.subtest.toLowerCase();
+    document.getElementById('drill-topic-title').textContent = topic.title;
+    document.getElementById('drill-mode-badge').textContent =
+      state.isFlash ? 'Hitung Cepat' : (state.drillMode === 'guided' ? 'Mode Belajar' : 'Uji Kecepatan');
 
-    showView('drill');
-    renderDrillQuestion();
-    updatePaceDisplay();
-
-    state.timerId = setInterval(() => {
-      if (state.view !== 'drill') return;
-      const currQ = state.questions[state.currIdx];
-      if (!currQ) return;
-      if (!state.checked[currQ.id]) {
-        state.timeSpent[currQ.id] = (state.timeSpent[currQ.id] || 0) + 1;
-        if (state.isFlashMode) {
-          state.flashLeft = Math.max(0, 15 - state.timeSpent[currQ.id]);
-          updateFlashBar();
-        }
-      }
-      updatePaceDisplay();
-    }, 1000);
+    setView('drill');
+    renderQuestion();
+    state.timerHandle = setInterval(updateTimerDisplay, 500);
   }
 
-  function startTopicDrill(topicId, customQs, customTitle) {
-    const topic = TOPICS.find(t => t.id === topicId) || {
-      id: topicId || 'vault-drill', subtest: 'MIX', title: customTitle || 'Drilling Bank Klinik', targetSec: 45
-    };
-    const qs = customQs ? customQs.map(q => G.shuffleQuestionOptions({ ...q })) : topic.buildSet(state.drillCount);
-    startSession({ ...topic, title: customTitle || topic.title }, qs, { flash: false, srs: false });
+  function startTopicById(topicId) {
+    const topic = TOPICS.find(t => t.id === topicId);
+    if (!topic) return;
+    const qs = topic.buildSet(state.drillCount);
+    if (!qs.length) { showToast('Soal belum tersedia untuk materi ini.'); return; }
+    startSession(topic, qs);
   }
 
-  function startAdaptiveMicroDrill() {
-    const due = getDueEntries().slice(0, 3).map(([, it]) => ({ ...it.question, isSrs: true }));
-    const need = 10 - due.length;
-    const tiuN = Math.ceil(need * 0.5);
-    const twkN = Math.max(1, Math.floor(need * 0.3));
-    const tkpN = Math.max(1, need - tiuN - twkN);
-    const tiuPool = G.shuffle([
-      ...G.buildProceduralSet(G.generateAnalitisProseduralQuestion, 2, 4),
-      ...G.buildProceduralSet(G.generateFiguralAnalogySerialQuestion, 2, 6),
-      ...G.buildProceduralSet(G.generateWordProblemQuestion, 2, 5),
-      ...G.buildProceduralSet(G.generateSeriesQuestion, 1, 8)
-    ]).slice(0, tiuN);
-    const twkPool = drawUnseenCurated(Math.random() < 0.55 ? 'twk-eyd' : 'twk-konsensus', twkN);
-    const tkpPool = drawUnseenCurated(Math.random() < 0.5 ? 'tkp-pelayanan' : 'tkp-tik', tkpN);
-    startSession({ id: 'adaptive-10', subtest: 'MIX', title: 'Micro-Drill Adaptif (10 Soal)', targetSec: 45 }, G.shuffle([...due, ...tiuPool, ...twkPool, ...tkpPool]), { srs: due.length > 0 });
+  function startFlashSession() {
+    const qs = [];
+    for (let i = 0; i < 10; i++) qs.push(G.generateFlashDrillQuestion(i));
+    startSession({
+      id: 'tiu-flash', subtest: 'TIU',
+      title: 'Hitung Cepat 15 Detik',
+      targetSec: 15
+    }, qs, { isFlash: true });
   }
 
-  function startSrsDrill(entries) {
-    const qs = G.shuffle(entries.slice(0, 12).map(([, it]) => ({ ...G.shuffleQuestionOptions({ ...it.question }), isSrs: true })));
-    if (qs.length === 0) return;
-    startSession({ id: 'srs-drill', subtest: 'MIX', title: 'Review Spaced Repetition', targetSec: 45 }, qs, { srs: true });
-  }
-
-  function startFlashDrill() {
-    startSession({ id: 'flash-15s', subtest: 'TIU', title: 'Hitung Kilat (15 dtk/soal)', targetSec: 15 }, G.buildProceduralSet(G.generateFlashDrillQuestion, 10, 4), { flash: true });
-  }
-
-  function updateFlashBar() {
-    const leftEl = document.getElementById('flash-sec-left');
-    const fillEl = document.getElementById('flash-bar-fill');
-    if (!leftEl || !fillEl) return;
-    leftEl.textContent = `${state.flashLeft} dtk`;
-    fillEl.style.width = `${Math.max(0, Math.round((state.flashLeft / 15) * 100))}%`;
-    fillEl.style.backgroundColor = state.flashLeft <= 4 ? 'var(--err)' : (state.flashLeft <= 7 ? 'var(--warn)' : 'var(--cobalt)');
-  }
-
-  function updatePaceDisplay() {
-    const q = state.questions[state.currIdx];
-    const sec = q ? (state.timeSpent[q.id] || 0) : 0;
-    const target = state.activeTopic ? state.activeTopic.targetSec : 45;
-    document.getElementById('q-sec-display').textContent = `${sec} dtk`;
-    document.getElementById('d-target-short').textContent = `/ ${target} dtk`;
-    const pill = document.getElementById('q-pace-pill');
-    if (sec > target) {
-      pill.style.borderColor = 'var(--err-line)'; pill.style.backgroundColor = 'var(--err-tint)'; pill.style.color = 'var(--err)';
-    } else if (sec >= Math.floor(target * 0.75)) {
-      pill.style.borderColor = 'var(--warn-line)'; pill.style.backgroundColor = 'var(--warn-tint)'; pill.style.color = 'var(--warn)';
-    } else {
-      pill.style.borderColor = 'var(--line)'; pill.style.backgroundColor = 'var(--bg-subtle)'; pill.style.color = 'var(--ink)';
+  function startReviewSession(items) {
+    if (!items || !items.length) {
+      showToast('Belum ada soal di daftar ini.');
+      return;
     }
+    const qs = items.slice(0, 15).map(i => Object.assign({}, i.q, { _vaultKey: i.key, _topicTitle: i.topicTitle }));
+    startSession({
+      id: 'review-session', subtest: items[0].subtest || 'TIU',
+      title: 'Latihan Ulang Soal Evaluasi',
+      targetSec: 45
+    }, qs, { isReview: true });
   }
 
-  function renderSessionNavigator() {
-    const grid = document.getElementById('d-nav-grid');
-    const ansCount = state.questions.filter(q => state.answers[q.id] !== undefined).length;
-    document.getElementById('nav-answered-count').textContent = `${ansCount} / ${state.questions.length}`;
-    const isLearn = state.drillMode === 'learn' || state.isFlashMode;
-
-    grid.innerHTML = state.questions.map((q, i) => {
-      const curr = i === state.currIdx;
-      const u = state.answers[q.id];
-      const flagged = !!state.flagged[q.id];
-      const checked = isLearn && !!state.checked[q.id];
-
-      let style = 'background:var(--bg);color:var(--ink-2);border:1px solid var(--line);';
-      if (checked) {
-        const gained = q.subtest === 'TKP' ? (u !== undefined ? q.scores[u] : 0) : (u === q.answer ? 5 : 0);
-        style = gained === 5
-          ? 'background:var(--ok-tint);color:var(--ok);border:1px solid var(--ok-line);'
-          : 'background:var(--err-tint);color:var(--err);border:1px solid var(--err-line);';
-      } else if (flagged) {
-        style = 'background:var(--warn-tint);color:var(--warn);border:1px solid var(--warn-line);';
-      } else if (u !== undefined) {
-        style = 'background:var(--cobalt-tint);color:var(--cobalt);border:1px solid var(--cobalt);';
-      }
-      const ring = curr ? 'outline:2px solid var(--ink);outline-offset:-1px;font-weight:700;' : '';
-      return `<button data-jump="${i}" type="button" style="${style}${ring}" class="h-8 rounded font-mono-data text-xs transition cursor-pointer">${i + 1}</button>`;
-    }).join('');
-
-    grid.querySelectorAll('[data-jump]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.currIdx = Number(btn.getAttribute('data-jump'));
-        if (state.isFlashMode) {
-          const q = state.questions[state.currIdx];
-          state.flashLeft = Math.max(0, 15 - (state.timeSpent[q.id] || 0));
-          updateFlashBar();
-        }
-        renderDrillQuestion();
-      });
-    });
+  function getVaultKey(q, idx) {
+    if (q._vaultKey) return q._vaultKey;
+    const tid = state.activeTopic ? state.activeTopic.id : 'drill';
+    return q.id ? (tid + ':' + q.id) : (tid + ':q:' + getQuestionTextPlain(q).slice(0, 48) + ':' + idx);
   }
 
-  function renderDrillQuestion() {
-    const q = state.questions[state.currIdx];
+  function renderQuestion() {
+    const idx = state.currIdx;
+    const total = state.questions.length;
+    const q = state.questions[idx];
     if (!q) return;
 
-    const isLearn = state.drillMode === 'learn' || state.isFlashMode;
-    const isChecked = isLearn && !!state.checked[q.id];
-    const selected = state.answers[q.id];
-    const elimMap = state.eliminated[q.id] || {};
-    const clueLvl = state.clueLevel[q.id] || 0;
+    const isChecked = !!state.checked[idx];
+    const selected = state.answers[idx];
+    const elimSet = state.eliminated[idx] || {};
+    const clueLevel = state.clues[idx] || 0;
+    const vKey = getVaultKey(q, idx);
+    const vaultEntry = getVault()[vKey];
 
-    document.getElementById('d-sub-badge').textContent = q.subtest;
-    document.getElementById('d-q-counter').textContent = `Soal ${state.currIdx + 1} / ${state.questions.length}`;
-    document.getElementById('d-srs-tag').classList.toggle('hidden', !q.isSrs);
-    document.getElementById('d-progress-bar').style.width = `${Math.round(((state.currIdx + 1) / state.questions.length) * 100)}%`;
+    // Header progress
+    document.getElementById('drill-step-label').textContent = 'Soal ' + (idx + 1) + ' dari ' + total;
+    document.getElementById('drill-progress-fill').style.width = (((idx + 1) / total) * 100) + '%';
+    document.getElementById('q-counter').textContent = 'Soal ' + (idx + 1) + ' / ' + total;
 
+    // Clue button visibility (hidden in Uji Kecepatan or Flash)
+    const allowClue = state.drillMode === 'guided' && !state.isFlash;
     const clueBtn = document.getElementById('btn-clue');
-    const clueBox = document.getElementById('d-clue-box');
-    const clueLbl = document.getElementById('btn-clue-label');
-    clueBtn.classList.toggle('hidden', !isLearn || state.isFlashMode);
-    if (clueLvl === 0) {
-      clueLbl.textContent = 'Clue 1';
-      clueBox.classList.add('hidden');
-    } else if (clueLvl === 1) {
-      clueLbl.textContent = 'Clue 2';
-      clueBox.classList.remove('hidden');
-      clueBox.innerHTML = `
-        <div class="font-mono-data text-[11px] font-bold text-[var(--cobalt)]">CLUE 1 · SCAN 5 DETIK</div>
-        <div class="text-[var(--ink)]">${q.clue1 || q.hint}</div>
-      `;
+    clueBtn.classList.toggle('is-hidden', !allowClue || isChecked);
+    clueBtn.classList.toggle('is-active', clueLevel > 0);
+    document.getElementById('btn-clue-label').textContent =
+      clueLevel === 0 ? 'Petunjuk' : (clueLevel === 1 ? 'Petunjuk 2' : 'Petunjuk Aktif');
+
+    // Clue drawer
+    const clueBox = document.getElementById('clue-box');
+    if (allowClue && clueLevel > 0) {
+      clueBox.classList.remove('is-hidden');
+      const c1 = q.clue1 || q.hint || 'Identifikasi kata kunci paling menentukan pada soal terlebih dahulu.';
+      const c2 = q.clue2 || 'Coret 2–3 opsi yang paling tidak masuk akal untuk mempersempit pilihan.';
+      document.getElementById('clue-title').textContent =
+        clueLevel === 1 ? 'Petunjuk 1 · Langkah Awal' : 'Petunjuk 2 · Fokus Eliminasi';
+      document.getElementById('clue-text').innerHTML =
+        clueLevel === 1
+          ? formatInline(c1)
+          : formatInline(c1) + '<br><br><strong>Langkah lanjut:</strong> ' + formatInline(c2);
     } else {
-      clueLbl.textContent = 'Tutup Clue';
-      clueBox.classList.remove('hidden');
-      clueBox.innerHTML = `
-        <div class="space-y-1">
-          <div class="font-mono-data text-[11px] font-bold text-[var(--cobalt)]">CLUE 1 · SCAN 5 DETIK</div>
-          <div class="text-[var(--ink)]">${q.clue1 || q.hint}</div>
-        </div>
-        <div class="space-y-1 pt-2 border-t border-[var(--line)]">
-          <div class="font-mono-data text-[11px] font-bold text-[var(--cobalt)]">CLUE 2 · LANGKAH AWAL</div>
-          <div class="text-[var(--ink)]">${q.clue2 || 'Eliminasi 2–3 opsi yang melanggar syarat mutlak terlebih dahulu.'}</div>
-        </div>
-      `;
+      clueBox.classList.add('is-hidden');
     }
 
-    const flagBtn = document.getElementById('btn-flag-q');
-    flagBtn.style.borderColor = state.flagged[q.id] ? 'var(--warn-line)' : '';
-    flagBtn.style.backgroundColor = state.flagged[q.id] ? 'var(--warn-tint)' : '';
-    flagBtn.style.color = state.flagged[q.id] ? 'var(--warn)' : '';
+    // Ragu & Simpan pills
+    const raguBtn = document.getElementById('btn-ragu');
+    raguBtn.classList.toggle('is-ragu-on', !!state.ragu[idx]);
+    const saveBtn = document.getElementById('btn-bookmark');
+    const isSaved = !!(vaultEntry && vaultEntry.saved);
+    saveBtn.classList.toggle('is-active', isSaved);
+    saveBtn.textContent = isSaved ? 'Tersimpan' : 'Simpan';
 
-    const vaultItem = loadVault()[q.id];
-    const isBm = !!(vaultItem && vaultItem.bookmarked);
-    const bmBtn = document.getElementById('btn-bookmark-q');
-    document.getElementById('btn-bm-label').textContent = isBm ? 'Tersimpan' : 'Simpan';
-    bmBtn.style.borderColor = isBm ? 'var(--cobalt)' : '';
-    bmBtn.style.color = isBm ? 'var(--cobalt)' : '';
+    // Visual (SVG / Table)
+    const visEl = document.getElementById('q-visual');
+    const visualMarkup = q.svg || q.visual || q.tableHtml || '';
+    if (visualMarkup) {
+      visEl.innerHTML = visualMarkup;
+      visEl.classList.remove('is-hidden');
+    } else {
+      visEl.innerHTML = '';
+      visEl.classList.add('is-hidden');
+    }
 
-    document.getElementById('d-stem').innerHTML = q.stemHtml;
+    // Question text (supports trusted stemHtml from banks.js / generators.js)
+    const qTextEl = document.getElementById('q-text');
+    if (q.stemHtml) {
+      qTextEl.innerHTML = q.stemHtml;
+    } else {
+      qTextEl.innerHTML = formatInline(q.question || '');
+    }
 
-    const optsWrap = document.getElementById('d-options');
-    optsWrap.innerHTML = q.options.map((txt, idx) => {
-      const isSel = selected === idx;
-      const isCut = !!elimMap[idx] && !isChecked;
+    // Options A-E
+    const optList = document.getElementById('options-list');
+    const bestIdx = getBestOptionIdx(q);
+    optList.innerHTML = (q.options || []).map((opt, i) => {
+      const isSel = selected === i;
+      const isElim = !!elimSet[i] && !isChecked;
       let cls = 'opt-btn';
-      let rightBadge = '';
+      let tagHtml = '';
 
       if (isChecked) {
-        const isBest = q.subtest === 'TKP' ? q.scores[idx] === 5 : q.answer === idx;
-        if (isBest) {
-          cls += ' is-correct';
-          rightBadge = `<span class="ml-auto shrink-0 font-mono-data text-[11px] font-bold text-[var(--ok)]">${isSel ? (q.subtest === 'TKP' ? 'Pilihanmu · +5' : 'Pilihanmu · Kunci') : (q.subtest === 'TKP' ? 'Kunci · +5' : 'Kunci')}</span>`;
-        } else if (isSel) {
-          cls += ' is-wrong';
-          rightBadge = `<span class="ml-auto shrink-0 font-mono-data text-[11px] font-bold text-[var(--err)]">${q.subtest === 'TKP' ? `Pilihanmu · +${q.scores[idx]}` : 'Pilihanmu'}</span>`;
-        } else if (q.subtest === 'TKP') {
-          const sc = q.scores[idx];
-          rightBadge = `<span class="ml-auto shrink-0 font-mono-data text-[11px] ${sc === 4 ? 'font-bold text-[var(--warn)]' : 'text-[var(--ink-3)]'}">+${sc}</span>`;
+        if (Array.isArray(q.scores)) {
+          const pts = q.scores[i];
+          if (i === bestIdx) {
+            cls += ' is-correct';
+            tagHtml = `<span class="opt-tag">${isSel ? 'Pilihanmu · ' : ''}Skor ${pts}</span>`;
+          } else if (isSel) {
+            cls += pts >= 4 ? ' is-selected' : ' is-wrong';
+            tagHtml = `<span class="opt-tag">Pilihanmu · Skor ${pts}</span>`;
+          } else {
+            tagHtml = `<span class="opt-tag" style="background:var(--surface-muted);color:var(--ink-3);">Skor ${pts}</span>`;
+          }
+        } else {
+          if (i === bestIdx) {
+            cls += ' is-correct';
+            tagHtml = `<span class="opt-tag">${isSel ? 'Pilihanmu · Benar' : 'Kunci Jawaban'}</span>`;
+          } else if (isSel) {
+            cls += ' is-wrong';
+            tagHtml = `<span class="opt-tag">Pilihanmu</span>`;
+          }
         }
       } else {
         if (isSel) cls += ' is-selected';
-        else if (isCut) cls += ' is-eliminated';
+        if (isElim) cls += ' is-eliminated';
       }
 
-      const cutBtnHtml = !isChecked ? `
-        <button data-cut="${idx}" type="button" class="opt-cut ${isCut ? 'is-cut' : ''}" title="Coret opsi ${LETTERS[idx]}">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
-      ` : '';
+      const isHtmlOpt = typeof opt === 'string' && /<(?:svg|div|span|table|sup|sub|strong|em|br)\b/i.test(opt);
+      const optInner = isHtmlOpt ? opt : formatInline(opt);
 
       return `
         <div class="opt-row">
-          <button data-opt="${idx}" type="button" class="${cls}" ${isChecked ? 'disabled' : ''}>
-            <span class="opt-key">${LETTERS[idx]}</span>
-            <span class="opt-txt text-[14.5px] leading-relaxed pt-0.5 flex-1">${txt}</span>
-            ${rightBadge}
+          <button type="button" class="${cls}" data-opt-idx="${i}" ${isChecked ? 'disabled' : ''}>
+            <span class="opt-letter">${LETTERS[i] || (i + 1)}</span>
+            <span class="opt-content">${optInner}</span>
+            ${tagHtml}
           </button>
-          ${cutBtnHtml}
+          ${!isChecked ? `<button type="button" class="opt-strike-btn ${isElim ? 'is-on' : ''}" data-strike-idx="${i}" title="Coret opsi ${LETTERS[i]}" aria-label="Coret opsi ${LETTERS[i]}">&times;</button>` : ''}
         </div>
       `;
     }).join('');
 
-    optsWrap.querySelectorAll('[data-opt]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        if (isChecked) return;
-        const idx = Number(btn.getAttribute('data-opt'));
-        state.answers[q.id] = idx;
-        if (state.eliminated[q.id]) delete state.eliminated[q.id][idx];
-        if (state.isFlashMode) state.checked[q.id] = true;
-        renderDrillQuestion();
-      });
-    });
+    // Explanation panel (when checked)
+    const expBox = document.getElementById('explain-box');
+    if (isChecked) {
+      const score = getQuestionScore(q, selected);
+      const sec = state.qTimes[idx] || 0;
+      const target = state.activeTopic ? state.activeTopic.targetSec : 45;
+      const fastLabel = sec <= target ? 'Cepat' : 'Masih bisa lebih cepat';
 
-    optsWrap.querySelectorAll('[data-cut]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const idx = Number(btn.getAttribute('data-cut'));
-        if (!state.eliminated[q.id]) state.eliminated[q.id] = {};
-        state.eliminated[q.id][idx] = !state.eliminated[q.id][idx];
-        if (state.eliminated[q.id][idx] && state.answers[q.id] === idx) delete state.answers[q.id];
-        renderDrillQuestion();
-      });
-    });
-
-    const checkBtn = document.getElementById('btn-d-check');
-    const instBox = document.getElementById('d-instant-box');
-    if (isLearn) {
-      checkBtn.classList.toggle('hidden', isChecked || selected === undefined);
-      if (isChecked) {
-        const gained = q.subtest === 'TKP' ? q.scores[selected] : (selected === q.answer ? 5 : 0);
-        const ok = gained === 5;
-        const sec = state.timeSpent[q.id] || 0;
-        const target = state.activeTopic ? state.activeTopic.targetSec : 45;
-        const fast = sec <= target;
-        const quadLabel = ok ? (fast ? 'Cepat & Tepat' : 'Lambat · Tepat') : (fast ? 'Cepat · Meleset' : 'Lambat · Meleset');
-
-        const vItem = loadVault()[q.id];
-        const activeTags = (vItem && vItem.errorTags) || [];
-        const savedNote = (vItem && vItem.note) || '';
-
-        instBox.style.borderTopColor = ok ? 'var(--ok)' : 'var(--err)';
-        instBox.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2 text-sm font-semibold ${ok ? 'text-[var(--ok)]' : 'text-[var(--err)]'}">
-              <span class="w-2 h-2 rounded-full ${ok ? 'bg-[var(--ok)]' : 'bg-[var(--err)]'}"></span>
-              <span>${ok ? 'Tepat (Skor 5)' : `Skor ${gained}/5`} · ${quadLabel}</span>
-            </div>
-            <span class="font-mono-data text-xs text-[var(--ink-3)]">${sec} dtk / ${target} dtk</span>
-          </div>
-          <div class="text-sm leading-relaxed"><strong class="text-[var(--ink)]">Trik Cepat:</strong> ${q.trick}</div>
-          <div class="text-xs text-[var(--ink-2)] leading-relaxed"><strong>Jebakan Utama:</strong> ${q.trap}</div>
-          ${!ok || !fast ? `
-            <div class="pt-3 border-t border-[var(--line)] space-y-2">
-              <div class="flex flex-wrap gap-1.5">
-                ${ERROR_TAGS.map(tg => `<button data-etag="${tg.id}" type="button" class="err-chip ${activeTags.includes(tg.id) ? 'is-active' : ''}">${tg.label}</button>`).join('')}
-              </div>
-              <div class="flex gap-2">
-                <input id="inline-note-input" type="text" value="${savedNote.replace(/"/g, '&quot;')}" placeholder="Tulis 1 baris catatan pribadi..." class="flex-1 px-3 py-1.5 rounded-md border border-[var(--line-strong)] bg-[var(--bg)] text-xs" />
-                <button id="btn-save-inline-note" type="button" class="btn-line !py-1.5 !px-3 !text-xs">Simpan</button>
-              </div>
-            </div>
-          ` : ''}
-        `;
-        instBox.classList.remove('hidden');
-
-        instBox.querySelectorAll('[data-etag]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            toggleErrorTag(q, state.activeTopic ? state.activeTopic.title : q.subtest, btn.getAttribute('data-etag'));
-            renderDrillQuestion();
-          });
-        });
-        const saveNoteBtn = document.getElementById('btn-save-inline-note');
-        if (saveNoteBtn) {
-          saveNoteBtn.addEventListener('click', () => {
-            savePersonalNote(q, state.activeTopic ? state.activeTopic.title : q.subtest, document.getElementById('inline-note-input').value);
-          });
-        }
+      expBox.classList.remove('is-hidden', 'is-wrong', 'is-partial');
+      if (score === 5) {
+        document.getElementById('explain-status').textContent = 'Jawaban Tepat (+5 poin) · ' + fastLabel;
+      } else if (score >= 3) {
+        expBox.classList.add('is-partial');
+        document.getElementById('explain-status').textContent = 'Cukup Baik (Skor ' + score + '/5) · Cek opsi Skor 5';
       } else {
-        instBox.classList.add('hidden');
+        expBox.classList.add('is-wrong');
+        document.getElementById('explain-status').textContent = 'Belum Tepat · Pelajari trik di bawah';
+      }
+
+      document.getElementById('explain-time').textContent = sec + ' dtk / target ' + target + ' dtk';
+
+      const trick = q.trick || q.explanation || 'Periksa kembali hubungan antar informasi utama pada soal.';
+      const trap = q.trap ? `<div class="explain-trap"><strong>Jebakan yang sering terjadi:</strong> ${formatInline(q.trap)}</div>` : '';
+      document.getElementById('explain-body').innerHTML = `<div><strong>Cara cepat:</strong> ${formatInline(trick)}</div>${trap}`;
+
+      // Personal note collapsible state
+      const noteInput = document.getElementById('inline-note-input');
+      const noteWrap = document.getElementById('note-editor-wrap');
+      const noteToggle = document.getElementById('btn-toggle-note');
+      const existingNote = (vaultEntry && vaultEntry.note) || '';
+      noteInput.value = existingNote;
+      if (existingNote) {
+        noteWrap.classList.remove('is-hidden');
+        noteToggle.textContent = 'Edit catatan pribadi';
+      } else {
+        noteWrap.classList.add('is-hidden');
+        noteToggle.textContent = '+ Tambah catatan pribadi';
       }
     } else {
-      checkBtn.classList.add('hidden');
-      instBox.classList.add('hidden');
+      expBox.classList.add('is-hidden');
     }
 
-    document.getElementById('btn-d-prev').disabled = state.currIdx === 0;
-    document.getElementById('btn-d-next').textContent = state.currIdx === state.questions.length - 1 ? 'Selesai & Evaluasi →' : 'Lanjut →';
+    // Bottom navigation buttons
+    const prevBtn = document.getElementById('btn-prev-q');
+    const checkBtn = document.getElementById('btn-check-q');
+    const nextBtn = document.getElementById('btn-next-q');
+    const finBtn = document.getElementById('btn-finish-q');
 
-    if (state.isFlashMode) updateFlashBar();
-    renderSessionNavigator();
-    updatePaceDisplay();
+    prevBtn.disabled = idx === 0;
+    prevBtn.style.opacity = idx === 0 ? '0.45' : '1';
+
+    const showCheck = state.drillMode === 'guided' && !isChecked && selected !== undefined;
+    checkBtn.classList.toggle('is-hidden', !showCheck);
+
+    const isLast = idx === total - 1;
+    nextBtn.classList.toggle('is-hidden', isLast || showCheck);
+    finBtn.classList.toggle('is-hidden', !isLast || showCheck);
+
+    renderQuestionRail();
+    updateTimerDisplay();
   }
 
-  // ===========================================================================
-  // FINISH DRILL & SUMMARY
-  // ===========================================================================
-  function requestFinishDrill() {
-    const unanswered = state.questions.filter(q => state.answers[q.id] === undefined).length;
-    if (unanswered > 0) {
-      openModal('Selesaikan Sesi?', `Masih ada ${unanswered} soal belum dijawab. Lanjut ke Evaluasi 4 Kuadran?`, 'Ya, Evaluasi', () => {
-        closeModal();
-        finishDrill();
-      });
-    } else {
-      finishDrill();
-    }
-  }
+  function renderQuestionRail() {
+    const grid = document.getElementById('q-nav-grid');
+    const total = state.questions.length;
+    const answeredCount = Object.keys(state.answers).length;
+    document.getElementById('nav-answered').textContent = answeredCount + ' / ' + total;
 
-  function finishDrill() {
-    stopTimer();
-    const targetSec = state.activeTopic ? state.activeTopic.targetSec : 45;
-    let score = 0;
-    const maxScore = state.questions.length * 5;
-    let perfect = 0;
-    let totalSec = 0;
-    const wrongQs = [];
-    const quad = { fastRight: 0, slowRight: 0, fastWrong: 0, slowWrong: 0 };
-
-    state.questions.forEach(q => {
-      const u = state.answers[q.id];
-      const gained = q.subtest === 'TKP' ? (u !== undefined ? q.scores[u] : 0) : (u === q.answer ? 5 : 0);
-      const ok = gained === 5;
-      const sec = state.timeSpent[q.id] || 0;
-      const fast = sec <= targetSec;
-      score += gained;
-      totalSec += sec;
-
-      if (ok && fast) {
-        perfect++; quad.fastRight++;
-        if (q.isSrs || loadVault()[q.id]) upsertVaultItem(q, state.activeTopic.title, { passedFast: true });
-      } else if (ok && !fast) {
-        perfect++; quad.slowRight++;
-        if (!loadVault()[q.id]) upsertVaultItem(q, state.activeTopic.title, { missed: true, errorTags: ['Kelamaan'] });
-      } else if (!ok && fast) {
-        quad.fastWrong++; wrongQs.push(q);
-        upsertVaultItem(q, state.activeTopic.title, { missed: true });
-      } else {
-        quad.slowWrong++; wrongQs.push(q);
-        upsertVaultItem(q, state.activeTopic.title, { missed: true });
+    grid.innerHTML = state.questions.map((q, i) => {
+      let cls = 'q-dot';
+      if (i === state.currIdx) cls += ' is-current';
+      if (state.checked[i]) {
+        cls += isCorrectAnswer(q, state.answers[i]) ? ' is-ok' : ' is-err';
+      } else if (state.ragu[i]) {
+        cls += ' is-ragu';
+      } else if (state.answers[i] !== undefined) {
+        cls += ' is-ans';
       }
-    });
-
-    const pct = maxScore > 0 ? Math.round((score / maxScore) * 100) : 0;
-    const avgSec = state.questions.length > 0 ? Math.round(totalSec / state.questions.length) : 0;
-
-    addQuadDelta(quad);
-    saveTopicStat(state.activeTopic.id, pct, avgSec, state.questions.length);
-    recordDailyPractice(state.questions.length);
-    pushHistory({
-      id: 'sess-' + Date.now(),
-      date: new Date().toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }),
-      title: state.activeTopic.title, subtest: state.activeTopic.subtest,
-      mode: state.isFlashMode ? 'Hitung Kilat 15 dtk' : (state.drillMode === 'learn' ? 'Bedah Pola' : 'Refleks Pace'),
-      score, maxScore, pct, avgSec, fastRight: quad.fastRight, total: state.questions.length
-    });
-
-    document.getElementById('sum-topic-label').textContent = `${state.activeTopic.subtest} · ${state.activeTopic.title}`;
-    document.getElementById('sum-kpis').innerHTML = `
-      <div class="p-4"><div class="text-xs text-[var(--ink-3)]">Penguasaan</div><div class="font-mono-data text-2xl font-semibold text-[var(--cobalt)] mt-1">${pct}%</div></div>
-      <div class="p-4"><div class="text-xs text-[var(--ink-3)]">Skor Sesi</div><div class="font-mono-data text-2xl font-semibold mt-1">${score}<span class="text-sm text-[var(--ink-3)]">/${maxScore}</span></div></div>
-      <div class="p-4"><div class="text-xs text-[var(--ink-3)]">Tepat Skor 5</div><div class="font-mono-data text-2xl font-semibold mt-1">${perfect}<span class="text-sm text-[var(--ink-3)]">/${state.questions.length}</span></div></div>
-      <div class="p-4"><div class="text-xs text-[var(--ink-3)]">Pace Rata-rata</div><div class="font-mono-data text-2xl font-semibold ${avgSec <= targetSec ? 'text-[var(--ok)]' : 'text-[var(--warn)]'} mt-1">${avgSec} <span class="text-sm font-normal text-[var(--ink-3)]">dtk</span></div></div>
-    `;
-
-    document.getElementById('sum-quadrants').innerHTML = `
-      <div class="p-4"><div class="flex items-center gap-1.5 text-xs text-[var(--ink-2)]"><span class="w-2 h-2 rounded-full bg-[var(--ok)]"></span>Cepat &amp; Tepat</div><div class="font-mono-data text-xl font-semibold mt-1">${quad.fastRight}</div></div>
-      <div class="p-4"><div class="flex items-center gap-1.5 text-xs text-[var(--ink-2)]"><span class="w-2 h-2 rounded-full bg-[var(--warn)]"></span>Lambat · Tepat</div><div class="font-mono-data text-xl font-semibold mt-1">${quad.slowRight}</div></div>
-      <div class="p-4"><div class="flex items-center gap-1.5 text-xs text-[var(--ink-2)]"><span class="w-2 h-2 rounded-full bg-[var(--err)]"></span>Cepat · Salah</div><div class="font-mono-data text-xl font-semibold mt-1">${quad.fastWrong}</div></div>
-      <div class="p-4"><div class="flex items-center gap-1.5 text-xs text-[var(--ink-2)]"><span class="w-2 h-2 rounded-full bg-[var(--ink-3)]"></span>Lambat · Salah</div><div class="font-mono-data text-xl font-semibold mt-1">${quad.slowWrong}</div></div>
-    `;
-
-    const verdictEl = document.getElementById('sum-verdict');
-    if (pct >= 80 && avgSec <= targetSec) {
-      verdictEl.style.borderColor = 'var(--ok-line)'; verdictEl.style.backgroundColor = 'var(--ok-tint)';
-      verdictEl.innerHTML = `<strong>Refleks Terkunci.</strong> Penguasaan ${pct}% dengan pace ${avgSec} dtk/soal (target ≤ ${targetSec} dtk). Siap lanjut ke topik prioritas berikutnya.`;
-    } else if (pct >= 80) {
-      verdictEl.style.borderColor = 'var(--warn-line)'; verdictEl.style.backgroundColor = 'var(--warn-tint)';
-      verdictEl.innerHTML = `<strong>Pola Sudah Paham, Tinggal Pangkas Waktu.</strong> Akurasi ${pct}%, namun pace ${avgSec} dtk masih di atas target ${targetSec} dtk. Latih ulang dengan Mode <em>Refleks Pace</em>.`;
-    } else {
-      verdictEl.style.borderColor = 'var(--err-line)'; verdictEl.style.backgroundColor = 'var(--err-tint)';
-      verdictEl.innerHTML = `<strong>${wrongQs.length} soal meleset otomatis masuk antrean review H+1.</strong> Tandai penyebab salah di bawah, pahami trik cepatnya, lalu klik <strong>Ulangi Meleset</strong>.`;
-    }
-
-    const btnWrong = document.getElementById('btn-retry-wrong');
-    if (wrongQs.length > 0) {
-      btnWrong.classList.remove('hidden');
-      btnWrong.onclick = () => startTopicDrill(state.activeTopic.id, wrongQs, `Remedial · ${state.activeTopic.title}`);
-    } else {
-      btnWrong.classList.add('hidden');
-    }
-
-    state.reviewFilter = 'ALL';
-    renderSummaryReviewList();
-    showView('summary');
+      return `<button type="button" class="${cls}" data-jump-idx="${i}">${i + 1}</button>`;
+    }).join('');
   }
 
-  function renderSummaryReviewList() {
-    document.querySelectorAll('.rfilter-btn').forEach(b => b.classList.toggle('is-active', b.getAttribute('data-rfilter') === state.reviewFilter));
-    const targetSec = state.activeTopic ? state.activeTopic.targetSec : 45;
-    const rows = state.questions.map((q, i) => {
-      const u = state.answers[q.id];
-      const gained = q.subtest === 'TKP' ? (u !== undefined ? q.scores[u] : 0) : (u === q.answer ? 5 : 0);
-      const ok = gained === 5;
-      const sec = state.timeSpent[q.id] || 0;
-      return { q, i, u, gained, ok, sec, slow: sec > targetSec, flagged: !!state.flagged[q.id] };
-    });
+  function selectOption(optIdx) {
+    const idx = state.currIdx;
+    if (state.checked[idx]) return;
+    state.answers[idx] = optIdx;
+    if (state.eliminated[idx]) delete state.eliminated[idx][optIdx];
 
-    const filtered = rows.filter(r => {
-      if (state.reviewFilter === 'WRONG') return !r.ok;
-      if (state.reviewFilter === 'SLOW') return r.slow;
-      if (state.reviewFilter === 'FLAGGED') return r.flagged;
-      return true;
-    });
-
-    document.getElementById('sum-review-count').textContent = `${filtered.length}/${rows.length}`;
-    const listEl = document.getElementById('sum-review-list');
-    if (filtered.length === 0) {
-      listEl.innerHTML = `<div class="py-10 text-center text-sm text-[var(--ink-3)]">Tidak ada soal pada filter ini.</div>`;
+    if (state.isFlash) {
+      checkCurrentQuestion();
       return;
     }
+    renderQuestion();
+  }
 
-    const vault = loadVault();
-    listEl.innerHTML = filtered.map(({ q, i, u, gained, ok, sec, slow, flagged }) => {
-      const bestIdx = q.subtest === 'TKP' ? q.scores.indexOf(5) : q.answer;
-      const vIt = vault[q.id];
-      const activeTags = (vIt && vIt.errorTags) || [];
-      const savedNote = (vIt && vIt.note) || '';
+  function toggleEliminate(optIdx) {
+    const idx = state.currIdx;
+    if (state.checked[idx]) return;
+    if (!state.eliminated[idx]) state.eliminated[idx] = {};
+    state.eliminated[idx][optIdx] = !state.eliminated[idx][optIdx];
+    if (state.eliminated[idx][optIdx] && state.answers[idx] === optIdx) {
+      delete state.answers[idx];
+    }
+    renderQuestion();
+  }
+
+  function updateVaultForQuestion(idx, score) {
+    const q = state.questions[idx];
+    const vKey = getVaultKey(q, idx);
+    const vault = getVault();
+    const existing = vault[vKey] || {
+      key: vKey,
+      subtest: state.activeTopic ? state.activeTopic.subtest : 'TIU',
+      topicTitle: q._topicTitle || (state.activeTopic ? state.activeTopic.title : 'Latihan HOTS'),
+      q: q,
+      srsStep: 0,
+      saved: false,
+      note: ''
+    };
+
+    if (score < 5) {
+      existing.isWrong = true;
+      existing.srsStep = 0;
+      existing.nextDue = Date.now() + SRS_DAYS[0] * 86400000;
+    } else if (existing.isWrong) {
+      existing.srsStep = Math.min((existing.srsStep || 0) + 1, SRS_DAYS.length - 1);
+      existing.nextDue = Date.now() + SRS_DAYS[existing.srsStep] * 86400000;
+      if (existing.srsStep >= SRS_DAYS.length - 1) existing.isWrong = false;
+    }
+
+    existing.updatedAt = Date.now();
+    if (existing.isWrong || existing.saved || existing.note) {
+      vault[vKey] = existing;
+      saveVault(vault);
+    }
+  }
+
+  function checkCurrentQuestion() {
+    const idx = state.currIdx;
+    if (state.checked[idx] || state.answers[idx] === undefined) return;
+    recordCurrentTime();
+    state.checked[idx] = true;
+    const score = getQuestionScore(state.questions[idx], state.answers[idx]);
+    updateVaultForQuestion(idx, score);
+    renderQuestion();
+  }
+
+  function goToQuestion(nextIdx) {
+    if (nextIdx < 0 || nextIdx >= state.questions.length) return;
+    recordCurrentTime();
+    state.currIdx = nextIdx;
+    state.qStartMs = Date.now();
+    renderQuestion();
+  }
+
+  function finishSession() {
+    stopTimer();
+    recordCurrentTime();
+    bumpStreak();
+
+    const total = state.questions.length;
+    const target = state.activeTopic ? state.activeTopic.targetSec : 45;
+    let totalScore = 0;
+    let rightCount = 0;
+    let fastRight = 0;
+    let totalSec = 0;
+    const wrongList = [];
+
+    const quad = getQuad();
+    state.questions.forEach((q, i) => {
+      const ans = state.answers[i];
+      const sc = getQuestionScore(q, ans);
+      const sec = state.qTimes[i] || 0;
+      const isRight = sc === 5;
+      const isFast = sec <= target;
+
+      totalScore += sc;
+      totalSec += sec;
+      if (isRight) {
+        rightCount++;
+        if (isFast) { fastRight++; quad.fastRight++; }
+        else { quad.slowRight++; }
+      } else {
+        if (isFast) quad.fastWrong++;
+        else quad.slowWrong++;
+        wrongList.push(q);
+      }
+      if (!state.checked[i]) updateVaultForQuestion(i, sc);
+    });
+    saveQuad(quad);
+
+    // Update topic stats (for real 13 topics)
+    if (state.activeTopic && TOPICS.some(t => t.id === state.activeTopic.id)) {
+      const stats = getStats();
+      const s = stats[state.activeTopic.id] || { total: 0, correct: 0, sessions: 0 };
+      s.total += total;
+      s.correct += rightCount;
+      s.sessions += 1;
+      stats[state.activeTopic.id] = s;
+      saveStats(stats);
+    }
+
+    state.lastSummaryWrong = wrongList;
+    const acc = Math.round((rightCount / Math.max(1, total)) * 100);
+    const avgSec = Math.round(totalSec / Math.max(1, total));
+
+    document.getElementById('sum-topic-title').textContent = state.activeTopic ? state.activeTopic.title : 'Hasil Latihan';
+    document.getElementById('sum-verdict-msg').textContent =
+      acc >= 80
+        ? 'Mantap! Pola materi ini sudah mulai kamu kuasai dengan baik.'
+        : acc >= 50
+        ? 'Progres yang bagus. Coba ulangi soal yang keliru agar nilaimu tembus 80%+.'
+        : 'Tidak apa-apa, ini bagian dari proses belajar. Baca trik cepat di bawah lalu ulangi soal yang salah.';
+
+    document.getElementById('sum-accuracy').textContent = acc + '%';
+    document.getElementById('sum-score').textContent = totalScore + ' / ' + (total * 5);
+    document.getElementById('sum-avg-time').textContent = avgSec + ' dtk';
+    document.getElementById('sum-fast-right').textContent = fastRight + ' / ' + total;
+
+    const retryBtn = document.getElementById('btn-sum-retry-wrong');
+    retryBtn.classList.toggle('is-hidden', wrongList.length === 0);
+    retryBtn.textContent = 'Ulangi ' + wrongList.length + ' Soal yang Salah';
+
+    document.getElementById('sum-review-list').innerHTML = state.questions.map((q, i) => {
+      const ans = state.answers[i];
+      const sc = getQuestionScore(q, ans);
+      const ok = sc === 5;
+      const bestLetter = LETTERS[getBestOptionIdx(q)];
+      const userLetter = ans !== undefined ? LETTERS[ans] : '—';
+      const trick = q.trick || q.explanation || '';
+
       return `
-        <div class="py-5 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div class="flex items-center gap-2.5">
-              <span class="font-mono-data font-bold">No. ${i + 1}</span>
-              <span class="font-mono-data text-[var(--cobalt)] font-bold">${q.subtest}</span>
-              <span class="font-semibold ${ok ? 'text-[var(--ok)]' : 'text-[var(--err)]'}">${ok ? 'Skor 5' : `Skor ${gained}/5`}</span>
-              ${flagged ? '<span class="text-[var(--warn)] font-semibold">· Ragu</span>' : ''}
-            </div>
-            <span class="font-mono-data ${slow ? 'text-[var(--err)] font-semibold' : 'text-[var(--ink-3)]'}">${sec} dtk</span>
+        <div class="sum-item">
+          <div class="sum-item-top ${ok ? 'is-ok' : 'is-err'}">
+            <span>Soal ${i + 1} · ${ok ? 'Benar (+5)' : 'Skor ' + sc + '/5 (Jawabanmu: ' + userLetter + ', Kunci: ' + bestLetter + ')'}</span>
+            <span>${state.qTimes[i] || 0} dtk</span>
           </div>
-
-          <div class="text-sm leading-relaxed max-w-[68ch] overflow-x-auto">${q.stemHtml}</div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <div class="p-3 rounded-md border ${ok ? 'border-[var(--ok-line)] bg-[var(--ok-tint)]' : 'border-[var(--err-line)] bg-[var(--err-tint)]'}">
-              <div class="font-semibold mb-1">Pilihanmu (${u !== undefined ? LETTERS[u] : 'Kosong'})</div>
-              <div>${u !== undefined ? q.options[u] : '<em>Tidak dijawab</em>'}</div>
-            </div>
-            <div class="p-3 rounded-md border border-[var(--ok-line)] bg-[var(--ok-tint)]">
-              <div class="font-semibold text-[var(--ok)] mb-1">Kunci / Skor 5 (${LETTERS[bestIdx]})</div>
-              <div>${q.options[bestIdx]}</div>
-            </div>
-          </div>
-
-          <div class="bg-[var(--bg-subtle)] p-3.5 rounded-md text-xs sm:text-sm space-y-1">
-            <div><strong>Trik Cepat:</strong> ${q.trick}</div>
-            <div class="text-xs text-[var(--ink-2)]"><strong>Jebakan:</strong> ${q.trap}</div>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-1.5">
-            ${ERROR_TAGS.map(tg => `<button data-rev-idx="${i}" data-rev-tag="${tg.id}" type="button" class="err-chip ${activeTags.includes(tg.id) ? 'is-active' : ''}">${tg.label}</button>`).join('')}
-          </div>
-          <div class="flex gap-2 max-w-xl">
-            <input data-rev-note-inp="${i}" type="text" value="${savedNote.replace(/"/g, '&quot;')}" placeholder="Catatan pribadi untuk soal ini..." class="flex-1 px-3 py-1.5 rounded-md border border-[var(--line-strong)] bg-[var(--bg)] text-xs" />
-            <button data-rev-note-save="${i}" type="button" class="btn-line !py-1.5 !px-3 !text-xs">Simpan</button>
-          </div>
+          <div class="sum-item-q">${escapeHtml(getQuestionTextPlain(q))}</div>
+          <div class="sum-item-trick"><strong>Cara cepat:</strong> ${formatInline(trick)}</div>
         </div>
       `;
     }).join('');
 
-    listEl.querySelectorAll('[data-rev-tag]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const q = state.questions[Number(btn.getAttribute('data-rev-idx'))];
-        if (!q) return;
-        toggleErrorTag(q, state.activeTopic.title, btn.getAttribute('data-rev-tag'));
-        renderSummaryReviewList();
-      });
-    });
-    listEl.querySelectorAll('[data-rev-note-save]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const idx = Number(btn.getAttribute('data-rev-note-save'));
-        const q = state.questions[idx];
-        const inp = listEl.querySelector(`[data-rev-note-inp="${idx}"]`);
-        if (q && inp) savePersonalNote(q, state.activeTopic.title, inp.value);
-      });
-    });
+    updateGlobalChrome();
+    setView('summary');
   }
 
   // ===========================================================================
   // EVENT BINDINGS
   // ===========================================================================
-  function tryNavigate(dest) {
-    if (state.view === 'drill') {
-      openModal('Keluar dari Sesi?', 'Progres sesi yang belum selesai tidak akan disimpan.', 'Ya, Keluar', () => {
-        stopTimer(); closeModal(); showView(dest);
+  function bindEvents() {
+    // Top & mobile nav
+    document.querySelectorAll('[data-nav]').forEach(btn => {
+      btn.addEventListener('click', () => setView(btn.dataset.nav));
+    });
+    document.getElementById('btn-brand-home').addEventListener('click', () => setView('beranda'));
+
+    // Theme toggles
+    document.getElementById('btn-theme-toggle').addEventListener('click', toggleTheme);
+    document.getElementById('btn-drill-theme').addEventListener('click', toggleTheme);
+
+    // Beranda Hero buttons
+    document.getElementById('btn-hero-start').addEventListener('click', () => {
+      const rec = getRecommendedTopic();
+      startTopicById(rec.id);
+    });
+    document.getElementById('btn-hero-flash').addEventListener('click', startFlashSession);
+    document.getElementById('btn-home-due').addEventListener('click', () => setView('evaluasi'));
+    document.getElementById('btn-home-review-now').addEventListener('click', () => {
+      startReviewSession(getDueVaultItems());
+    });
+
+    // Mode & count toggles
+    document.querySelectorAll('[data-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.drillMode = btn.dataset.mode;
+        document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('is-active', b === btn));
+        renderBeranda();
       });
-    } else {
-      showView(dest);
-    }
+    });
+
+    document.querySelectorAll('[data-count]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.drillCount = Number(btn.dataset.count) || 10;
+        document.querySelectorAll('[data-count]').forEach(b => b.classList.toggle('is-active', b === btn));
+        renderBeranda();
+      });
+    });
+
+    // Subtes tabs
+    document.getElementById('subtes-tabs').addEventListener('click', (e) => {
+      const tab = e.target.closest('[data-cat]');
+      if (!tab) return;
+      state.selectedCat = tab.dataset.cat;
+      document.querySelectorAll('#subtes-tabs [data-cat]').forEach(t => {
+        const active = t === tab;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      renderTopicGrid();
+    });
+
+    // Topic card click
+    document.getElementById('topic-list').addEventListener('click', (e) => {
+      const card = e.target.closest('[data-topic-id]');
+      if (card) startTopicById(card.dataset.topicId);
+    });
+
+    // Evaluasi tabs & buttons
+    document.getElementById('clinic-filter-bar').addEventListener('click', (e) => {
+      const pill = e.target.closest('[data-clinic]');
+      if (!pill) return;
+      state.clinicTab = pill.dataset.clinic;
+      document.querySelectorAll('#clinic-filter-bar [data-clinic]').forEach(p => p.classList.toggle('is-active', p === pill));
+      renderClinicList();
+    });
+
+    document.getElementById('btn-eval-drill-all').addEventListener('click', () => {
+      startReviewSession(getFilteredVaultItems());
+    });
+
+    document.getElementById('clinic-list').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-retry-key]');
+      if (!btn) return;
+      const item = getVault()[btn.dataset.retryKey];
+      if (item) startReviewSession([item]);
+    });
+
+    document.getElementById('btn-reset-stats').addEventListener('click', () => {
+      openModal(
+        'Reset Semua Data Latihan?',
+        'Statistik penguasaan, peta kecepatan, dan daftar soal tersimpan di browser ini akan dikosongkan.',
+        'Ya, Reset',
+        () => {
+          Object.values(KEYS).forEach(k => { if (k !== KEYS.THEME) localStorage.removeItem(k); });
+          seenMemory = {};
+          showToast('Data latihan berhasil direset.');
+          renderEvaluasi();
+        }
+      );
+    });
+
+    // Ringkasan tabs
+    document.getElementById('kamus-tabs').addEventListener('click', (e) => {
+      const pill = e.target.closest('[data-kamus]');
+      if (!pill) return;
+      state.kamusTab = pill.dataset.kamus;
+      document.querySelectorAll('#kamus-tabs [data-kamus]').forEach(p => p.classList.toggle('is-active', p === pill));
+      renderRingkasan();
+    });
+
+    // Drill workspace interactions
+    document.getElementById('btn-exit-drill').addEventListener('click', () => {
+      openModal(
+        'Keluar dari Latihan?',
+        'Progres sesi yang sedang berjalan belum akan disimpan ke hasil akhir.',
+        'Ya, Keluar',
+        () => {
+          stopTimer();
+          setView(state.lastTab);
+        }
+      );
+    });
+
+    document.getElementById('btn-clue').addEventListener('click', () => {
+      const idx = state.currIdx;
+      state.clues[idx] = Math.min(2, (state.clues[idx] || 0) + 1);
+      renderQuestion();
+    });
+
+    document.getElementById('btn-ragu').addEventListener('click', () => {
+      state.ragu[state.currIdx] = !state.ragu[state.currIdx];
+      renderQuestion();
+    });
+
+    document.getElementById('btn-bookmark').addEventListener('click', () => {
+      const idx = state.currIdx;
+      const q = state.questions[idx];
+      const vKey = getVaultKey(q, idx);
+      const vault = getVault();
+      const entry = vault[vKey] || {
+        key: vKey,
+        subtest: state.activeTopic ? state.activeTopic.subtest : 'TIU',
+        topicTitle: state.activeTopic ? state.activeTopic.title : 'Latihan HOTS',
+        q: q,
+        srsStep: 0,
+        saved: false,
+        note: ''
+      };
+      entry.saved = !entry.saved;
+      entry.updatedAt = Date.now();
+      vault[vKey] = entry;
+      saveVault(vault);
+      showToast(entry.saved ? 'Soal disimpan ke Evaluasi.' : 'Soal dihapus dari simpanan.');
+      renderQuestion();
+    });
+
+    document.getElementById('options-list').addEventListener('click', (e) => {
+      const strikeBtn = e.target.closest('[data-strike-idx]');
+      if (strikeBtn) {
+        toggleEliminate(Number(strikeBtn.dataset.strikeIdx));
+        return;
+      }
+      const optBtn = e.target.closest('[data-opt-idx]');
+      if (optBtn && !optBtn.disabled) {
+        selectOption(Number(optBtn.dataset.optIdx));
+      }
+    });
+
+    document.getElementById('btn-toggle-note').addEventListener('click', () => {
+      const wrap = document.getElementById('note-editor-wrap');
+      wrap.classList.toggle('is-hidden');
+      if (!wrap.classList.contains('is-hidden')) {
+        document.getElementById('inline-note-input').focus();
+      }
+    });
+
+    document.getElementById('btn-save-inline-note').addEventListener('click', () => {
+      const idx = state.currIdx;
+      const q = state.questions[idx];
+      const vKey = getVaultKey(q, idx);
+      const text = document.getElementById('inline-note-input').value.trim();
+      const vault = getVault();
+      const entry = vault[vKey] || {
+        key: vKey,
+        subtest: state.activeTopic ? state.activeTopic.subtest : 'TIU',
+        topicTitle: state.activeTopic ? state.activeTopic.title : 'Latihan HOTS',
+        q: q,
+        srsStep: 0,
+        saved: true,
+        note: ''
+      };
+      entry.note = text;
+      if (text) entry.saved = true;
+      entry.updatedAt = Date.now();
+      vault[vKey] = entry;
+      saveVault(vault);
+      showToast('Catatan pribadi tersimpan.');
+      renderQuestion();
+    });
+
+    document.getElementById('btn-prev-q').addEventListener('click', () => goToQuestion(state.currIdx - 1));
+    document.getElementById('btn-check-q').addEventListener('click', checkCurrentQuestion);
+    document.getElementById('btn-next-q').addEventListener('click', () => goToQuestion(state.currIdx + 1));
+    document.getElementById('btn-finish-q').addEventListener('click', finishSession);
+    document.getElementById('btn-rail-finish').addEventListener('click', () => {
+      const unanswered = state.questions.length - Object.keys(state.answers).length;
+      if (unanswered > 0) {
+        openModal(
+          'Selesaikan Sesi Sekarang?',
+          'Masih ada ' + unanswered + ' soal yang belum dijawab. Tetap lanjut lihat hasil?',
+          'Lihat Hasil',
+          finishSession
+        );
+      } else {
+        finishSession();
+      }
+    });
+
+    document.getElementById('q-nav-grid').addEventListener('click', (e) => {
+      const dot = e.target.closest('[data-jump-idx]');
+      if (dot) goToQuestion(Number(dot.dataset.jumpIdx));
+    });
+
+    // Summary actions
+    document.getElementById('btn-sum-retry-wrong').addEventListener('click', () => {
+      if (!state.lastSummaryWrong.length) return;
+      startSession(state.activeTopic, state.lastSummaryWrong.map(G.shuffleQuestionOptions));
+    });
+    document.getElementById('btn-sum-next-set').addEventListener('click', () => {
+      if (state.isFlash) { startFlashSession(); return; }
+      if (state.activeTopic && TOPICS.some(t => t.id === state.activeTopic.id)) {
+        startTopicById(state.activeTopic.id);
+      } else {
+        setView('beranda');
+      }
+    });
+    document.getElementById('btn-sum-home').addEventListener('click', () => setView('beranda'));
+
+    // Modal
+    document.getElementById('modal-cancel').addEventListener('click', closeModal);
+    document.getElementById('modal-confirm').addEventListener('click', () => {
+      const cb = modalConfirmCb;
+      closeModal();
+      if (cb) cb();
+    });
+    document.getElementById('confirm-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'confirm-modal') closeModal();
+    });
+
+    // Keyboard shortcuts inside active drill
+    document.addEventListener('keydown', (e) => {
+      if (state.view !== 'drill') return;
+      const tag = (e.target && e.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+      const key = e.key.toLowerCase();
+      const idxMap = { a: 0, b: 1, c: 2, d: 3, e: 4, '1': 0, '2': 1, '3': 2, '4': 3, '5': 4 };
+      if (key in idxMap) {
+        selectOption(idxMap[key]);
+      } else if (key === 'enter') {
+        if (state.drillMode === 'guided' && !state.checked[state.currIdx] && state.answers[state.currIdx] !== undefined) {
+          checkCurrentQuestion();
+        } else if (state.currIdx < state.questions.length - 1) {
+          goToQuestion(state.currIdx + 1);
+        }
+      } else if (e.key === 'ArrowRight' && state.currIdx < state.questions.length - 1) {
+        goToQuestion(state.currIdx + 1);
+      } else if (e.key === 'ArrowLeft' && state.currIdx > 0) {
+        goToQuestion(state.currIdx - 1);
+      }
+    });
   }
 
-  document.querySelectorAll('[data-nav]').forEach(btn => btn.addEventListener('click', () => tryNavigate(btn.getAttribute('data-nav'))));
-  document.getElementById('btn-brand-home').addEventListener('click', () => tryNavigate('daily'));
-
-  const flipTheme = () => applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
-  document.getElementById('btn-theme-toggle').addEventListener('click', flipTheme);
-  document.getElementById('btn-theme-toggle-drill').addEventListener('click', flipTheme);
-
-  document.getElementById('btn-start-adaptive').addEventListener('click', startAdaptiveMicroDrill);
-  document.getElementById('btn-start-flash15').addEventListener('click', startFlashDrill);
-  document.getElementById('btn-goto-topics').addEventListener('click', () => showView('topics'));
-
-  document.getElementById('cfg-mode-learn').addEventListener('click', () => { state.drillMode = 'learn'; updateConfigUI(); });
-  document.getElementById('cfg-mode-pace').addEventListener('click', () => { state.drillMode = 'pace'; updateConfigUI(); });
-  [5, 10, 15].forEach(c => document.getElementById('cfg-count-' + c).addEventListener('click', () => { state.drillCount = c; updateConfigUI(); }));
-  document.querySelectorAll('.sub-tab').forEach(btn => {
-    btn.addEventListener('click', () => {
-      state.subFilter = btn.getAttribute('data-sub');
-      document.querySelectorAll('.sub-tab').forEach(b => b.classList.toggle('is-active', b.getAttribute('data-sub') === state.subFilter));
-      renderTopicsView();
-    });
-  });
-
-  document.getElementById('btn-reset-stats').addEventListener('click', () => {
-    openModal('Reset Statistik Lokal?', 'Statistik topik, 4 Kuadran, dan riwayat sesi akan dihapus. Bank Klinik Salah & Catatan tetap aman.', 'Ya, Reset', () => {
-      [KEYS.STATS, KEYS.SEEN, KEYS.QUAD, KEYS.HISTORY].forEach(k => localStorage.removeItem(k));
-      seenMemory = {};
-      closeModal();
-      renderTopicsView();
-      showToast('Statistik lokal direset');
-    });
-  });
-
-  document.getElementById('clinic-tab-bank').addEventListener('click', () => { state.clinicTab = 'bank'; renderClinicView(); });
-  document.getElementById('clinic-tab-history').addEventListener('click', () => { state.clinicTab = 'history'; renderClinicView(); });
-  document.querySelectorAll('.vfilter-btn').forEach(btn => btn.addEventListener('click', () => { state.clinicFilter = btn.getAttribute('data-vfilter'); renderClinicBankList(); }));
-  document.getElementById('btn-drill-due').addEventListener('click', () => startSrsDrill(getDueEntries()));
-  document.getElementById('btn-drill-vault').addEventListener('click', () => {
-    const entries = getFilteredClinicEntries();
-    if (entries.length === 0) return;
-    startTopicDrill('vault-drill', G.shuffle(entries.map(([, it]) => it.question)).slice(0, 15), 'Drilling Klinik Salah');
-  });
-  document.getElementById('btn-clear-vault').addEventListener('click', () => {
-    openModal('Kosongkan Klinik Salah?', 'Seluruh soal tersimpan, jadwal SRS, dan catatan pribadi akan dihapus.', 'Ya, Kosongkan', () => {
-      saveVault({}); closeModal(); renderClinicView(); showToast('Klinik Salah dikosongkan');
-    });
-  });
-
-  document.getElementById('btn-export-data').addEventListener('click', () => {
-    const payload = { version: 3, exportedAt: new Date().toISOString(), stats: loadStats(), seen: loadSeenMap(), vault: loadVault(), history: loadHistory(), quad: loadQuad(), streak: loadStreak() };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url; a.download = `drilling-cpns2027-backup-${todayIso()}.json`; a.click();
-    URL.revokeObjectURL(url);
-    showToast('Backup JSON diunduh');
-  });
-  document.getElementById('input-import-data').addEventListener('change', (e) => {
-    const f = e.target.files && e.target.files[0];
-    if (!f) return;
-    const rd = new FileReader();
-    rd.onload = () => {
-      try {
-        const d = JSON.parse(String(rd.result || '{}'));
-        if (d.stats) writeJson(KEYS.STATS, d.stats);
-        if (d.seen) saveSeenMap(d.seen);
-        if (d.vault) saveVault(d.vault);
-        if (Array.isArray(d.history)) writeJson(KEYS.HISTORY, d.history.slice(0, 25));
-        if (d.quad) writeJson(KEYS.QUAD, d.quad);
-        if (d.streak) writeJson(KEYS.STREAK, d.streak);
-        renderClinicView(); updateNavBadges(); showToast('Progres dipulihkan');
-      } catch (err) { showToast('File JSON tidak valid'); }
-      e.target.value = '';
-    };
-    rd.readAsText(f);
-  });
-
-  document.querySelectorAll('.ktab-btn').forEach(btn => btn.addEventListener('click', () => { state.kamusTab = btn.getAttribute('data-ktab'); renderKamusView(); }));
-  document.getElementById('btn-kamus-flash').addEventListener('click', startFlashDrill);
-
-  document.getElementById('btn-clue').addEventListener('click', () => {
-    const q = state.questions[state.currIdx]; if (!q) return;
-    const cur = state.clueLevel[q.id] || 0;
-    state.clueLevel[q.id] = cur >= 2 ? 0 : cur + 1;
-    renderDrillQuestion();
-  });
-  document.getElementById('btn-flag-q').addEventListener('click', () => {
-    const q = state.questions[state.currIdx]; if (!q) return;
-    state.flagged[q.id] = !state.flagged[q.id];
-    renderDrillQuestion();
-  });
-  document.getElementById('btn-bookmark-q').addEventListener('click', () => {
-    const q = state.questions[state.currIdx]; if (!q) return;
-    toggleBookmark(q, state.activeTopic ? state.activeTopic.title : q.subtest);
-    renderDrillQuestion();
-  });
-  document.getElementById('btn-d-check').addEventListener('click', () => {
-    const q = state.questions[state.currIdx]; if (!q) return;
-    state.checked[q.id] = true; renderDrillQuestion();
-  });
-  document.getElementById('btn-d-prev').addEventListener('click', () => { if (state.currIdx > 0) { state.currIdx -= 1; renderDrillQuestion(); } });
-  document.getElementById('btn-d-next').addEventListener('click', () => {
-    if (state.currIdx < state.questions.length - 1) {
-      state.currIdx += 1;
-      if (state.isFlashMode) state.flashLeft = Math.max(0, 15 - (state.timeSpent[state.questions[state.currIdx].id] || 0));
-      renderDrillQuestion();
-    } else requestFinishDrill();
-  });
-  document.getElementById('btn-finish-now').addEventListener('click', requestFinishDrill);
-  document.getElementById('btn-exit-drill').addEventListener('click', () => tryNavigate(state.lastIdleView));
-
-  document.getElementById('btn-modal-cancel').addEventListener('click', closeModal);
-  document.getElementById('btn-modal-ok').addEventListener('click', () => { if (typeof state.modalAction === 'function') state.modalAction(); else closeModal(); });
-  document.querySelectorAll('.rfilter-btn').forEach(btn => btn.addEventListener('click', () => { state.reviewFilter = btn.getAttribute('data-rfilter'); renderSummaryReviewList(); }));
-  document.getElementById('btn-drill-again').addEventListener('click', () => {
-    if (!state.activeTopic) return showView('topics');
-    if (state.activeTopic.id === 'adaptive-10') startAdaptiveMicroDrill();
-    else if (state.activeTopic.id === 'flash-15s') startFlashDrill();
-    else if (['srs-drill', 'vault-drill'].includes(state.activeTopic.id)) showView('clinic');
-    else startTopicDrill(state.activeTopic.id);
-  });
-  document.getElementById('btn-sum-home').addEventListener('click', () => showView(state.lastIdleView));
-
-  document.addEventListener('keydown', (e) => {
-    if (state.view !== 'drill') return;
-    if (!document.getElementById('modal-confirm').classList.contains('hidden')) { if (e.key === 'Escape') closeModal(); return; }
-    if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
-    const q = state.questions[state.currIdx]; if (!q) return;
-    const isLearn = state.drillMode === 'learn' || state.isFlashMode;
-    const k = e.key.toUpperCase();
-    const idx = LETTERS.indexOf(k);
-    if (idx !== -1 && idx < q.options.length && !(isLearn && state.checked[q.id])) {
-      state.answers[q.id] = idx;
-      if (state.isFlashMode) state.checked[q.id] = true;
-      renderDrillQuestion();
-    } else if (k === 'H' && isLearn && !state.isFlashMode) {
-      const cur = state.clueLevel[q.id] || 0;
-      state.clueLevel[q.id] = cur >= 2 ? 0 : cur + 1;
-      renderDrillQuestion();
-    } else if (k === 'R') {
-      state.flagged[q.id] = !state.flagged[q.id];
-      renderDrillQuestion();
-    } else if (k === 'B') {
-      toggleBookmark(q, state.activeTopic ? state.activeTopic.title : q.subtest);
-      renderDrillQuestion();
-    } else if (e.key === 'Enter') {
-      e.preventDefault();
-      if (isLearn && state.answers[q.id] !== undefined && !state.checked[q.id]) { state.checked[q.id] = true; renderDrillQuestion(); }
-      else if (state.currIdx < state.questions.length - 1) { state.currIdx += 1; renderDrillQuestion(); }
-      else requestFinishDrill();
-    } else if (e.key === 'ArrowRight') {
-      if (state.currIdx < state.questions.length - 1) { state.currIdx += 1; renderDrillQuestion(); }
-    } else if (e.key === 'ArrowLeft') {
-      if (state.currIdx > 0) { state.currIdx -= 1; renderDrillQuestion(); }
-    }
-  });
-
+  // ===========================================================================
+  // INIT
+  // ===========================================================================
   initTheme();
-  updateConfigUI();
-  showView('daily');
+  bindEvents();
+  setView('beranda');
 })();
