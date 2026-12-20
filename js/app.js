@@ -1,5 +1,5 @@
 // =============================================================================
-// Drilling Studio HOTS · CPNS 2027 — Core Engine (v3.0 Whiteboard Study Desk)
+// Drilling Studio HOTS · CPNS 2027 — Core Engine (Refined Studio UI)
 // Fokus 100% Drilling Cepat · Tepat · Paham (KepmenPANRB 674/2026)
 // =============================================================================
 (function () {
@@ -177,10 +177,10 @@
   // STATE & STORAGE HELPERS
   // ===========================================================================
   const state = {
-    view: 'daily',        // daily | topics | clinic | kamus | drill | summary
+    view: 'daily',
     lastIdleView: 'daily',
     subFilter: 'ALL',
-    drillMode: 'learn',   // learn (Bedah Pola) | pace (Refleks Pace)
+    drillMode: 'learn',
     drillCount: 10,
     isFlashMode: false,
     isSrsSession: false,
@@ -190,17 +190,16 @@
     answers: {},
     checked: {},
     flagged: {},
-    eliminated: {},       // { [qId]: { [optIdx]: true } }
-    clueLevel: {},        // { [qId]: 0 | 1 | 2 }
+    eliminated: {},
+    clueLevel: {},
     timeSpent: {},
     flashLeft: 15,
     timerId: null,
     reviewFilter: 'ALL',
-    clinicTab: 'bank',    // bank | history
+    clinicTab: 'bank',
     clinicFilter: 'ALL',
-    kamusTab: 'peta',     // peta | tiu | twk | tkp
+    kamusTab: 'peta',
     kamusSearch: '',
-    scratchOpen: false,
     modalAction: null
   };
 
@@ -279,7 +278,6 @@
     updateNavBadges();
   }
 
-  // SRS Helpers (Box 1: H+1, Box 2: H+3, Box 3: H+7, Box 4: H+14)
   function isItemDue(item) {
     if (!item || !item.nextReviewAt) return false;
     return Date.now() >= item.nextReviewAt;
@@ -351,7 +349,6 @@
     showToast('Catatan pribadi tersimpan');
   }
 
-  // Toast & Modal
   let toastTimer = null;
   function showToast(msg) {
     const box = document.getElementById('toast-box');
@@ -372,19 +369,20 @@
     document.getElementById('modal-confirm').classList.add('hidden');
     state.modalAction = null;
   }
-
   function stopTimer() {
     if (state.timerId) { clearInterval(state.timerId); state.timerId = null; }
   }
 
   // ===========================================================================
-  // THEME TOGGLE (WHITEBOARD DAYLIGHT <-> MIDNIGHT STUDY BOARD)
+  // THEME TOGGLE (LIGHT <-> DARK)
   // ===========================================================================
   function applyTheme(theme) {
     const isDark = theme === 'dark';
     document.documentElement.classList.toggle('dark', isDark);
-    const lbl = document.getElementById('theme-toggle-label');
-    if (lbl) lbl.textContent = isDark ? 'Whiteboard Daylight' : 'Midnight Study Board';
+    const moon = document.getElementById('theme-icon-moon');
+    const sun = document.getElementById('theme-icon-sun');
+    if (moon) moon.classList.toggle('hidden', isDark);
+    if (sun) sun.classList.toggle('hidden', !isDark);
     try { localStorage.setItem(KEYS.THEME, theme); } catch (e) {}
   }
   function initTheme() {
@@ -393,7 +391,7 @@
   }
 
   // ===========================================================================
-  // NAVIGATION & BADGES
+  // NAVIGATION & HEADER MODE
   // ===========================================================================
   function updateNavBadges() {
     const vault = loadVault();
@@ -401,20 +399,18 @@
     const dueCount = Object.values(vault).filter(isItemDue).length;
     const st = loadStreak();
 
-    const dueBdg = document.getElementById('spine-due-badge');
+    const dueBdg = document.getElementById('nav-due-badge');
     if (dueBdg) {
       dueBdg.textContent = dueCount;
       dueBdg.classList.toggle('hidden', dueCount === 0);
     }
-    const vBdg = document.getElementById('spine-vault-badge');
+    const vBdg = document.getElementById('nav-vault-badge');
     if (vBdg) {
       vBdg.textContent = totalVault;
       vBdg.classList.toggle('hidden', totalVault === 0);
     }
-    const sVal = document.getElementById('spine-streak-val');
+    const sVal = document.getElementById('hdr-streak-val');
     if (sVal) sVal.textContent = `${st.count || 0} hari`;
-    const mVal = document.getElementById('mob-streak-pill');
-    if (mVal) mVal.textContent = `${st.count || 0} hari`;
   }
 
   function showView(v) {
@@ -424,6 +420,11 @@
       const el = document.getElementById('view-' + id);
       if (el) el.classList.toggle('hidden', id !== v);
     });
+
+    const inDrill = v === 'drill';
+    document.getElementById('hdr-main').classList.toggle('hidden', inDrill);
+    document.getElementById('hdr-drill').classList.toggle('hidden', !inDrill);
+    document.getElementById('mob-bottom-nav').classList.toggle('hidden', inDrill);
 
     document.querySelectorAll('[data-nav]').forEach(btn => {
       const target = btn.getAttribute('data-nav');
@@ -440,17 +441,16 @@
   }
 
   // ===========================================================================
-  // VIEW 01: DRILLING HARIAN (COACH DASHBOARD)
+  // VIEW 01: DRILLING HARIAN
   // ===========================================================================
   function getWeakestTopic() {
     const stats = loadStats();
-    // Prioritize TIU priority topics first if untouched, then lowest bestPct
     const scored = TOPICS.map(t => {
       const st = stats[t.id];
       const pct = st ? st.bestPct : -1;
       const prioBoost = t.priority ? -10 : 0;
       const tiuBoost = t.subtest === 'TIU' ? -5 : 0;
-      return { topic: t, rank: pct + prioBoost + tiuBoost, pct: st ? st.bestPct : 0 };
+      return { topic: t, rank: pct + prioBoost + tiuBoost };
     }).sort((a, b) => a.rank - b.rank);
     return scored[0].topic;
   }
@@ -467,79 +467,72 @@
     const streak = loadStreak();
     const solvedToday = streak.lastDate === todayIso() ? (streak.todaySolved || 0) : 0;
 
-    // 1. Misi Hari Ini
-    const mList = document.getElementById('daily-mission-list');
-    mList.innerHTML = `
-      <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl border border-[var(--sketch-line)] bg-[var(--surface-subtle)]">
+    document.getElementById('daily-mission-list').innerHTML = `
+      <div class="card-subtle p-4 flex flex-wrap items-center justify-between gap-3">
         <div class="space-y-0.5">
-          <div class="font-heading text-sm font-extrabold">1. Review Spaced Repetition Jatuh Tempo</div>
-          <div class="text-xs text-[var(--dry-erase-muted)]">${dueEntries.length > 0 ? `${dueEntries.length} soal siap direview hari ini agar pola tidak lupa.` : 'Belum ada antrean jatuh tempo hari ini — lanjut ke topik prioritas.'}</div>
+          <div class="font-heading text-sm font-bold">1. Review Spaced Repetition Jatuh Tempo</div>
+          <div class="text-xs text-[var(--ink-muted)]">${dueEntries.length > 0 ? `${dueEntries.length} soal siap direview hari ini agar pola tidak lupa.` : 'Belum ada antrean jatuh tempo hari ini.'}</div>
         </div>
-        <button id="btn-mission-srs" type="button" class="${dueEntries.length > 0 ? 'btn-wb-primary' : 'btn-wb-outline'} !py-1.5 !px-3.5 !text-xs" ${dueEntries.length === 0 ? 'disabled' : ''}>
+        <button id="btn-mission-srs" type="button" class="${dueEntries.length > 0 ? 'btn-primary' : 'btn-ghost'} !py-1.5 !px-3.5 !text-xs" ${dueEntries.length === 0 ? 'disabled' : ''}>
           ${dueEntries.length > 0 ? `Review (${Math.min(dueEntries.length, 10)})` : 'Tuntas'}
         </button>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl border border-[var(--sketch-line)] bg-[var(--surface-subtle)]">
+      <div class="card-subtle p-4 flex flex-wrap items-center justify-between gap-3">
         <div class="space-y-0.5">
-          <div class="font-heading text-sm font-extrabold">2. Topik Prioritas Hari Ini: ${weakTopic.title}</div>
-          <div class="text-xs text-[var(--dry-erase-muted)]">${weakTopic.subtest} · Target pace ≤ ${weakTopic.targetSec} dtk/soal · Fokus kunci pola dulu.</div>
+          <div class="font-heading text-sm font-bold">2. Topik Prioritas: ${weakTopic.title}</div>
+          <div class="text-xs text-[var(--ink-muted)]">${weakTopic.subtest} · Target pace ≤ ${weakTopic.targetSec} dtk/soal</div>
         </div>
-        <button id="btn-mission-weak" type="button" class="btn-wb-primary !py-1.5 !px-3.5 !text-xs">Mulai 10 Soal</button>
+        <button id="btn-mission-weak" type="button" class="btn-primary !py-1.5 !px-3.5 !text-xs">Mulai 10 Soal</button>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl border border-[var(--sketch-line)] bg-[var(--surface-subtle)]">
+      <div class="card-subtle p-4 flex flex-wrap items-center justify-between gap-3">
         <div class="space-y-0.5">
-          <div class="font-heading text-sm font-extrabold">3. Pemanasan Refleks Hitung Kilat (15 dtk/soal)</div>
-          <div class="text-xs text-[var(--dry-erase-muted)]">Pecahan istimewa, ×125/×25, &amp; kuadrat cepat. Progres hari ini: <strong class="text-[var(--marker-cobalt)]">${solvedToday} soal</strong>.</div>
+          <div class="font-heading text-sm font-bold">3. Pemanasan Hitung Kilat (15 dtk/soal)</div>
+          <div class="text-xs text-[var(--ink-muted)]">Pecahan istimewa, ×125/×25, &amp; kuadrat cepat · Hari ini: <strong class="text-[var(--accent)]">${solvedToday} soal</strong></div>
         </div>
-        <button id="btn-mission-flash" type="button" class="btn-wb-outline !py-1.5 !px-3.5 !text-xs">Gas 10 Soal</button>
+        <button id="btn-mission-flash" type="button" class="btn-ghost !py-1.5 !px-3.5 !text-xs">Mulai 10 Soal</button>
       </div>
     `;
 
     const bSrs = document.getElementById('btn-mission-srs');
-    if (bSrs && dueEntries.length > 0) {
-      bSrs.addEventListener('click', () => startSrsDrill(dueEntries));
-    }
+    if (bSrs && dueEntries.length > 0) bSrs.addEventListener('click', () => startSrsDrill(dueEntries));
     document.getElementById('btn-mission-weak').addEventListener('click', () => startTopicDrill(weakTopic.id));
     document.getElementById('btn-mission-flash').addEventListener('click', startFlashDrill);
 
-    // 2. Weekly Tutor Schedule Tip
-    const dayIdx = d.getDay();
     const schedules = [
-      '<strong>Minggu (Konsolidasi Ringan):</strong> Cukup buka Klinik Salah 10 menit, baca catatan pribadi Anda, dan istirahatkan otak agar memori jangka panjang menguat.',
-      '<strong>Senin (TIU Prioritas — Analitis &amp; Kuantitatif):</strong> Fokus 1 sesi Analitis Kotak Angka/Tabel 2 Syarat + 1 sesi Kecukupan Data, tutup dengan 10 soal Hitung Kilat 15 detik.',
-      '<strong>Selasa (TIU Figural &amp; Deret):</strong> Asah mata lewat 1 sesi Figural Analogi 4 Kotak &amp; Matriks 3×3 (eliminasi 1 elemen!), lalu review SRS jatuh tempo.',
-      '<strong>Rabu (TWK HOTS — EYD V &amp; Konsep Kembar):</strong> Bedah paragraf bernomor (1)–(5) &amp; adu konsep Sila/Integritas/Bela Negara. Wajib baca pertanyaan terakhir dulu.',
-      '<strong>Kamis (TIU Soal Cerita &amp; Analitis):</strong> Latih berpapasan/menyusul, proyek stop, dan diskon ganda pakai Scratchpad papan tulis.',
-      '<strong>Jumat (TIU Refleks Pace + Review SRS):</strong> Ubah mode ke <em>Refleks Pace</em> pada topik yang akurasinya sudah ≥ 80% untuk memangkas detik per soal.',
-      '<strong>Sabtu (TKP Skor 5 vs 4 + Micro-Drill Adaptif):</strong> Tajamkan insting Skor 5 vs 4 di Pelayanan Publik &amp; Adaptasi TIK, lalu tutup dengan 10 soal Micro-Drill Adaptif.'
+      '<strong>Minggu (Konsolidasi):</strong> Review ringan catatan pribadi di Klinik Salah 10 menit, lalu istirahatkan pikiran.',
+      '<strong>Senin (TIU Analitis &amp; Kuantitatif):</strong> 1 sesi Analitis Kotak Angka/Tabel 2 Syarat + 1 sesi Kecukupan Data, tutup dengan Hitung Kilat 15 dtk.',
+      '<strong>Selasa (TIU Figural &amp; Deret):</strong> 1 sesi Figural Analogi 4 Kotak &amp; Matriks 3×3 (eliminasi 1 elemen!), lalu review SRS.',
+      '<strong>Rabu (TWK HOTS):</strong> Bedah paragraf bernomor (1)–(5) EYD V &amp; adu konsep Sila/Integritas/Bela Negara.',
+      '<strong>Kamis (TIU Soal Cerita &amp; Analitis):</strong> Latih berpapasan/menyusul, proyek stop, diskon ganda, &amp; rata-rata gabungan.',
+      '<strong>Jumat (Refleks Pace + SRS):</strong> Pindahkan topik yang akurasinya sudah ≥ 80% ke Mode <em>Refleks Pace</em> untuk pangkas waktu.',
+      '<strong>Sabtu (TKP Skor 5 vs 4 + Adaptif):</strong> Tajamkan filter 3 langkah TKP, lalu tutup dengan Micro-Drill Adaptif 10 soal.'
     ];
-    document.getElementById('daily-tutor-tip').innerHTML = schedules[dayIdx];
+    document.getElementById('daily-tutor-tip').innerHTML = schedules[d.getDay()];
 
-    // 3. Matriks 4 Kuadran
     const qd = loadQuad();
     const totalQ = qd.fastRight + qd.slowRight + qd.fastWrong + qd.slowWrong;
     document.getElementById('quadrant-grid').innerHTML = `
-      <div class="p-3.5 rounded-xl border border-[var(--correct-emerald)] bg-[var(--correct-tint)]">
-        <div class="text-[11px] font-extrabold text-[var(--correct-emerald)]">CEPAT &amp; TEPAT</div>
-        <div class="font-marker text-3xl text-[var(--correct-emerald)] mt-0.5">${qd.fastRight}</div>
-        <div class="text-[11px] text-[var(--dry-erase-muted)]">Refleks terbentuk</div>
+      <div class="p-3.5 rounded-xl border border-[var(--ok-border)] bg-[var(--ok-soft)]">
+        <div class="text-[11px] font-bold text-[var(--ok)]">Cepat &amp; Tepat</div>
+        <div class="font-heading text-2xl font-extrabold text-[var(--ok)] mt-1 font-math">${qd.fastRight}</div>
+        <div class="text-[11px] text-[var(--ink-muted)] mt-0.5">Refleks terbentuk</div>
       </div>
-      <div class="p-3.5 rounded-xl border border-[var(--ragu-amber)] bg-[var(--ragu-tint)]">
-        <div class="text-[11px] font-extrabold text-[var(--ragu-amber)]">LAMBAT · TEPAT</div>
-        <div class="font-marker text-3xl text-[var(--ragu-amber)] mt-0.5">${qd.slowRight}</div>
-        <div class="text-[11px] text-[var(--dry-erase-muted)]">Paham, butuh pintas</div>
+      <div class="p-3.5 rounded-xl border border-[var(--warn-border)] bg-[var(--warn-soft)]">
+        <div class="text-[11px] font-bold text-[var(--warn)]">Lambat · Tepat</div>
+        <div class="font-heading text-2xl font-extrabold text-[var(--warn)] mt-1 font-math">${qd.slowRight}</div>
+        <div class="text-[11px] text-[var(--ink-muted)] mt-0.5">Perlu trik pintas</div>
       </div>
-      <div class="p-3.5 rounded-xl border border-[var(--trap-crimson)] bg-[var(--trap-tint)]">
-        <div class="text-[11px] font-extrabold text-[var(--trap-crimson)]">CEPAT · SALAH</div>
-        <div class="font-marker text-3xl text-[var(--trap-crimson)] mt-0.5">${qd.fastWrong}</div>
-        <div class="text-[11px] text-[var(--dry-erase-muted)]">Kena jebakan / buru-buru</div>
+      <div class="p-3.5 rounded-xl border border-[var(--err-border)] bg-[var(--err-soft)]">
+        <div class="text-[11px] font-bold text-[var(--err)]">Cepat · Salah</div>
+        <div class="font-heading text-2xl font-extrabold text-[var(--err)] mt-1 font-math">${qd.fastWrong}</div>
+        <div class="text-[11px] text-[var(--ink-muted)] mt-0.5">Kena jebakan</div>
       </div>
-      <div class="p-3.5 rounded-xl border border-[var(--sketch-line)] bg-[var(--surface-subtle)]">
-        <div class="text-[11px] font-extrabold text-[var(--dry-erase-ink)]">LAMBAT · SALAH</div>
-        <div class="font-marker text-3xl text-[var(--dry-erase-ink)] mt-0.5">${qd.slowWrong}</div>
-        <div class="text-[11px] text-[var(--dry-erase-muted)]">Belum kunci pola</div>
+      <div class="p-3.5 rounded-xl border border-[var(--hairline-strong)] bg-[var(--surface-muted)]">
+        <div class="text-[11px] font-bold text-[var(--ink-secondary)]">Lambat · Salah</div>
+        <div class="font-heading text-2xl font-extrabold mt-1 font-math">${qd.slowWrong}</div>
+        <div class="text-[11px] text-[var(--ink-muted)] mt-0.5">Belum kunci pola</div>
       </div>
     `;
 
@@ -547,18 +540,17 @@
     if (totalQ > 0) {
       const frPct = Math.round((qd.fastRight / totalQ) * 100);
       if (qd.slowWrong >= qd.fastWrong && qd.slowWrong >= qd.slowRight && qd.slowWrong > 0) {
-        diag = `<strong>Saran Tutor:</strong> Dominasi masalah di <em>Lambat &amp; Salah</em> (${qd.slowWrong} soal). Tetap pakai mode <strong>Bedah Pola</strong> dan manfaatkan <strong>Clue 2 Lapis</strong> sebelum mengejar waktu.`;
+        diag = `<strong>Saran Tutor:</strong> Dominasi di <em>Lambat &amp; Salah</em> (${qd.slowWrong} soal). Gunakan Mode <strong>Bedah Pola</strong> dan <strong>Clue 2 Lapis</strong> sebelum mengejar waktu.`;
       } else if (qd.fastWrong > qd.slowRight && qd.fastWrong > 0) {
-        diag = `<strong>Saran Tutor:</strong> Banyak tergelincir di <em>Cepat &amp; Salah</em> (${qd.fastWrong} soal). Aktifkan kebiasaan <strong>Coret Opsi</strong> dan cek kata kunci jebakan ("hanya", negatif, kalimat penjelas).`;
+        diag = `<strong>Saran Tutor:</strong> Banyak tergelincir di <em>Cepat &amp; Salah</em> (${qd.fastWrong} soal). Biasakan <strong>Coret Opsi</strong> dan periksa kata kunci jebakan.`;
       } else if (qd.slowRight > 0 && frPct < 65) {
-        diag = `<strong>Saran Tutor:</strong> Pola sudah mulai paham (<em>Lambat tapi Tepat</em>: ${qd.slowRight} soal). Saatnya latih <strong>Klinik Hitung Kilat 15 dtk</strong> &amp; mode <strong>Refleks Pace</strong>.`;
+        diag = `<strong>Saran Tutor:</strong> Pola mulai paham (<em>Lambat · Tepat</em>: ${qd.slowRight} soal). Latih <strong>Hitung Kilat 15 dtk</strong> &amp; Mode <strong>Refleks Pace</strong>.`;
       } else {
-        diag = `<strong>Performa Tajam!</strong> ${frPct}% soal Anda masuk kuadran <strong>Cepat &amp; Tepat</strong>. Pertahankan lewat review SRS berkala.`;
+        diag = `<strong>Refleks Tajam!</strong> ${frPct}% jawaban masuk kuadran <strong>Cepat &amp; Tepat</strong>. Kunci retensi lewat review SRS.`;
       }
     }
     document.getElementById('quadrant-diagnosis').innerHTML = diag;
 
-    // 4. Global Stats Strip
     const stats = loadStats();
     const entries = Object.values(stats);
     const mastered = TOPICS.filter(t => stats[t.id] && stats[t.id].bestPct >= 80).length;
@@ -567,21 +559,21 @@
     const avgBest = entries.length ? Math.round(entries.reduce((a, b) => a + b.bestPct, 0) / entries.length) : 0;
 
     document.getElementById('global-stats').innerHTML = `
-      <div class="wb-card p-4">
-        <div class="text-xs font-bold text-[var(--dry-erase-muted)]">Topik Terkunci (≥80%)</div>
-        <div class="font-marker text-3xl text-[var(--marker-cobalt)] mt-1">${mastered} <span class="font-sans text-xs font-bold text-[var(--dry-erase-muted)]">/ ${TOPICS.length}</span></div>
+      <div class="card p-4">
+        <div class="text-xs font-semibold text-[var(--ink-muted)]">Topik Terkunci (≥80%)</div>
+        <div class="font-heading text-2xl font-extrabold text-[var(--accent)] mt-1 font-math">${mastered} <span class="text-xs font-semibold text-[var(--ink-muted)]">/ ${TOPICS.length}</span></div>
       </div>
-      <div class="wb-card p-4">
-        <div class="text-xs font-bold text-[var(--dry-erase-muted)]">Total Soal Di-Drill</div>
-        <div class="font-marker text-3xl mt-1">${totalSolved} <span class="font-sans text-xs font-bold text-[var(--dry-erase-muted)]">soal</span></div>
+      <div class="card p-4">
+        <div class="text-xs font-semibold text-[var(--ink-muted)]">Total Soal Di-Drill</div>
+        <div class="font-heading text-2xl font-extrabold mt-1 font-math">${totalSolved} <span class="text-xs font-semibold text-[var(--ink-muted)]">soal</span></div>
       </div>
-      <div class="wb-card p-4">
-        <div class="text-xs font-bold text-[var(--dry-erase-muted)]">Sesi Selesai</div>
-        <div class="font-marker text-3xl mt-1">${history.length} <span class="font-sans text-xs font-bold text-[var(--dry-erase-muted)]">sesi</span></div>
+      <div class="card p-4">
+        <div class="text-xs font-semibold text-[var(--ink-muted)]">Sesi Selesai</div>
+        <div class="font-heading text-2xl font-extrabold mt-1 font-math">${history.length} <span class="text-xs font-semibold text-[var(--ink-muted)]">sesi</span></div>
       </div>
-      <div class="wb-card p-4">
-        <div class="text-xs font-bold text-[var(--dry-erase-muted)]">Rata-rata Penguasaan</div>
-        <div class="font-marker text-3xl text-[var(--marker-cobalt)] mt-1">${avgBest}%</div>
+      <div class="card p-4">
+        <div class="text-xs font-semibold text-[var(--ink-muted)]">Rata-rata Penguasaan</div>
+        <div class="font-heading text-2xl font-extrabold text-[var(--accent)] mt-1 font-math">${avgBest}%</div>
       </div>
     `;
   }
@@ -593,8 +585,8 @@
     document.getElementById('cfg-mode-learn').classList.toggle('is-active', state.drillMode === 'learn');
     document.getElementById('cfg-mode-pace').classList.toggle('is-active', state.drillMode === 'pace');
     document.getElementById('cfg-mode-hint').textContent = state.drillMode === 'learn'
-      ? 'Mode Bedah Pola: tersedia Clue 2 Lapis, Coret Opsi, Scratchpad TIU, serta bedah trik cepat & jebakan langsung tiap 1 soal.'
-      : 'Mode Refleks Pace: tanpa hint, fokus ritme cepat di bawah target detik per soal, lalu evaluasi Matriks 4 Kuadran di akhir.';
+      ? 'Mode Bedah Pola — tersedia Clue 2 Lapis, Coret Opsi, serta trik cepat & jebakan langsung tiap 1 soal.'
+      : 'Mode Refleks Pace — tanpa clue, fokus ritme di bawah target detik per soal, evaluasi 4 Kuadran di akhir.';
     [5, 10, 15].forEach(c => {
       document.getElementById('cfg-count-' + c).classList.toggle('is-active', state.drillCount === c);
     });
@@ -618,36 +610,36 @@
         : (unseenLeft > 0 ? `Belum di-drill: ${unseenLeft} / ${bankLen}` : `Semua ${bankLen} soal selesai (reset otomatis)`);
 
       const statusBadge = pct >= 80 && st && st.bestAvgSec <= t.targetSec
-        ? '<span class="px-2 py-0.5 rounded-md bg-[var(--correct-tint)] text-[var(--correct-emerald)] text-[11px] font-extrabold">Refleks Terkunci</span>'
-        : (t.priority ? '<span class="px-2 py-0.5 rounded-md bg-[var(--marker-cobalt-tint)] text-[var(--marker-cobalt)] text-[11px] font-extrabold">Prioritas</span>' : '');
+        ? '<span class="px-2 py-0.5 rounded-md bg-[var(--ok-soft)] text-[var(--ok)] text-[11px] font-bold">Refleks Terkunci</span>'
+        : (t.priority ? '<span class="px-2 py-0.5 rounded-md bg-[var(--accent-soft)] text-[var(--accent)] text-[11px] font-bold">Prioritas</span>' : '');
 
       return `
-        <div class="wb-card wb-card-interactive p-5 flex flex-col justify-between gap-4">
+        <div class="card card-hover p-5 flex flex-col justify-between gap-4">
           <div class="space-y-2.5">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2">
-                <span class="font-marker text-2xl text-[var(--marker-cobalt)] leading-none">${numStr}</span>
-                <span class="px-2 py-0.5 rounded-md bg-[var(--desk-canvas)] text-[var(--dry-erase-ink)] text-[11px] font-extrabold">${t.subtest}</span>
-                <span class="text-[11px] font-semibold text-[var(--dry-erase-muted)]">${t.badge}</span>
+                <span class="font-math text-xs font-extrabold text-[var(--accent)]">${numStr}</span>
+                <span class="px-2 py-0.5 rounded-md bg-[var(--surface-muted)] border border-[var(--hairline)] text-[11px] font-bold">${t.subtest}</span>
+                <span class="text-[11px] font-medium text-[var(--ink-muted)]">${t.badge}</span>
               </div>
               ${statusBadge}
             </div>
-            <h3 class="font-heading font-extrabold text-[15.5px] leading-snug">${t.title}</h3>
-            <p class="text-xs sm:text-[13px] text-[var(--dry-erase-muted)] leading-relaxed">${t.desc}</p>
+            <h3 class="font-heading font-bold text-[15.5px] leading-snug">${t.title}</h3>
+            <p class="text-xs sm:text-[13px] text-[var(--ink-secondary)] leading-relaxed">${t.desc}</p>
           </div>
 
-          <div class="space-y-3 pt-3 border-t border-[var(--sketch-line)]">
+          <div class="space-y-3 pt-3 border-t border-[var(--hairline)]">
             <div class="space-y-1.5">
-              <div class="flex items-center justify-between text-[11.5px] font-semibold">
-                <span class="text-[var(--dry-erase-muted)]">Penguasaan: <strong class="text-[var(--dry-erase-ink)]">${pct}%</strong></span>
-                <span class="font-math text-[var(--dry-erase-muted)]">${paceTxt}</span>
+              <div class="flex items-center justify-between text-[11.5px] font-medium">
+                <span class="text-[var(--ink-muted)]">Penguasaan: <strong class="text-[var(--ink)]">${pct}%</strong></span>
+                <span class="font-math text-[var(--ink-muted)]">${paceTxt}</span>
               </div>
-              <div class="w-full h-1.5 bg-[var(--desk-canvas)] rounded-full overflow-hidden">
-                <div class="h-full ${pct >= 80 ? 'bg-[var(--correct-emerald)]' : 'bg-[var(--marker-cobalt)]'} transition-all" style="width:${pct}%"></div>
+              <div class="w-full h-1.5 bg-[var(--surface-muted)] rounded-full overflow-hidden">
+                <div class="h-full ${pct >= 80 ? 'bg-[var(--ok)]' : 'bg-[var(--accent)]'} transition-all" style="width:${pct}%"></div>
               </div>
-              <div class="text-[11px] text-[var(--dry-erase-muted)]">${freshTxt}</div>
+              <div class="text-[11px] text-[var(--ink-muted)]">${freshTxt}</div>
             </div>
-            <button data-start-topic="${t.id}" type="button" class="btn-topic-start btn-wb-primary w-full !py-2.5">
+            <button data-start-topic="${t.id}" type="button" class="btn-topic-start btn-primary w-full !py-2.5 !text-[13px]">
               Mulai Drilling →
             </button>
           </div>
@@ -661,7 +653,7 @@
   }
 
   // ===========================================================================
-  // VIEW 03: KLINIK SALAH, SRS & CATATAN PRIBADI
+  // VIEW 03: KLINIK SALAH, SRS & CATATAN
   // ===========================================================================
   function renderClinicView() {
     const isBank = state.clinicTab === 'bank';
@@ -671,16 +663,15 @@
     document.getElementById('clinic-tab-bank').classList.toggle('is-active', isBank);
     document.getElementById('clinic-tab-history').classList.toggle('is-active', !isBank);
 
-    // Error Taxonomy Summary
     const vault = loadVault();
     const allItems = Object.values(vault);
     const tagCounts = { SalahPola: 0, KenaJebakan: 0, SalahHitung: 0, Kelamaan: 0 };
     allItems.forEach(it => (it.errorTags || []).forEach(tg => { if (tagCounts[tg] !== undefined) tagCounts[tg]++; }));
 
     document.getElementById('clinic-error-summary').innerHTML = ERROR_TAGS.map(t => `
-      <div class="wb-card p-3.5">
-        <div class="text-[11px] font-extrabold text-[var(--trap-crimson)]">${t.label}</div>
-        <div class="font-marker text-2xl mt-0.5">${tagCounts[t.id]} <span class="font-sans text-xs font-semibold text-[var(--dry-erase-muted)]">kasus</span></div>
+      <div class="card p-4">
+        <div class="text-xs font-bold text-[var(--err)]">${t.label}</div>
+        <div class="font-heading text-2xl font-extrabold font-math mt-1">${tagCounts[t.id]} <span class="font-sans text-xs font-medium text-[var(--ink-muted)]">kasus</span></div>
       </div>
     `).join('');
 
@@ -729,9 +720,9 @@
     const listEl = document.getElementById('clinic-bank-list');
     if (entries.length === 0) {
       listEl.innerHTML = `
-        <div class="wb-card p-8 text-center space-y-2 border-dashed">
-          <div class="font-heading font-extrabold text-base">Belum ada soal di daftar ini</div>
-          <p class="text-xs sm:text-sm text-[var(--dry-erase-muted)]">Soal yang meleset, lambat, atau Anda klik <strong>Simpan</strong> saat drilling akan otomatis masuk jadwal Spaced Repetition di sini.</p>
+        <div class="card p-8 text-center space-y-1.5">
+          <div class="font-heading font-bold text-base">Belum ada soal di daftar ini</div>
+          <p class="text-xs sm:text-sm text-[var(--ink-muted)]">Soal yang meleset, lambat, atau Anda klik <strong>Simpan</strong> saat drilling akan otomatis masuk jadwal Spaced Repetition di sini.</p>
         </div>
       `;
       return;
@@ -741,24 +732,24 @@
       const q = it.question;
       const bestIdx = q.subtest === 'TKP' ? q.scores.indexOf(5) : q.answer;
       const due = isItemDue(it);
-      const tagsHtml = (it.errorTags || []).map(tg => `<span class="px-2 py-0.5 rounded-full bg-[var(--trap-tint)] text-[var(--trap-crimson)] text-[11px] font-bold">#${tg}</span>`).join('');
+      const tagsHtml = (it.errorTags || []).map(tg => `<span class="px-2 py-0.5 rounded-md bg-[var(--err-soft)] text-[var(--err)] text-[11px] font-bold">#${tg}</span>`).join('');
       return `
-        <div class="wb-card p-4 sm:p-5 space-y-3">
+        <div class="card p-5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-1.5">
-              <span class="px-2 py-0.5 rounded-md bg-[var(--marker-cobalt-tint)] text-[var(--marker-cobalt)] text-[11px] font-extrabold">${q.subtest}</span>
+              <span class="px-2 py-0.5 rounded-md bg-[var(--accent-soft)] text-[var(--accent)] text-[11px] font-extrabold">${q.subtest}</span>
               <span class="text-xs font-bold">${it.topicTitle || q.subtest}</span>
-              <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${due ? 'bg-[var(--ragu-tint)] text-[var(--ragu-amber)]' : 'bg-[var(--desk-canvas)] text-[var(--dry-erase-muted)]'}">${formatDueLabel(it)}</span>
-              ${it.wrongCount > 0 ? `<span class="px-2 py-0.5 rounded-md bg-[var(--trap-tint)] text-[var(--trap-crimson)] text-[11px] font-bold">Meleset ${it.wrongCount}×</span>` : ''}
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${due ? 'bg-[var(--warn-soft)] text-[var(--warn)]' : 'bg-[var(--surface-muted)] text-[var(--ink-muted)]'}">${formatDueLabel(it)}</span>
+              ${it.wrongCount > 0 ? `<span class="px-2 py-0.5 rounded-md bg-[var(--err-soft)] text-[var(--err)] text-[11px] font-bold">Meleset ${it.wrongCount}×</span>` : ''}
               ${tagsHtml}
             </div>
-            <button data-del-key="${key}" type="button" class="btn-del-vault text-xs font-bold text-[var(--dry-erase-muted)] hover:text-[var(--correct-emerald)]">Tandai Dikuasai &amp; Hapus</button>
+            <button data-del-key="${key}" type="button" class="btn-del-vault text-xs font-semibold text-[var(--ink-muted)] hover:text-[var(--ok)]">Tandai Dikuasai</button>
           </div>
           <div class="text-sm leading-relaxed overflow-x-auto">${q.stemHtml}</div>
-          ${it.note ? `<div class="px-3 py-2 rounded-lg bg-[var(--ragu-tint)] border border-[var(--ragu-amber)] text-xs font-semibold text-[var(--dry-erase-ink)]">Catatan Pribadi: ${it.note}</div>` : ''}
-          <div class="p-3 rounded-xl bg-[var(--surface-subtle)] border border-[var(--sketch-line)] text-xs space-y-1">
-            <div class="text-[var(--correct-emerald)] font-semibold">Kunci / Skor 5: ${q.options[bestIdx]}</div>
-            <div><strong class="text-[var(--marker-cobalt)]">Trik Cepat:</strong> ${q.trick}</div>
+          ${it.note ? `<div class="px-3.5 py-2 rounded-lg bg-[var(--warn-soft)] border border-[var(--warn-border)] text-xs font-medium">Catatan Pribadi: <strong>${it.note}</strong></div>` : ''}
+          <div class="card-subtle p-3.5 text-xs space-y-1">
+            <div class="text-[var(--ok)] font-semibold">Kunci / Skor 5: ${q.options[bestIdx]}</div>
+            <div class="text-[var(--ink-secondary)]"><strong class="text-[var(--accent)]">Trik Cepat:</strong> ${q.trick}</div>
           </div>
         </div>
       `;
@@ -770,7 +761,7 @@
         delete v[btn.getAttribute('data-del-key')];
         saveVault(v);
         renderClinicView();
-        showToast('Soal ditandai dikuasai & dihapus dari Klinik');
+        showToast('Soal ditandai dikuasai & dihapus');
       });
     });
   }
@@ -779,26 +770,26 @@
     const history = loadHistory();
     const listEl = document.getElementById('clinic-history-list');
     if (history.length === 0) {
-      listEl.innerHTML = `<div class="wb-card p-8 text-center text-sm text-[var(--dry-erase-muted)] border-dashed">Belum ada riwayat sesi selesai.</div>`;
+      listEl.innerHTML = `<div class="card p-8 text-center text-sm text-[var(--ink-muted)]">Belum ada riwayat sesi selesai.</div>`;
       return;
     }
     listEl.innerHTML = history.map(h => `
-      <div class="wb-card p-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="card p-4 flex flex-wrap items-center justify-between gap-3">
         <div class="space-y-1">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2 py-0.5 rounded-md bg-[var(--marker-cobalt-tint)] text-[var(--marker-cobalt)] text-[11px] font-extrabold">${h.subtest}</span>
-            <span class="font-heading font-extrabold text-sm">${h.title}</span>
+            <span class="px-2 py-0.5 rounded-md bg-[var(--accent-soft)] text-[var(--accent)] text-[11px] font-extrabold">${h.subtest}</span>
+            <span class="font-heading font-bold text-sm">${h.title}</span>
           </div>
-          <div class="text-xs text-[var(--dry-erase-muted)]">${h.date} · ${h.mode} · Cepat &amp; Tepat: ${h.fastRight}/${h.total}</div>
+          <div class="text-xs text-[var(--ink-muted)]">${h.date} · ${h.mode} · Cepat &amp; Tepat: ${h.fastRight}/${h.total}</div>
         </div>
         <div class="flex items-center gap-5 text-right">
           <div>
-            <div class="text-[11px] text-[var(--dry-erase-muted)] font-semibold">Penguasaan</div>
-            <div class="font-math text-sm font-extrabold text-[var(--marker-cobalt)]">${h.pct}% (${h.score}/${h.maxScore})</div>
+            <div class="text-[11px] text-[var(--ink-muted)] font-medium">Penguasaan</div>
+            <div class="font-math text-sm font-bold text-[var(--accent)]">${h.pct}% (${h.score}/${h.maxScore})</div>
           </div>
           <div>
-            <div class="text-[11px] text-[var(--dry-erase-muted)] font-semibold">Pace</div>
-            <div class="font-math text-sm font-extrabold">${h.avgSec} dtk</div>
+            <div class="text-[11px] text-[var(--ink-muted)] font-medium">Pace</div>
+            <div class="font-math text-sm font-bold">${h.avgSec} dtk</div>
           </div>
         </div>
       </div>
@@ -819,44 +810,44 @@
       wrap.innerHTML = `
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           ${(KAMUS.regulasi.ringkasan || []).map(r => `
-            <div class="wb-card p-5 space-y-3">
+            <div class="card p-5 space-y-3">
               <div class="flex items-center justify-between">
-                <span class="marker-swipe-cobalt">${r.subtes}</span>
-                <span class="font-math text-xs font-bold text-[var(--dry-erase-muted)]">${r.jumlah}</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-[var(--accent-soft)] text-[var(--accent)] text-xs font-extrabold">${r.subtes}</span>
+                <span class="font-math text-xs font-semibold text-[var(--ink-muted)]">${r.jumlah}</span>
               </div>
-              <div class="flex items-baseline gap-3">
-                <div><div class="text-[11px] text-[var(--dry-erase-muted)]">Ambang Batas</div><div class="font-marker text-2xl">${r.pg}</div></div>
-                <div><div class="text-[11px] text-[var(--dry-erase-muted)]">Target Aman</div><div class="font-marker text-2xl text-[var(--marker-cobalt)]">${r.aman}</div></div>
+              <div class="flex items-baseline gap-5">
+                <div><div class="text-[11px] text-[var(--ink-muted)]">Ambang Batas</div><div class="font-heading text-2xl font-extrabold font-math">${r.pg}</div></div>
+                <div><div class="text-[11px] text-[var(--ink-muted)]">Target Aman</div><div class="font-heading text-2xl font-extrabold font-math text-[var(--accent)]">${r.aman}</div></div>
               </div>
-              <p class="text-xs sm:text-sm text-[var(--dry-erase-muted)] leading-relaxed pt-2 border-t border-[var(--sketch-line)]">${r.update}</p>
+              <p class="text-xs sm:text-[13px] text-[var(--ink-secondary)] leading-relaxed pt-3 border-t border-[var(--hairline)]">${r.update}</p>
             </div>
           `).join('')}
         </div>
-        <div class="sketch-frame p-5 text-sm leading-relaxed space-y-1.5">
-          <div class="font-heading font-extrabold text-[var(--marker-cobalt)]">Acuan Verbatim ${KAMUS.regulasi.nomor} (${KAMUS.regulasi.tanggal})</div>
-          <p class="text-[var(--dry-erase-muted)]">Dokumen resmi 24 halaman terverifikasi di lokal (<code>docs/sources/regulasi/2026kepmenpanrb674.pdf</code>). Kebutuhan Khusus: Cumlaude &amp; Diaspora (Kumulatif ≥ 311, TIU ≥ 85); Disabilitas &amp; Putra/Putri Papua (Kumulatif ≥ 286, TIU ≥ 60).</p>
+        <div class="card p-5 text-sm leading-relaxed space-y-1">
+          <div class="font-heading font-bold text-[var(--accent)]">Acuan Verbatim ${KAMUS.regulasi.nomor} (${KAMUS.regulasi.tanggal})</div>
+          <p class="text-[var(--ink-secondary)]">Dokumen resmi 24 halaman terverifikasi di lokal (<code>docs/sources/regulasi/2026kepmenpanrb674.pdf</code>). Kebutuhan Khusus: Cumlaude &amp; Diaspora (Kumulatif ≥ 311, TIU ≥ 85); Disabilitas &amp; Putra/Putri Papua (Kumulatif ≥ 286, TIU ≥ 60).</p>
         </div>
       `;
     } else if (tab === 'tiu') {
       wrap.innerHTML = `
-        <div class="wb-card p-5 space-y-3">
-          <h2 class="font-heading font-extrabold text-base">Tabel Pecahan Istimewa Wajib Hafal (Refleks ≤ 3 Detik)</h2>
+        <div class="card p-5 space-y-3">
+          <h2 class="font-heading font-bold text-base">Tabel Pecahan Istimewa Wajib Hafal (Refleks ≤ 3 Detik)</h2>
           <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2">
             ${(KAMUS.tiuPecahan || []).map(p => `
-              <div class="p-2.5 rounded-xl border border-[var(--sketch-line)] bg-[var(--surface-subtle)] text-center">
-                <div class="font-math text-sm font-extrabold text-[var(--marker-cobalt)]">${p.frac}</div>
+              <div class="card-subtle p-2.5 text-center">
+                <div class="font-math text-sm font-extrabold text-[var(--accent)]">${p.frac}</div>
                 <div class="font-math text-xs font-bold mt-0.5">${p.pct}</div>
-                <div class="font-math text-[11px] text-[var(--dry-erase-muted)]">${p.dec}</div>
+                <div class="font-math text-[11px] text-[var(--ink-muted)]">${p.dec}</div>
               </div>
             `).join('')}
           </div>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           ${(KAMUS.tiuRumus || []).map(r => `
-            <div class="wb-card p-4 space-y-1.5">
-              <div class="font-heading font-extrabold text-sm">${r.judul}</div>
-              <div class="font-math text-xs sm:text-sm font-bold text-[var(--marker-cobalt)] bg-[var(--marker-cobalt-tint)] px-3 py-1.5 rounded-lg">${r.rumus}</div>
-              <p class="text-xs text-[var(--dry-erase-muted)] leading-relaxed">${r.catatan}</p>
+            <div class="card p-4 space-y-2">
+              <div class="font-heading font-bold text-sm">${r.judul}</div>
+              <div class="font-math text-xs sm:text-[13px] font-semibold text-[var(--accent)] bg-[var(--accent-soft)] px-3 py-2 rounded-lg">${r.rumus}</div>
+              <p class="text-xs text-[var(--ink-secondary)] leading-relaxed">${r.catatan}</p>
             </div>
           `).join('')}
         </div>
@@ -867,48 +858,48 @@
       wrap.innerHTML = `
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           ${(KAMUS.twkKonsepKembar || []).map(k => `
-            <div class="wb-card p-4 space-y-1.5">
-              <div class="font-heading font-extrabold text-sm text-[var(--marker-cobalt)]">${k.konsep}</div>
-              <p class="text-xs text-[var(--dry-erase-muted)] leading-relaxed">${k.inti}</p>
-              <div class="text-xs font-semibold pt-1.5 border-t border-[var(--sketch-line)]">Pembeda Kunci: ${k.pembeda}</div>
+            <div class="card p-4 space-y-1.5">
+              <div class="font-heading font-bold text-sm text-[var(--accent)]">${k.konsep}</div>
+              <p class="text-xs text-[var(--ink-secondary)] leading-relaxed">${k.inti}</p>
+              <div class="text-xs font-semibold pt-2 border-t border-[var(--hairline)]">Pembeda Kunci: ${k.pembeda}</div>
             </div>
           `).join('')}
         </div>
 
-        <div class="wb-card p-5 space-y-3">
-          <h2 class="font-heading font-extrabold text-base">Radar EYD V · 4 Penyakit Kalimat Efektif</h2>
+        <div class="card p-5 space-y-3">
+          <h2 class="font-heading font-bold text-base">Radar EYD V · 4 Penyakit Kalimat Efektif</h2>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             ${(KAMUS.twkEyd.penyakitKalimat || []).map(p => `
-              <div class="p-3.5 rounded-xl border border-[var(--sketch-line)] bg-[var(--surface-subtle)] space-y-1 text-xs">
-                <div class="font-extrabold">${p.nama}</div>
-                <div class="text-[var(--trap-crimson)]">Salah: ${p.salah}</div>
-                <div class="text-[var(--correct-emerald)] font-semibold">Benar: ${p.benar}</div>
+              <div class="card-subtle p-3.5 space-y-1 text-xs">
+                <div class="font-bold">${p.nama}</div>
+                <div class="text-[var(--err)]">Salah: ${p.salah}</div>
+                <div class="text-[var(--ok)] font-semibold">Benar: ${p.benar}</div>
               </div>
             `).join('')}
           </div>
         </div>
 
-        <div class="wb-card p-5 space-y-3">
+        <div class="card p-5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h2 class="font-heading font-extrabold text-base">Kamus Mini Kata Baku vs Tidak Baku (EYD V)</h2>
-            <input id="kamus-baku-search" type="text" value="${state.kamusSearch}" placeholder="Cari kata (mis. risiko, antre)..." class="px-3 py-1.5 rounded-lg border border-[var(--sketch-line)] bg-[var(--surface-subtle)] text-xs w-56" />
+            <h2 class="font-heading font-bold text-base">Kamus Mini Kata Baku vs Tidak Baku (EYD V)</h2>
+            <input id="kamus-baku-search" type="text" value="${state.kamusSearch}" placeholder="Cari kata (mis. risiko, antre)..." class="px-3 py-1.5 rounded-lg border border-[var(--hairline-strong)] bg-[var(--surface-muted)] text-xs w-56" />
           </div>
           <div id="kamus-baku-grid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-2">
             ${bakuFiltered.map(([b, tb]) => `
-              <div class="p-2 rounded-lg border border-[var(--sketch-line)] bg-[var(--surface-subtle)] text-xs">
-                <div class="font-bold text-[var(--correct-emerald)]">${b}</div>
-                <div class="text-[11px] text-[var(--trap-crimson)] line-through">${tb}</div>
+              <div class="card-subtle p-2.5 text-xs">
+                <div class="font-bold text-[var(--ok)]">${b}</div>
+                <div class="text-[11px] text-[var(--err)] line-through">${tb}</div>
               </div>
             `).join('')}
           </div>
         </div>
 
-        <div class="wb-card p-5 space-y-2.5">
-          <h2 class="font-heading font-extrabold text-base">Pasal Krusial UUD NRI 1945</h2>
+        <div class="card p-5 space-y-2.5">
+          <h2 class="font-heading font-bold text-base">Pasal Krusial UUD NRI 1945</h2>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
             ${(KAMUS.twkEyd.pasalUud || []).map(p => `
-              <div class="p-3 rounded-xl border border-[var(--sketch-line)] bg-[var(--surface-subtle)]">
-                <span class="font-math font-extrabold text-[var(--marker-cobalt)]">${p.pasal}:</span> ${p.isi}
+              <div class="card-subtle p-3">
+                <span class="font-math font-bold text-[var(--accent)]">${p.pasal}:</span> ${p.isi}
               </div>
             `).join('')}
           </div>
@@ -923,9 +914,9 @@
           const gEl = document.getElementById('kamus-baku-grid');
           if (gEl) {
             gEl.innerHTML = f2.map(([b, tb]) => `
-              <div class="p-2 rounded-lg border border-[var(--sketch-line)] bg-[var(--surface-subtle)] text-xs">
-                <div class="font-bold text-[var(--correct-emerald)]">${b}</div>
-                <div class="text-[11px] text-[var(--trap-crimson)] line-through">${tb}</div>
+              <div class="card-subtle p-2.5 text-xs">
+                <div class="font-bold text-[var(--ok)]">${b}</div>
+                <div class="text-[11px] text-[var(--err)] line-through">${tb}</div>
               </div>
             `).join('');
           }
@@ -935,19 +926,19 @@
       wrap.innerHTML = `
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           ${(KAMUS.tkpFilter || []).map(f => `
-            <div class="sketch-frame p-4 space-y-1.5">
-              <div class="font-math text-xs font-extrabold text-[var(--marker-cobalt)]">${f.langkah}</div>
-              <div class="font-heading font-extrabold text-sm">${f.judul}</div>
-              <p class="text-xs text-[var(--dry-erase-muted)] leading-relaxed">${f.detail}</p>
+            <div class="card p-5 space-y-1.5">
+              <div class="font-math text-xs font-bold text-[var(--accent)]">${f.langkah}</div>
+              <div class="font-heading font-bold text-sm">${f.judul}</div>
+              <p class="text-xs text-[var(--ink-secondary)] leading-relaxed">${f.detail}</p>
             </div>
           `).join('')}
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           ${(KAMUS.tkpAspek || []).map(a => `
-            <div class="wb-card p-4 space-y-1.5 text-xs">
-              <div class="font-heading font-extrabold text-sm">${a.aspek}</div>
-              <div class="text-[var(--correct-emerald)] font-semibold">Ciri Skor 5: ${a.skor5}</div>
-              <div class="text-[var(--ragu-amber)]">Jebakan Skor 4: ${a.jebakan4}</div>
+            <div class="card p-4 space-y-1.5 text-xs">
+              <div class="font-heading font-bold text-sm">${a.aspek}</div>
+              <div class="text-[var(--ok)] font-semibold">Ciri Skor 5: ${a.skor5}</div>
+              <div class="text-[var(--warn)]">Jebakan Skor 4: ${a.jebakan4}</div>
             </div>
           `).join('')}
         </div>
@@ -956,7 +947,7 @@
   }
 
   // ===========================================================================
-  // DRILLING SESSION LAUNCHERS (TOPIC, ADAPTIVE 10, SRS, FLASH 15s)
+  // DRILLING SESSION LAUNCHERS
   // ===========================================================================
   function startSession(topicObj, questions, opts = {}) {
     stopTimer();
@@ -979,11 +970,6 @@
       ? 'Hitung Kilat 15 dtk'
       : (state.drillMode === 'learn' ? 'Bedah Pola' : 'Refleks Pace');
     document.getElementById('flash-bar-wrap').classList.toggle('hidden', !state.isFlashMode);
-
-    // Auto-open Scratchpad on TIU desktop, collapsed on TWK/TKP
-    state.scratchOpen = topicObj.subtest === 'TIU' && window.innerWidth >= 1024;
-    syncScratchpadVisibility();
-    clearScratchpadCanvas();
 
     showView('drill');
     renderDrillQuestion();
@@ -1018,7 +1004,6 @@
   }
 
   function startAdaptiveMicroDrill() {
-    // 10 soal campuran: hingga 3 soal jatuh tempo SRS + 4 TIU terlemah + 2 TWK + 1 TKP
     const due = getDueEntries().slice(0, 3).map(([, it]) => ({ ...it.question, isSrs: true }));
     const need = 10 - due.length;
     const tiuN = Math.ceil(need * 0.5);
@@ -1050,7 +1035,7 @@
   }
 
   // ===========================================================================
-  // ACTIVE DRILLING RENDER & INTERACTIONS
+  // ACTIVE DRILLING RENDER
   // ===========================================================================
   function updateFlashBar() {
     const leftEl = document.getElementById('flash-sec-left');
@@ -1059,7 +1044,7 @@
     leftEl.textContent = `${state.flashLeft} dtk`;
     const pct = Math.max(0, Math.round((state.flashLeft / 15) * 100));
     fillEl.style.width = `${pct}%`;
-    fillEl.style.backgroundColor = state.flashLeft <= 4 ? 'var(--trap-crimson)' : (state.flashLeft <= 7 ? 'var(--ragu-amber)' : 'var(--marker-cobalt)');
+    fillEl.style.backgroundColor = state.flashLeft <= 4 ? 'var(--err)' : (state.flashLeft <= 7 ? 'var(--warn)' : 'var(--accent)');
   }
 
   function updatePaceDisplay() {
@@ -1071,17 +1056,17 @@
 
     const pill = document.getElementById('q-pace-pill');
     if (sec > target) {
-      pill.style.borderColor = 'var(--trap-crimson)';
-      pill.style.backgroundColor = 'var(--trap-tint)';
-      pill.style.color = 'var(--trap-crimson)';
+      pill.style.borderColor = 'var(--err-border)';
+      pill.style.backgroundColor = 'var(--err-soft)';
+      pill.style.color = 'var(--err)';
     } else if (sec >= Math.floor(target * 0.75)) {
-      pill.style.borderColor = 'var(--ragu-amber)';
-      pill.style.backgroundColor = 'var(--ragu-tint)';
-      pill.style.color = 'var(--ragu-amber)';
+      pill.style.borderColor = 'var(--warn-border)';
+      pill.style.backgroundColor = 'var(--warn-soft)';
+      pill.style.color = 'var(--warn)';
     } else {
-      pill.style.borderColor = 'var(--sketch-line)';
-      pill.style.backgroundColor = 'var(--desk-canvas)';
-      pill.style.color = 'var(--dry-erase-ink)';
+      pill.style.borderColor = 'var(--hairline-strong)';
+      pill.style.backgroundColor = 'var(--surface-muted)';
+      pill.style.color = 'var(--ink)';
     }
   }
 
@@ -1097,19 +1082,19 @@
       const flagged = !!state.flagged[q.id];
       const checked = isLearn && !!state.checked[q.id];
 
-      let bg = 'background:var(--desk-canvas);color:var(--dry-erase-muted);border:1.5px solid var(--sketch-line);';
+      let style = 'background:var(--surface-muted);color:var(--ink-secondary);border:1px solid var(--hairline-strong);';
       if (checked) {
         const gained = q.subtest === 'TKP' ? (u !== undefined ? q.scores[u] : 0) : (u === q.answer ? 5 : 0);
-        bg = gained === 5
-          ? 'background:var(--correct-emerald);color:#fff;border:1.5px solid var(--correct-emerald);'
-          : 'background:var(--trap-crimson);color:#fff;border:1.5px solid var(--trap-crimson);';
+        style = gained === 5
+          ? 'background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok-border);'
+          : 'background:var(--err-soft);color:var(--err);border:1px solid var(--err-border);';
       } else if (flagged) {
-        bg = 'background:var(--ragu-amber);color:#fff;border:1.5px solid var(--ragu-amber);';
+        style = 'background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn-border);';
       } else if (u !== undefined) {
-        bg = 'background:var(--marker-cobalt);color:#fff;border:1.5px solid var(--marker-cobalt);';
+        style = 'background:var(--accent-soft);color:var(--accent);border:1px solid rgba(37,99,235,0.35);';
       }
-      const ring = curr ? 'box-shadow:0 0 0 2.5px var(--dry-erase-ink);' : '';
-      return `<button data-jump="${i}" type="button" style="${bg}${ring}" class="h-9 rounded-lg font-math text-xs font-extrabold transition cursor-pointer">${i + 1}</button>`;
+      const ring = curr ? 'box-shadow:0 0 0 2px var(--accent);font-weight:800;' : '';
+      return `<button data-jump="${i}" type="button" style="${style}${ring}" class="h-9 rounded-lg font-math text-xs font-bold transition cursor-pointer">${i + 1}</button>`;
     }).join('');
 
     grid.querySelectorAll('[data-jump]').forEach(btn => {
@@ -1136,11 +1121,10 @@
     const clueLvl = state.clueLevel[q.id] || 0;
 
     document.getElementById('d-sub-badge').textContent = q.subtest;
-    document.getElementById('d-q-counter').textContent = `Soal ${state.currIdx + 1} / ${state.questions.length}`;
+    document.getElementById('d-q-counter').textContent = `Soal ${state.currIdx + 1} dari ${state.questions.length}`;
     document.getElementById('d-srs-tag').classList.toggle('hidden', !q.isSrs);
     document.getElementById('d-progress-bar').style.width = `${Math.round(((state.currIdx + 1) / state.questions.length) * 100)}%`;
 
-    // Clue button & 2-stage Clue Cloud
     const clueBtn = document.getElementById('btn-clue');
     const clueBox = document.getElementById('d-clue-box');
     const clueLbl = document.getElementById('btn-clue-label');
@@ -1152,42 +1136,39 @@
       clueLbl.textContent = 'Clue 2';
       clueBox.classList.remove('hidden');
       clueBox.innerHTML = `
-        <div class="font-heading font-extrabold text-[11px] uppercase tracking-wider text-[var(--marker-cobalt)]">Clue 1 · Cara Scan 5 Detik Pertama</div>
-        <div>${q.clue1 || q.hint}</div>
+        <div class="font-heading font-bold text-xs text-[var(--accent)]">Clue 1 · Cara Scan 5 Detik Pertama</div>
+        <div class="text-[var(--ink)]">${q.clue1 || q.hint}</div>
       `;
     } else {
       clueLbl.textContent = 'Tutup Clue';
       clueBox.classList.remove('hidden');
       clueBox.innerHTML = `
         <div class="space-y-1">
-          <div class="font-heading font-extrabold text-[11px] uppercase tracking-wider text-[var(--marker-cobalt)]">Clue 1 · Cara Scan 5 Detik Pertama</div>
-          <div>${q.clue1 || q.hint}</div>
+          <div class="font-heading font-bold text-xs text-[var(--accent)]">Clue 1 · Cara Scan 5 Detik Pertama</div>
+          <div class="text-[var(--ink)]">${q.clue1 || q.hint}</div>
         </div>
-        <div class="space-y-1 pt-2 border-t border-[var(--marker-cobalt)]/25">
-          <div class="font-heading font-extrabold text-[11px] uppercase tracking-wider text-[var(--marker-cobalt)]">Clue 2 · Langkah Eksekusi Awal</div>
-          <div>${q.clue2 || 'Eliminasi 2–3 opsi yang melanggar syarat mutlak terlebih dahulu.'}</div>
+        <div class="space-y-1 pt-2 border-t border-[var(--hairline)]">
+          <div class="font-heading font-bold text-xs text-[var(--accent)]">Clue 2 · Langkah Eksekusi Awal</div>
+          <div class="text-[var(--ink)]">${q.clue2 || 'Eliminasi 2–3 opsi yang melanggar syarat mutlak terlebih dahulu.'}</div>
         </div>
       `;
     }
 
-    // Flag & Bookmark button visual states
     const flagBtn = document.getElementById('btn-flag-q');
-    flagBtn.style.borderColor = state.flagged[q.id] ? 'var(--ragu-amber)' : '';
-    flagBtn.style.backgroundColor = state.flagged[q.id] ? 'var(--ragu-tint)' : '';
-    flagBtn.style.color = state.flagged[q.id] ? 'var(--ragu-amber)' : '';
+    flagBtn.style.borderColor = state.flagged[q.id] ? 'var(--warn-border)' : '';
+    flagBtn.style.backgroundColor = state.flagged[q.id] ? 'var(--warn-soft)' : '';
+    flagBtn.style.color = state.flagged[q.id] ? 'var(--warn)' : '';
 
     const vaultItem = loadVault()[q.id];
     const isBm = !!(vaultItem && vaultItem.bookmarked);
     const bmBtn = document.getElementById('btn-bookmark-q');
     document.getElementById('btn-bm-label').textContent = isBm ? 'Tersimpan' : 'Simpan';
-    bmBtn.style.borderColor = isBm ? 'var(--marker-cobalt)' : '';
-    bmBtn.style.backgroundColor = isBm ? 'var(--marker-cobalt-tint)' : '';
-    bmBtn.style.color = isBm ? 'var(--marker-cobalt)' : '';
+    bmBtn.style.borderColor = isBm ? 'rgba(37,99,235,0.35)' : '';
+    bmBtn.style.backgroundColor = isBm ? 'var(--accent-soft)' : '';
+    bmBtn.style.color = isBm ? 'var(--accent)' : '';
 
-    // Stem
     document.getElementById('d-stem').innerHTML = q.stemHtml;
 
-    // Options with Coret Opsi & Inline Review Badges (Al Faiz style!)
     const optsWrap = document.getElementById('d-options');
     optsWrap.innerHTML = q.options.map((txt, idx) => {
       const isSel = selected === idx;
@@ -1200,17 +1181,17 @@
         if (isBest) {
           cardCls += ' is-correct';
           rightBadge = isSel
-            ? `<span class="ml-auto shrink-0 px-2.5 py-0.5 rounded-md bg-[var(--correct-emerald)] text-white text-[11px] font-extrabold">${q.subtest === 'TKP' ? 'Pilihan Kamu · +5 Poin' : 'Pilihan Kamu · Kunci'}</span>`
-            : `<span class="ml-auto shrink-0 px-2.5 py-0.5 rounded-md bg-[var(--correct-emerald)] text-white text-[11px] font-extrabold">${q.subtest === 'TKP' ? 'Kunci · +5 Poin' : 'Kunci Jawaban'}</span>`;
+            ? `<span class="ml-auto shrink-0 px-2.5 py-0.5 rounded-md bg-[var(--ok)] text-white text-[11px] font-bold">${q.subtest === 'TKP' ? 'Pilihan Kamu · +5' : 'Pilihan Kamu · Kunci'}</span>`
+            : `<span class="ml-auto shrink-0 px-2.5 py-0.5 rounded-md bg-[var(--ok)] text-white text-[11px] font-bold">${q.subtest === 'TKP' ? 'Kunci · +5 Poin' : 'Kunci Jawaban'}</span>`;
         } else if (isSel) {
           cardCls += ' is-wrong';
-          rightBadge = `<span class="ml-auto shrink-0 px-2.5 py-0.5 rounded-md bg-[var(--trap-crimson)] text-white text-[11px] font-extrabold">${q.subtest === 'TKP' ? `Pilihan Kamu · +${q.scores[idx]} Poin` : 'Pilihan Kamu'}</span>`;
+          rightBadge = `<span class="ml-auto shrink-0 px-2.5 py-0.5 rounded-md bg-[var(--err)] text-white text-[11px] font-bold">${q.subtest === 'TKP' ? `Pilihan Kamu · +${q.scores[idx]}` : 'Pilihan Kamu'}</span>`;
         } else if (q.subtest === 'TKP') {
           const sc = q.scores[idx];
           const pillStyle = sc === 4
-            ? 'bg-[var(--ragu-tint)] text-[var(--ragu-amber)] border border-[var(--ragu-amber)]/40'
-            : 'bg-[var(--desk-canvas)] text-[var(--dry-erase-muted)]';
-          rightBadge = `<span class="ml-auto shrink-0 px-2.5 py-0.5 rounded-md ${pillStyle} text-[11px] font-bold">+${sc} Poin</span>`;
+            ? 'bg-[var(--warn-soft)] text-[var(--warn)] border border-[var(--warn-border)]'
+            : 'bg-[var(--surface)] text-[var(--ink-muted)] border border-[var(--hairline)]';
+          rightBadge = `<span class="ml-auto shrink-0 px-2.5 py-0.5 rounded-md ${pillStyle} text-[11px] font-semibold">+${sc} Poin</span>`;
         }
       } else {
         if (isSel) cardCls += ' is-selected';
@@ -1218,8 +1199,8 @@
       }
 
       const cutBtnHtml = !isChecked ? `
-        <button data-cut="${idx}" type="button" class="opt-cut-btn ${isCut ? 'is-cut' : ''}" title="Coret / Eliminasi opsi ${LETTERS[idx]}">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        <button data-cut="${idx}" type="button" class="opt-cut-btn ${isCut ? 'is-cut' : ''}" title="Coret opsi ${LETTERS[idx]}">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       ` : '';
 
@@ -1227,7 +1208,7 @@
         <div class="opt-row">
           <button data-opt="${idx}" type="button" class="${cardCls}" ${isChecked ? 'disabled' : ''}>
             <span class="opt-letter">${LETTERS[idx]}</span>
-            <span class="opt-text text-sm leading-relaxed pt-0.5 flex-1">${txt}</span>
+            <span class="opt-text text-[14.5px] leading-relaxed pt-0.5 flex-1">${txt}</span>
             ${rightBadge}
           </button>
           ${cutBtnHtml}
@@ -1241,7 +1222,6 @@
         const idx = Number(btn.getAttribute('data-opt'));
         state.answers[q.id] = idx;
         if (state.eliminated[q.id]) delete state.eliminated[q.id][idx];
-        // In Flash Drill 15s mode, selecting immediately checks!
         if (state.isFlashMode) state.checked[q.id] = true;
         renderDrillQuestion();
       });
@@ -1257,7 +1237,6 @@
       });
     });
 
-    // Instant Tutor Box (Bedah Pola / Flash Drill) + Inline Error Tag & Note
     const checkBtn = document.getElementById('btn-d-check');
     const instBox = document.getElementById('d-instant-box');
     if (isLearn) {
@@ -1268,32 +1247,31 @@
         const sec = state.timeSpent[q.id] || 0;
         const target = state.activeTopic ? state.activeTopic.targetSec : 45;
         const fast = sec <= target;
-        const quadLabel = ok ? (fast ? 'Cepat & Tepat' : 'Lambat tapi Tepat') : (fast ? 'Cepat tapi Meleset' : 'Lambat & Meleset');
+        const quadLabel = ok ? (fast ? 'Cepat & Tepat' : 'Lambat · Tepat') : (fast ? 'Cepat · Meleset' : 'Lambat · Meleset');
 
         const vItem = loadVault()[q.id];
         const activeTags = (vItem && vItem.errorTags) || [];
         const savedNote = (vItem && vItem.note) || '';
 
-        instBox.style.borderColor = ok ? 'var(--correct-emerald)' : 'var(--trap-crimson)';
-        instBox.style.backgroundColor = ok ? 'var(--correct-tint)' : 'var(--trap-tint)';
         instBox.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="font-heading font-extrabold text-xs sm:text-sm ${ok ? 'text-[var(--correct-emerald)]' : 'text-[var(--trap-crimson)]'}">
-              ${ok ? 'Tepat (Skor 5)' : `Belum Maksimal (Skor ${gained}/5)`} · ${quadLabel}
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--hairline)]">
+            <div class="flex items-center gap-2 font-heading font-bold text-sm ${ok ? 'text-[var(--ok)]' : 'text-[var(--err)]'}">
+              <span class="w-2.5 h-2.5 rounded-full ${ok ? 'bg-[var(--ok)]' : 'bg-[var(--err)]'}"></span>
+              <span>${ok ? 'Tepat (Skor 5)' : `Belum Maksimal (Skor ${gained}/5)`} · ${quadLabel}</span>
             </div>
-            <span class="font-math text-xs font-bold">${sec} dtk / target ${target} dtk</span>
+            <span class="font-math text-xs font-semibold text-[var(--ink-muted)]">${sec} dtk / target ${target} dtk</span>
           </div>
-          <div class="text-sm leading-relaxed"><strong class="text-[var(--marker-cobalt)]">Trik Cepat:</strong> ${q.trick}</div>
-          <div class="text-xs text-[var(--dry-erase-muted)] leading-relaxed"><strong>Jebakan Utama:</strong> ${q.trap}</div>
+          <div class="text-sm leading-relaxed"><strong class="text-[var(--accent)]">Trik Cepat:</strong> ${q.trick}</div>
+          <div class="text-xs text-[var(--ink-secondary)] leading-relaxed"><strong>Jebakan Utama:</strong> ${q.trap}</div>
           ${!ok || !fast ? `
-            <div class="pt-3 border-t border-[var(--sketch-line)] space-y-2">
-              <div class="text-[11px] font-extrabold uppercase tracking-wider text-[var(--dry-erase-muted)]">Tandai Penyebab &amp; Catatan Pribadi (Masuk Klinik Salah)</div>
+            <div class="pt-3 border-t border-[var(--hairline)] space-y-2.5">
+              <div class="text-xs font-semibold text-[var(--ink-muted)]">Tandai penyebab &amp; catatan pribadi (masuk Klinik Salah):</div>
               <div class="flex flex-wrap gap-1.5">
                 ${ERROR_TAGS.map(tg => `<button data-etag="${tg.id}" type="button" class="err-tag-btn ${activeTags.includes(tg.id) ? 'is-active' : ''}">${tg.label}</button>`).join('')}
               </div>
               <div class="flex gap-2">
-                <input id="inline-note-input" type="text" value="${savedNote.replace(/"/g, '&quot;')}" placeholder="Tulis 1 baris catatan agar tidak ulangi salah ini..." class="flex-1 px-3 py-1.5 rounded-lg border border-[var(--sketch-line)] bg-[var(--whiteboard-paper)] text-xs" />
-                <button id="btn-save-inline-note" type="button" class="btn-wb-outline !py-1.5 !px-3 !text-xs">Simpan</button>
+                <input id="inline-note-input" type="text" value="${savedNote.replace(/"/g, '&quot;')}" placeholder="Tulis 1 baris catatan agar tidak mengulang kesalahan ini..." class="flex-1 px-3 py-2 rounded-lg border border-[var(--hairline-strong)] bg-[var(--surface)] text-xs" />
+                <button id="btn-save-inline-note" type="button" class="btn-ghost !py-1.5 !px-3.5 !text-xs">Simpan</button>
               </div>
             </div>
           ` : ''}
@@ -1309,8 +1287,7 @@
         const saveNoteBtn = document.getElementById('btn-save-inline-note');
         if (saveNoteBtn) {
           saveNoteBtn.addEventListener('click', () => {
-            const val = document.getElementById('inline-note-input').value;
-            savePersonalNote(q, state.activeTopic ? state.activeTopic.title : q.subtest, val);
+            savePersonalNote(q, state.activeTopic ? state.activeTopic.title : q.subtest, document.getElementById('inline-note-input').value);
           });
         }
       } else {
@@ -1332,7 +1309,7 @@
   }
 
   // ===========================================================================
-  // FINISH DRILL -> 4-QUADRANT EVALUATION & SRS UPDATE
+  // FINISH DRILL & SUMMARY
   // ===========================================================================
   function requestFinishDrill() {
     const unanswered = state.questions.filter(q => state.answers[q.id] === undefined).length;
@@ -1340,7 +1317,7 @@
       openModal(
         'Selesaikan Sesi Drilling?',
         `Masih ada ${unanswered} soal yang belum dijawab. Lanjut ke Evaluasi 4 Kuadran sekarang?`,
-        'Ya, Evaluasi Sekarang',
+        'Ya, Evaluasi',
         () => { closeModal(); finishDrill(); }
       );
     } else {
@@ -1370,13 +1347,10 @@
       if (ok && fast) {
         perfect++;
         quad.fastRight++;
-        if (q.isSrs || loadVault()[q.id]) {
-          upsertVaultItem(q, state.activeTopic.title, { passedFast: true });
-        }
+        if (q.isSrs || loadVault()[q.id]) upsertVaultItem(q, state.activeTopic.title, { passedFast: true });
       } else if (ok && !fast) {
         perfect++;
         quad.slowRight++;
-        // Lambat tapi tepat -> masuk SRS box 1 jika belum ada agar dilatih kecepatannya
         if (!loadVault()[q.id]) upsertVaultItem(q, state.activeTopic.title, { missed: true, errorTags: ['Kelamaan'] });
       } else if (!ok && fast) {
         quad.fastWrong++;
@@ -1408,56 +1382,56 @@
 
     document.getElementById('sum-topic-label').textContent = `${state.activeTopic.subtest} · ${state.activeTopic.title}`;
     document.getElementById('sum-kpis').innerHTML = `
-      <div class="p-4 rounded-xl border border-[var(--marker-cobalt)] bg-[var(--marker-cobalt-tint)]">
-        <div class="text-xs font-bold text-[var(--marker-cobalt)]">Penguasaan</div>
-        <div class="font-marker text-3xl text-[var(--marker-cobalt)] mt-0.5">${pct}%</div>
+      <div class="p-4 rounded-xl border border-[rgba(37,99,235,0.28)] bg-[var(--accent-soft)]">
+        <div class="text-xs font-semibold text-[var(--accent)]">Penguasaan</div>
+        <div class="font-heading text-2xl font-extrabold font-math text-[var(--accent)] mt-1">${pct}%</div>
       </div>
-      <div class="p-4 rounded-xl border border-[var(--sketch-line)] bg-[var(--surface-subtle)]">
-        <div class="text-xs font-bold text-[var(--dry-erase-muted)]">Skor Sesi</div>
-        <div class="font-marker text-3xl mt-0.5">${score}<span class="font-sans text-xs font-bold text-[var(--dry-erase-muted)]"> / ${maxScore}</span></div>
+      <div class="card-subtle p-4">
+        <div class="text-xs font-semibold text-[var(--ink-muted)]">Skor Sesi</div>
+        <div class="font-heading text-2xl font-extrabold font-math mt-1">${score} <span class="text-xs font-semibold text-[var(--ink-muted)]">/ ${maxScore}</span></div>
       </div>
-      <div class="p-4 rounded-xl border border-[var(--sketch-line)] bg-[var(--surface-subtle)]">
-        <div class="text-xs font-bold text-[var(--dry-erase-muted)]">Tepat Skor 5</div>
-        <div class="font-marker text-3xl mt-0.5">${perfect}<span class="font-sans text-xs font-bold text-[var(--dry-erase-muted)]"> / ${state.questions.length}</span></div>
+      <div class="card-subtle p-4">
+        <div class="text-xs font-semibold text-[var(--ink-muted)]">Tepat Skor 5</div>
+        <div class="font-heading text-2xl font-extrabold font-math mt-1">${perfect} <span class="text-xs font-semibold text-[var(--ink-muted)]">/ ${state.questions.length}</span></div>
       </div>
-      <div class="p-4 rounded-xl border border-[var(--sketch-line)] bg-[var(--surface-subtle)]">
-        <div class="text-xs font-bold text-[var(--dry-erase-muted)]">Pace Rata-rata</div>
-        <div class="font-marker text-3xl ${avgSec <= targetSec ? 'text-[var(--correct-emerald)]' : 'text-[var(--ragu-amber)]'} mt-0.5">${avgSec} <span class="font-sans text-xs font-bold text-[var(--dry-erase-muted)]">dtk</span></div>
+      <div class="card-subtle p-4">
+        <div class="text-xs font-semibold text-[var(--ink-muted)]">Pace Rata-rata</div>
+        <div class="font-heading text-2xl font-extrabold font-math ${avgSec <= targetSec ? 'text-[var(--ok)]' : 'text-[var(--warn)]'} mt-1">${avgSec} <span class="text-xs font-semibold text-[var(--ink-muted)]">dtk</span></div>
       </div>
     `;
 
     document.getElementById('sum-quadrants').innerHTML = `
-      <div class="p-3 rounded-xl border border-[var(--correct-emerald)] bg-[var(--correct-tint)] text-center">
-        <div class="text-[11px] font-extrabold text-[var(--correct-emerald)]">CEPAT &amp; TEPAT</div>
-        <div class="font-marker text-2xl text-[var(--correct-emerald)]">${quad.fastRight}</div>
+      <div class="p-3 rounded-xl border border-[var(--ok-border)] bg-[var(--ok-soft)] text-center">
+        <div class="text-[11px] font-bold text-[var(--ok)]">Cepat &amp; Tepat</div>
+        <div class="font-heading text-xl font-extrabold font-math text-[var(--ok)] mt-0.5">${quad.fastRight}</div>
       </div>
-      <div class="p-3 rounded-xl border border-[var(--ragu-amber)] bg-[var(--ragu-tint)] text-center">
-        <div class="text-[11px] font-extrabold text-[var(--ragu-amber)]">LAMBAT · TEPAT</div>
-        <div class="font-marker text-2xl text-[var(--ragu-amber)]">${quad.slowRight}</div>
+      <div class="p-3 rounded-xl border border-[var(--warn-border)] bg-[var(--warn-soft)] text-center">
+        <div class="text-[11px] font-bold text-[var(--warn)]">Lambat · Tepat</div>
+        <div class="font-heading text-xl font-extrabold font-math text-[var(--warn)] mt-0.5">${quad.slowRight}</div>
       </div>
-      <div class="p-3 rounded-xl border border-[var(--trap-crimson)] bg-[var(--trap-tint)] text-center">
-        <div class="text-[11px] font-extrabold text-[var(--trap-crimson)]">CEPAT · SALAH</div>
-        <div class="font-marker text-2xl text-[var(--trap-crimson)]">${quad.fastWrong}</div>
+      <div class="p-3 rounded-xl border border-[var(--err-border)] bg-[var(--err-soft)] text-center">
+        <div class="text-[11px] font-bold text-[var(--err)]">Cepat · Salah</div>
+        <div class="font-heading text-xl font-extrabold font-math text-[var(--err)] mt-0.5">${quad.fastWrong}</div>
       </div>
-      <div class="p-3 rounded-xl border border-[var(--sketch-line)] bg-[var(--surface-subtle)] text-center">
-        <div class="text-[11px] font-extrabold">LAMBAT · SALAH</div>
-        <div class="font-marker text-2xl">${quad.slowWrong}</div>
+      <div class="p-3 rounded-xl border border-[var(--hairline-strong)] bg-[var(--surface-muted)] text-center">
+        <div class="text-[11px] font-bold text-[var(--ink-secondary)]">Lambat · Salah</div>
+        <div class="font-heading text-xl font-extrabold font-math mt-0.5">${quad.slowWrong}</div>
       </div>
     `;
 
     const verdictEl = document.getElementById('sum-verdict');
     if (pct >= 80 && avgSec <= targetSec) {
-      verdictEl.style.borderColor = 'var(--correct-emerald)';
-      verdictEl.style.backgroundColor = 'var(--correct-tint)';
-      verdictEl.innerHTML = `<strong>Refleks Terkunci!</strong> Penguasaan ${pct}% dengan pace ${avgSec} dtk/soal (target ≤ ${targetSec} dtk). Anda siap naik ke topik prioritas berikutnya atau uji di Mode Refleks Pace.`;
+      verdictEl.style.borderColor = 'var(--ok-border)';
+      verdictEl.style.backgroundColor = 'var(--ok-soft)';
+      verdictEl.innerHTML = `<strong>Refleks Terkunci!</strong> Penguasaan ${pct}% dengan pace ${avgSec} dtk/soal (target ≤ ${targetSec} dtk). Siap lanjut ke topik prioritas berikutnya.`;
     } else if (pct >= 80) {
-      verdictEl.style.borderColor = 'var(--ragu-amber)';
-      verdictEl.style.backgroundColor = 'var(--ragu-tint)';
-      verdictEl.innerHTML = `<strong>Pola Sudah Paham, Tinggal Pangkas Waktu!</strong> Akurasi sudah ${pct}%, namun rata-rata ${avgSec} dtk masih di atas target ${targetSec} dtk. Latih ulang dengan <em>Klinik Hitung Kilat 15 dtk</em> atau Mode <em>Refleks Pace</em>.`;
+      verdictEl.style.borderColor = 'var(--warn-border)';
+      verdictEl.style.backgroundColor = 'var(--warn-soft)';
+      verdictEl.innerHTML = `<strong>Pola Sudah Paham, Tinggal Pangkas Waktu!</strong> Akurasi ${pct}%, namun pace ${avgSec} dtk masih di atas target ${targetSec} dtk. Latih ulang dengan Mode <em>Refleks Pace</em>.`;
     } else {
-      verdictEl.style.borderColor = 'var(--trap-crimson)';
-      verdictEl.style.backgroundColor = 'var(--trap-tint)';
-      verdictEl.innerHTML = `<strong>Kunci Dulu ${wrongQs.length} Soal yang Meleset (Otomatis Masuk Jadwal Review H+1).</strong> Beri tag penyebab salah di bawah, pahami <em>Trik Cepat</em> &amp; <em>Jebakan</em>, lalu klik <strong>Ulangi Soal Meleset</strong>.`;
+      verdictEl.style.borderColor = 'var(--err-border)';
+      verdictEl.style.backgroundColor = 'var(--err-soft)';
+      verdictEl.innerHTML = `<strong>Kunci Dulu ${wrongQs.length} Soal yang Meleset (Otomatis Masuk Jadwal Review H+1).</strong> Beri tag penyebab di bawah, pelajari <em>Trik Cepat</em>, lalu klik <strong>Ulangi Soal Meleset</strong>.`;
     }
 
     const btnWrong = document.getElementById('btn-retry-wrong');
@@ -1498,7 +1472,7 @@
     document.getElementById('sum-review-count').textContent = `${filtered.length} / ${rows.length} soal`;
     const listEl = document.getElementById('sum-review-list');
     if (filtered.length === 0) {
-      listEl.innerHTML = `<div class="wb-card p-6 text-center text-sm text-[var(--dry-erase-muted)]">Tidak ada soal pada filter ini.</div>`;
+      listEl.innerHTML = `<div class="card p-6 text-center text-sm text-[var(--ink-muted)]">Tidak ada soal pada filter ini.</div>`;
       return;
     }
 
@@ -1509,41 +1483,41 @@
       const activeTags = (vIt && vIt.errorTags) || [];
       const savedNote = (vIt && vIt.note) || '';
       return `
-        <div class="wb-card p-5 space-y-3">
+        <div class="card p-5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="font-marker text-lg text-[var(--marker-cobalt)]">No. ${i + 1}</span>
-              <span class="px-2 py-0.5 rounded-md bg-[var(--desk-canvas)] text-[11px] font-extrabold">${q.subtest}</span>
-              <span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold ${ok ? 'bg-[var(--correct-tint)] text-[var(--correct-emerald)]' : 'bg-[var(--trap-tint)] text-[var(--trap-crimson)]'}">${ok ? 'Skor 5' : `Skor ${gained}/5`}</span>
-              ${flagged ? '<span class="px-2 py-0.5 rounded-md bg-[var(--ragu-tint)] text-[var(--ragu-amber)] text-[11px] font-bold">Ragu</span>' : ''}
+              <span class="font-heading font-bold text-sm">No. ${i + 1}</span>
+              <span class="px-2 py-0.5 rounded-md bg-[var(--surface-muted)] border border-[var(--hairline)] text-[11px] font-bold">${q.subtest}</span>
+              <span class="px-2.5 py-0.5 rounded-md text-xs font-bold ${ok ? 'bg-[var(--ok-soft)] text-[var(--ok)]' : 'bg-[var(--err-soft)] text-[var(--err)]'}">${ok ? 'Skor 5' : `Skor ${gained}/5`}</span>
+              ${flagged ? '<span class="px-2 py-0.5 rounded-md bg-[var(--warn-soft)] text-[var(--warn)] text-[11px] font-bold">Ragu</span>' : ''}
             </div>
-            <span class="font-math text-xs font-bold ${slow ? 'text-[var(--trap-crimson)]' : 'text-[var(--dry-erase-muted)]'}">${sec} dtk ${slow ? `(> ${targetSec})` : ''}</span>
+            <span class="font-math text-xs font-semibold ${slow ? 'text-[var(--err)]' : 'text-[var(--ink-muted)]'}">${sec} dtk ${slow ? `(> ${targetSec})` : ''}</span>
           </div>
 
           <div class="text-sm leading-relaxed overflow-x-auto">${q.stemHtml}</div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-            <div class="p-3 rounded-xl border ${ok ? 'border-[var(--correct-emerald)] bg-[var(--correct-tint)]' : 'border-[var(--trap-crimson)] bg-[var(--trap-tint)]'}">
-              <div class="font-extrabold mb-1">Pilihan Kamu (${u !== undefined ? LETTERS[u] : 'Kosong'})</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div class="p-3 rounded-xl border ${ok ? 'border-[var(--ok-border)] bg-[var(--ok-soft)]' : 'border-[var(--err-border)] bg-[var(--err-soft)]'}">
+              <div class="font-bold mb-1">Pilihan Kamu (${u !== undefined ? LETTERS[u] : 'Kosong'})</div>
               <div>${u !== undefined ? q.options[u] : '<em>Tidak dijawab</em>'}</div>
             </div>
-            <div class="p-3 rounded-xl border border-[var(--correct-emerald)] bg-[var(--correct-tint)]">
-              <div class="font-extrabold text-[var(--correct-emerald)] mb-1">Kunci / Skor 5 (${LETTERS[bestIdx]})</div>
+            <div class="p-3 rounded-xl border border-[var(--ok-border)] bg-[var(--ok-soft)]">
+              <div class="font-bold text-[var(--ok)] mb-1">Kunci / Skor 5 (${LETTERS[bestIdx]})</div>
               <div>${q.options[bestIdx]}</div>
             </div>
           </div>
 
-          <div class="p-3.5 rounded-xl bg-[var(--surface-subtle)] border border-[var(--sketch-line)] text-xs sm:text-sm space-y-1">
-            <div><strong class="text-[var(--marker-cobalt)]">Trik Cepat:</strong> ${q.trick}</div>
-            <div class="text-xs text-[var(--dry-erase-muted)]"><strong>Jebakan Utama:</strong> ${q.trap}</div>
+          <div class="card-subtle p-3.5 text-xs sm:text-sm space-y-1">
+            <div><strong class="text-[var(--accent)]">Trik Cepat:</strong> ${q.trick}</div>
+            <div class="text-xs text-[var(--ink-secondary)]"><strong>Jebakan Utama:</strong> ${q.trap}</div>
           </div>
 
           <div class="flex flex-wrap items-center gap-1.5 pt-1">
             ${ERROR_TAGS.map(tg => `<button data-rev-idx="${i}" data-rev-tag="${tg.id}" type="button" class="err-tag-btn ${activeTags.includes(tg.id) ? 'is-active' : ''}">${tg.label}</button>`).join('')}
           </div>
           <div class="flex gap-2">
-            <input data-rev-note-inp="${i}" type="text" value="${savedNote.replace(/"/g, '&quot;')}" placeholder="Catatan pribadi untuk soal ini..." class="flex-1 px-3 py-1.5 rounded-lg border border-[var(--sketch-line)] bg-[var(--surface-subtle)] text-xs" />
-            <button data-rev-note-save="${i}" type="button" class="btn-wb-outline !py-1.5 !px-3 !text-xs">Simpan Catatan</button>
+            <input data-rev-note-inp="${i}" type="text" value="${savedNote.replace(/"/g, '&quot;')}" placeholder="Catatan pribadi untuk soal ini..." class="flex-1 px-3 py-1.5 rounded-lg border border-[var(--hairline-strong)] bg-[var(--surface-muted)] text-xs" />
+            <button data-rev-note-save="${i}" type="button" class="btn-ghost !py-1.5 !px-3 !text-xs">Simpan Catatan</button>
           </div>
         </div>
       `;
@@ -1568,82 +1542,6 @@
   }
 
   // ===========================================================================
-  // WHITEBOARD SCRATCHPAD CANVAS (MOUSE + TOUCH)
-  // ===========================================================================
-  let spColor = '#1D56E8';
-  let spDrawing = false;
-  let spCtx = null;
-
-  function syncScratchpadVisibility() {
-    const card = document.getElementById('scratchpad-card');
-    if (card) card.classList.toggle('hidden', !state.scratchOpen);
-    const btn = document.getElementById('btn-toggle-scratch');
-    if (btn) {
-      btn.style.borderColor = state.scratchOpen ? 'var(--marker-cobalt)' : '';
-      btn.style.backgroundColor = state.scratchOpen ? 'var(--marker-cobalt-tint)' : '';
-      btn.style.color = state.scratchOpen ? 'var(--marker-cobalt)' : '';
-    }
-  }
-  function clearScratchpadCanvas() {
-    const canvas = document.getElementById('scratchpad-canvas');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
-  }
-  function initScratchpad() {
-    const canvas = document.getElementById('scratchpad-canvas');
-    if (!canvas) return;
-    spCtx = canvas.getContext('2d');
-
-    const getPos = (e) => {
-      const rect = canvas.getBoundingClientRect();
-      const pt = e.touches ? e.touches[0] : e;
-      return {
-        x: (pt.clientX - rect.left) * (canvas.width / rect.width),
-        y: (pt.clientY - rect.top) * (canvas.height / rect.height)
-      };
-    };
-    const startDraw = (e) => {
-      e.preventDefault();
-      spDrawing = true;
-      const p = getPos(e);
-      spCtx.beginPath();
-      spCtx.moveTo(p.x, p.y);
-    };
-    const moveDraw = (e) => {
-      if (!spDrawing) return;
-      e.preventDefault();
-      const p = getPos(e);
-      spCtx.lineTo(p.x, p.y);
-      spCtx.strokeStyle = spColor;
-      spCtx.lineWidth = 2.2;
-      spCtx.lineCap = 'round';
-      spCtx.lineJoin = 'round';
-      spCtx.stroke();
-    };
-    const endDraw = () => { spDrawing = false; };
-
-    canvas.addEventListener('mousedown', startDraw);
-    canvas.addEventListener('mousemove', moveDraw);
-    window.addEventListener('mouseup', endDraw);
-    canvas.addEventListener('touchstart', startDraw, { passive: false });
-    canvas.addEventListener('touchmove', moveDraw, { passive: false });
-    window.addEventListener('touchend', endDraw);
-
-    const setInk = (col, activeId) => {
-      spColor = col;
-      ['sp-ink-blue', 'sp-ink-black', 'sp-ink-red'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.style.outline = id === activeId ? '2px solid var(--marker-cobalt)' : 'none';
-      });
-    };
-    document.getElementById('sp-ink-blue').addEventListener('click', () => setInk('#1D56E8', 'sp-ink-blue'));
-    document.getElementById('sp-ink-black').addEventListener('click', () => setInk('#181C24', 'sp-ink-black'));
-    document.getElementById('sp-ink-red').addEventListener('click', () => setInk('#DC2626', 'sp-ink-red'));
-    document.getElementById('sp-clear').addEventListener('click', clearScratchpadCanvas);
-  }
-
-  // ===========================================================================
   // EVENT BINDINGS
   // ===========================================================================
   function tryNavigate(dest) {
@@ -1663,18 +1561,15 @@
     btn.addEventListener('click', () => tryNavigate(btn.getAttribute('data-nav')));
   });
   document.getElementById('btn-brand-home').addEventListener('click', () => tryNavigate('daily'));
-  document.getElementById('btn-mobile-home').addEventListener('click', () => tryNavigate('daily'));
 
   const flipTheme = () => applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
   document.getElementById('btn-theme-toggle').addEventListener('click', flipTheme);
-  document.getElementById('btn-theme-toggle-mob').addEventListener('click', flipTheme);
+  document.getElementById('btn-theme-toggle-drill').addEventListener('click', flipTheme);
 
-  // Daily hero actions
   document.getElementById('btn-start-adaptive').addEventListener('click', startAdaptiveMicroDrill);
   document.getElementById('btn-start-flash15').addEventListener('click', startFlashDrill);
   document.getElementById('btn-goto-topics').addEventListener('click', () => showView('topics'));
 
-  // Topics config
   document.getElementById('cfg-mode-learn').addEventListener('click', () => { state.drillMode = 'learn'; updateConfigUI(); });
   document.getElementById('cfg-mode-pace').addEventListener('click', () => { state.drillMode = 'pace'; updateConfigUI(); });
   [5, 10, 15].forEach(c => {
@@ -1690,7 +1585,7 @@
 
   document.getElementById('btn-reset-stats').addEventListener('click', () => {
     openModal(
-      'Reset Progres Statistik Lokal?',
+      'Reset Statistik Lokal?',
       'Statistik penguasaan topik, Matriks 4 Kuadran, dan riwayat sesi akan dihapus. Bank Klinik Salah & Catatan Pribadi tetap aman.',
       'Ya, Reset',
       () => {
@@ -1703,7 +1598,6 @@
     );
   });
 
-  // Clinic controls
   document.getElementById('clinic-tab-bank').addEventListener('click', () => { state.clinicTab = 'bank'; renderClinicView(); });
   document.getElementById('clinic-tab-history').addEventListener('click', () => { state.clinicTab = 'history'; renderClinicView(); });
   document.querySelectorAll('.vfilter-btn').forEach(btn => {
@@ -1724,7 +1618,6 @@
     });
   });
 
-  // Export / Import JSON
   document.getElementById('btn-export-data').addEventListener('click', () => {
     const payload = {
       version: 3,
@@ -1769,13 +1662,11 @@
     rd.readAsText(f);
   });
 
-  // Kamus controls
   document.querySelectorAll('.ktab-btn').forEach(btn => {
     btn.addEventListener('click', () => { state.kamusTab = btn.getAttribute('data-ktab'); renderKamusView(); });
   });
   document.getElementById('btn-kamus-flash').addEventListener('click', startFlashDrill);
 
-  // Drill active controls
   document.getElementById('btn-clue').addEventListener('click', () => {
     const q = state.questions[state.currIdx];
     if (!q) return;
@@ -1794,10 +1685,6 @@
     if (!q) return;
     toggleBookmark(q, state.activeTopic ? state.activeTopic.title : q.subtest);
     renderDrillQuestion();
-  });
-  document.getElementById('btn-toggle-scratch').addEventListener('click', () => {
-    state.scratchOpen = !state.scratchOpen;
-    syncScratchpadVisibility();
   });
   document.getElementById('btn-d-check').addEventListener('click', () => {
     const q = state.questions[state.currIdx];
@@ -1823,7 +1710,6 @@
   document.getElementById('btn-finish-now').addEventListener('click', requestFinishDrill);
   document.getElementById('btn-exit-drill').addEventListener('click', () => tryNavigate(state.lastIdleView));
 
-  // Modal & Summary controls
   document.getElementById('btn-modal-cancel').addEventListener('click', closeModal);
   document.getElementById('btn-modal-ok').addEventListener('click', () => {
     if (typeof state.modalAction === 'function') state.modalAction();
@@ -1841,7 +1727,6 @@
   });
   document.getElementById('btn-sum-home').addEventListener('click', () => showView(state.lastIdleView));
 
-  // Keyboard Shortcuts
   document.addEventListener('keydown', (e) => {
     if (state.view !== 'drill') return;
     if (!document.getElementById('modal-confirm').classList.contains('hidden')) {
@@ -1868,9 +1753,6 @@
     } else if (k === 'B') {
       toggleBookmark(q, state.activeTopic ? state.activeTopic.title : q.subtest);
       renderDrillQuestion();
-    } else if (k === 'S') {
-      state.scratchOpen = !state.scratchOpen;
-      syncScratchpadVisibility();
     } else if (e.key === 'Enter') {
       e.preventDefault();
       if (isLearn && state.answers[q.id] !== undefined && !state.checked[q.id]) {
@@ -1891,7 +1773,6 @@
 
   // Boot
   initTheme();
-  initScratchpad();
   updateConfigUI();
   showView('daily');
 })();

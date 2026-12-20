@@ -18,12 +18,11 @@ Platform latihan **drilling soal HOTS SKD CPNS 2027** (**TIU, TWK, TKP**) yang 1
 
 ### 2. Alat Bantu Belajar Aktif di Ruang Drilling
 - **2 Tahap Latihan:** **Bedah Pola** (Clue 2 Lapis + pembahasan langsung) & **Refleks Pace** (tanpa hint, kejar target detik per soal).
-- **Coret Opsi (`✕`):** Coret opsi pengecoh dengan garis spidol untuk melatih eliminasi cepat.
-- **Clue 2 Lapis (Awan Spidol):** *Clue 1 (Cara Scan 5 Detik)* → *Clue 2 (Langkah Awal)*.
-- **Coretan Papan Tulis (*Scratchpad Canvas*):** Kanvas coret-coret bertitik langsung di samping soal TIU (3 warna spidol, dukung mouse/trackpad/sentuh).
+- **Coret Opsi (`✕`):** Coret opsi pengecoh untuk melatih eliminasi cepat.
+- **Clue 2 Lapis:** *Clue 1 (Cara Scan 5 Detik)* → *Clue 2 (Langkah Awal)*.
 - **Badge Review Inline:** Tag `Pilihan Kamu`, `Kunci Jawaban`, dan bobot `+1..+5 Poin` TKP langsung di dalam kartu opsi.
-- **Toggle Tema:** **Whiteboard Daylight** (default) ↔ **Midnight Study Board** (Dark Mode).
-- **Keyboard Shortcuts:** `A–E` pilih, `Enter` cek/lanjut, `←/→` pindah nomor, `H` clue, `R` ragu, `B` simpan, `S` buka/tutup coretan.
+- **Mode Fokus Tanpa Gangguan:** Header fokus bersih saat sesi drilling + toggle **Mode Terang / Gelap**.
+- **Keyboard Shortcuts:** `A–E` pilih, `Enter` cek/lanjut, `←/→` pindah nomor, `H` clue, `R` ragu, `B` simpan.
 
 ---
 

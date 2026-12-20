@@ -3,554 +3,469 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#1D56E8" />
+  <meta name="theme-color" content="#2563EB" />
   <title>Drilling Studio HOTS · CPNS 2027 (KepmenPANRB 674/2026)</title>
   <link rel="manifest" href="manifest.json" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Kalam:wght@700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/whiteboard.css" />
 </head>
 <body>
-  <div class="wb-shell">
-    <!-- LEFT COBALT SPINE (Desktop) -->
-    <aside class="wb-spine" aria-label="Navigasi Utama">
-      <div class="space-y-6">
-        <button id="btn-brand-home" type="button" class="w-full flex items-center gap-3 text-left px-2 py-1 rounded-xl hover:bg-white/10 transition">
-          <span class="w-10 h-10 rounded-xl bg-white text-[#1D56E8] flex items-center justify-center shrink-0">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 20h9" />
-              <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" />
-            </svg>
-          </span>
-          <div>
-            <div class="font-marker text-xl leading-none text-white">Drilling 2027</div>
-            <div class="text-[11px] text-white/75 font-medium mt-0.5">HOTS · 674/2026</div>
-          </div>
+  <!-- STICKY TOP HEADER -->
+  <header class="studio-header">
+    <!-- Normal Idle Header -->
+    <div id="hdr-main" class="studio-container flex items-center justify-between gap-4">
+      <button id="btn-brand-home" type="button" class="flex items-center gap-2.5 text-left group">
+        <span class="w-8 h-8 rounded-lg bg-[var(--accent)] text-white flex items-center justify-center shrink-0">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" />
+          </svg>
+        </span>
+        <div class="flex items-baseline gap-1.5">
+          <span class="font-heading font-extrabold text-[15px] text-[var(--ink)]">Drilling</span>
+          <span class="font-math text-[11px] font-bold px-1.5 py-0.5 rounded bg-[var(--accent-soft)] text-[var(--accent)]">2027</span>
+        </div>
+      </button>
+
+      <nav class="nav-bar-group" aria-label="Navigasi Utama">
+        <button data-nav="daily" type="button" class="nav-pill is-active">
+          <span>Drilling Harian</span>
+          <span id="nav-due-badge" class="hidden px-1.5 py-0.5 rounded-full bg-[var(--warn)] text-white text-[10px] font-extrabold leading-none">0</span>
         </button>
+        <button data-nav="topics" type="button" class="nav-pill">
+          <span>Topik HOTS</span>
+        </button>
+        <button data-nav="clinic" type="button" class="nav-pill">
+          <span>Klinik Salah</span>
+          <span id="nav-vault-badge" class="hidden px-1.5 py-0.5 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] text-[10px] font-extrabold leading-none">0</span>
+        </button>
+        <button data-nav="kamus" type="button" class="nav-pill">
+          <span>Kamus Pola</span>
+        </button>
+      </nav>
 
-        <nav class="space-y-1.5">
-          <button data-nav="daily" type="button" class="spine-nav-btn is-active">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
-            <span class="flex-1">Drilling Harian</span>
-            <span id="spine-due-badge" class="hidden px-2 py-0.5 rounded-full bg-amber-300 text-slate-950 text-[10px] font-extrabold">0</span>
-          </button>
+      <div class="flex items-center gap-2">
+        <span id="hdr-streak-pill" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--surface-muted)] border border-[var(--hairline)] text-xs font-bold text-[var(--ink-secondary)]">
+          <span class="w-2 h-2 rounded-full bg-[var(--accent)]"></span>
+          <span id="hdr-streak-val">0 hari</span>
+        </span>
+        <button id="btn-theme-toggle" type="button" class="w-9 h-9 rounded-lg border border-[var(--hairline-strong)] bg-[var(--surface)] hover:bg-[var(--surface-muted)] flex items-center justify-center text-[var(--ink-secondary)] transition" title="Ganti Mode Terang / Gelap" aria-label="Ganti Mode Terang atau Gelap">
+          <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg id="theme-icon-sun" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </div>
 
-          <button data-nav="topics" type="button" class="spine-nav-btn">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-            <span class="flex-1">Topik HOTS</span>
-          </button>
-
-          <button data-nav="clinic" type="button" class="spine-nav-btn">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
-            <span class="flex-1">Klinik Salah</span>
-            <span id="spine-vault-badge" class="hidden px-2 py-0.5 rounded-full bg-white/20 text-white text-[10px] font-extrabold">0</span>
-          </button>
-
-          <button data-nav="kamus" type="button" class="spine-nav-btn">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-            <span class="flex-1">Kamus Pola</span>
-          </button>
-        </nav>
+    <!-- Distraction-Free Active Drill Header -->
+    <div id="hdr-drill" class="hidden studio-container flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="btn-exit-drill" type="button" class="btn-ghost !py-1.5 !px-3 !text-xs shrink-0">
+          ← Keluar
+        </button>
+        <div class="h-5 w-px bg-[var(--hairline-strong)] hidden sm:block"></div>
+        <span id="d-sub-badge" class="px-2 py-0.5 rounded-md bg-[var(--accent-soft)] text-[var(--accent)] text-xs font-extrabold shrink-0">TIU</span>
+        <span id="d-topic-title" class="font-heading font-bold text-sm sm:text-[15px] truncate text-[var(--ink)]">Topik Drilling</span>
+        <span id="d-mode-pill" class="hidden md:inline-flex px-2.5 py-0.5 rounded-md bg-[var(--surface-muted)] border border-[var(--hairline)] text-[var(--ink-muted)] text-[11px] font-bold shrink-0">Bedah Pola</span>
       </div>
 
-      <div class="space-y-3 pt-4 border-t border-white/15">
-        <div class="px-3 py-2.5 rounded-xl bg-white/10 space-y-1">
-          <div class="flex items-center justify-between text-[11px] font-semibold text-white/80">
-            <span>Streak Harian</span>
-            <span id="spine-streak-val" class="font-marker text-base text-white">0 hari</span>
-          </div>
-          <div class="flex items-center justify-between text-[11px] font-semibold text-white/80">
-            <span>Target SKD 2027</span>
-            <span class="font-math text-xs text-white">465+ / 550</span>
+      <div class="flex items-center gap-2 shrink-0">
+        <div id="q-pace-pill" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--hairline-strong)] bg-[var(--surface-muted)] text-xs font-bold">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span id="q-sec-display" class="font-math">0 dtk</span>
+          <span id="d-target-short" class="text-[var(--ink-muted)] font-math">/ 45 dtk</span>
+        </div>
+        <button id="btn-theme-toggle-drill" type="button" class="w-8 h-8 rounded-lg border border-[var(--hairline-strong)] bg-[var(--surface)] hover:bg-[var(--surface-muted)] flex items-center justify-center text-[var(--ink-secondary)] transition" title="Ganti Tema" aria-label="Ganti Tema">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT STAGE -->
+  <main class="studio-main">
+
+    <!-- ============================================================
+         VIEW 01: DRILLING HARIAN
+         ============================================================ -->
+    <section id="view-daily" class="space-y-6">
+      <!-- Clean Editorial Hero Card -->
+      <div class="card p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-4 max-w-2xl">
+          <h1 class="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight leading-[1.12]">
+            Drilling HOTS SKD
+            <span class="relative inline-block text-[var(--accent)]">
+              CPNS 2027
+              <svg class="absolute left-0 -bottom-1.5 w-full h-2.5" viewBox="0 0 160 12" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M2 8.5C42 3 118 2.5 158 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </h1>
+
+          <p class="text-sm sm:text-[15px] text-[var(--ink-secondary)] leading-relaxed max-w-[60ch]">
+            Fokus menguasai pola soal <strong>TIU, TWK, dan TKP</strong> sesuai <strong>KepmenPANRB 674/2026</strong>. Bedah pola dulu sampai paham, eliminasi pengecoh dengan coret opsi, lalu kejar refleks kecepatan lewat jadwal <em>Spaced Repetition</em>.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <button id="btn-start-adaptive" type="button" class="btn-primary">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <span>Micro-Drill Adaptif (10 Soal)</span>
+            </button>
+            <button id="btn-start-flash15" type="button" class="btn-dark">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>Hitung Kilat 15 dtk</span>
+            </button>
+            <button id="btn-goto-topics" type="button" class="btn-ghost">
+              <span>Pilih 13 Topik HOTS</span>
+            </button>
           </div>
         </div>
 
-        <button id="btn-theme-toggle" type="button" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition">
-          <span id="theme-toggle-label">Midnight Study Board</span>
-          <svg id="theme-icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <!-- Subtle Monoline Cobalt Whiteboard Illustration -->
+        <div class="hidden lg:block shrink-0" aria-hidden="true">
+          <svg width="216" height="148" viewBox="0 0 248 176" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 34c8-10 18-4 14 5-4 8-13 5-10-3 2-5 11-7 18-1" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
+            <path d="M214 26c9-6 18 2 12 10-5 7-13 2-9-5 3-5 10-4 15 2" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
+            <circle cx="62" cy="54" r="14" stroke="var(--accent)" stroke-width="2"/>
+            <path d="M56 67h12M58 72h8M62 28v7M43 38l5 4M81 38l-5 4" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M46 118c0-20 7-34 16-34s16 14 16 34" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M50 118l-2 42h12l2-24 2 24h12l-2-42" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="122" cy="70" r="8" fill="var(--accent)"/>
+            <path d="M122 32l-4 14h8l-4-14zM122 46v24" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+            <path d="M98 124c2-26 10-44 24-44s22 18 24 44M104 124v36h15v-22h6v22h15v-36" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M186 38l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1 5-11z" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" fill="var(--accent-soft)"/>
+            <path d="M164 78c4 18 11 26 22 26s18-8 22-26M168 104c-4 18-4 36-2 56h40c2-20 2-38-2-56" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M16 162h216" stroke="var(--hairline-strong)" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Daily Mission + 4-Quadrant Diagnosis -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="card p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-heading text-lg font-extrabold">Misi Drilling Hari Ini</h2>
+              <span id="daily-date-label" class="font-math text-xs text-[var(--ink-muted)]"></span>
+            </div>
+            <div id="daily-mission-list" class="space-y-2.5"></div>
+          </div>
+
+          <div class="card p-5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-heading text-sm font-extrabold">Jadwal Fokus Mingguan (Target 465+)</h2>
+              <span class="font-math text-xs font-bold text-[var(--accent)]">45–60 mnt/hari</span>
+            </div>
+            <div id="daily-tutor-tip" class="text-sm text-[var(--ink-secondary)] leading-relaxed"></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 card p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-heading text-lg font-extrabold">Matriks 4 Kuadran</h2>
+            <span class="text-xs font-semibold text-[var(--ink-muted)]">Kecepatan × Akurasi</span>
+          </div>
+          <div id="quadrant-grid" class="grid grid-cols-2 gap-3"></div>
+          <div id="quadrant-diagnosis" class="text-xs sm:text-sm text-[var(--ink-secondary)] leading-relaxed pt-3 border-t border-[var(--hairline)]"></div>
+        </div>
+      </div>
+
+      <!-- Global Stats -->
+      <div id="global-stats" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- ============================================================
+         VIEW 02: TOPIK HOTS (13 TOPIK)
+         ============================================================ -->
+    <section id="view-topics" class="hidden space-y-5">
+      <div class="card p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div class="space-y-1">
+          <h1 class="font-heading text-2xl font-extrabold">Topik Drilling HOTS (674/2026)</h1>
+          <p id="cfg-mode-hint" class="text-sm text-[var(--ink-secondary)]"></p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 shrink-0">
+          <div class="flex items-center gap-1.5 p-1 rounded-xl bg-[var(--surface-muted)] border border-[var(--hairline)]">
+            <button id="cfg-mode-learn" type="button" class="nav-pill is-active !py-1.5 !px-3.5">Bedah Pola</button>
+            <button id="cfg-mode-pace" type="button" class="nav-pill !py-1.5 !px-3.5">Refleks Pace</button>
+          </div>
+          <div class="flex items-center gap-1 p-1 rounded-xl bg-[var(--surface-muted)] border border-[var(--hairline)]">
+            <button id="cfg-count-5" type="button" class="nav-pill !py-1.5 !px-3">5 Soal</button>
+            <button id="cfg-count-10" type="button" class="nav-pill is-active !py-1.5 !px-3">10 Soal</button>
+            <button id="cfg-count-15" type="button" class="nav-pill !py-1.5 !px-3">15 Soal</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button data-sub="ALL" type="button" class="sub-tab chip is-active">Semua Topik (13)</button>
+          <button data-sub="TIU" type="button" class="sub-tab chip">TIU · 9 Topik</button>
+          <button data-sub="TWK" type="button" class="sub-tab chip">TWK · 2 Topik</button>
+          <button data-sub="TKP" type="button" class="sub-tab chip">TKP · 2 Topik</button>
+        </div>
+        <button id="btn-reset-stats" type="button" class="text-xs font-semibold text-[var(--ink-muted)] hover:text-[var(--err)] transition">
+          Reset Statistik Lokal
         </button>
       </div>
-    </aside>
 
-    <!-- MOBILE TOP HEADER -->
-    <header class="wb-mobile-bar">
-      <button id="btn-mobile-home" type="button" class="flex items-center gap-2 text-left">
-        <span class="w-8 h-8 rounded-lg bg-[#1D56E8] text-white flex items-center justify-center">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
-        </span>
-        <span class="font-marker text-lg leading-none">Drilling 2027</span>
-      </button>
+      <div id="topics-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+    </section>
 
-      <div class="flex items-center gap-2">
-        <span id="mob-streak-pill" class="px-2.5 py-1 rounded-full bg-[var(--marker-cobalt-tint)] text-[var(--marker-cobalt)] text-xs font-bold">0 hari</span>
-        <button id="btn-theme-toggle-mob" type="button" class="w-9 h-9 rounded-lg border border-[var(--sketch-line)] flex items-center justify-center text-[var(--dry-erase-ink)]" aria-label="Ganti Mode Terang atau Gelap">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-        </button>
+    <!-- ============================================================
+         VIEW 03: KLINIK SALAH, SRS & CATATAN PRIBADI
+         ============================================================ -->
+    <section id="view-clinic" class="hidden space-y-5">
+      <div class="card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="font-heading text-2xl font-extrabold">Klinik Salah, SRS &amp; Catatan</h1>
+          <p class="text-sm text-[var(--ink-secondary)]">Soal yang meleset atau lambat otomatis dijadwalkan ulang (H+1 → H+3 → H+7 → H+14) beserta tag kesalahan &amp; catatan pribadi.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button id="btn-export-data" type="button" class="btn-ghost !py-2 !px-3.5 !text-xs">Export JSON</button>
+          <label class="btn-ghost !py-2 !px-3.5 !text-xs cursor-pointer">
+            <span>Import JSON</span>
+            <input id="input-import-data" type="file" accept="application/json" class="hidden" />
+          </label>
+        </div>
       </div>
-    </header>
 
-    <!-- MAIN WHITEBOARD STAGE -->
-    <main class="wb-stage">
-      <div class="wb-stage-inner">
+      <div id="clinic-error-summary" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
 
-        <!-- ============================================================
-             VIEW 01: DRILLING HARIAN (COACH DASHBOARD)
-             ============================================================ -->
-        <section id="view-daily" class="space-y-7">
-          <!-- Whiteboard Hero Banner -->
-          <div class="wb-card p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div class="space-y-4 max-w-2xl">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="marker-swipe-ink">KEPMENPANRB 674/2026</span>
-                <span class="marker-swipe-cobalt">CEPAT · TEPAT · PAHAM</span>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="clinic-tab-bank" type="button" class="chip is-active">Antrean SRS &amp; Bank Salah</button>
+          <button id="clinic-tab-history" type="button" class="chip">Riwayat Sesi</button>
+        </div>
+        <div id="clinic-bank-actions" class="flex flex-wrap items-center gap-2">
+          <button id="btn-drill-due" type="button" class="hidden btn-primary !py-2 !px-4 !text-xs">Review Jatuh Tempo</button>
+          <button id="btn-drill-vault" type="button" class="hidden btn-dark !py-2 !px-4 !text-xs">Drilling Filter Ini</button>
+          <button id="btn-clear-vault" type="button" class="hidden text-xs font-semibold text-[var(--err)] hover:underline px-2 py-1">Kosongkan Bank</button>
+        </div>
+      </div>
+
+      <div id="clinic-panel-bank" class="space-y-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <button data-vfilter="ALL" type="button" class="vfilter-btn chip is-active">Semua</button>
+          <button data-vfilter="DUE" type="button" class="vfilter-btn chip">Jatuh Tempo</button>
+          <button data-vfilter="BOOKMARK" type="button" class="vfilter-btn chip">Disimpan</button>
+          <button data-vfilter="TIU" type="button" class="vfilter-btn chip">TIU</button>
+          <button data-vfilter="TWK" type="button" class="vfilter-btn chip">TWK</button>
+          <button data-vfilter="TKP" type="button" class="vfilter-btn chip">TKP</button>
+        </div>
+        <div id="clinic-bank-list" class="space-y-3"></div>
+      </div>
+
+      <div id="clinic-panel-history" class="hidden space-y-2.5">
+        <div id="clinic-history-list" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         VIEW 04: KAMUS POLA 674/2026
+         ============================================================ -->
+    <section id="view-kamus" class="hidden space-y-5">
+      <div class="card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="font-heading text-2xl font-extrabold">Kamus Pola HOTS · 674/2026</h1>
+          <p class="text-sm text-[var(--ink-secondary)]">Pecahan istimewa TIU, adu konsep kembar TWK, radar EYD V, dan filter 3 langkah Skor 5 vs 4 TKP.</p>
+        </div>
+        <button id="btn-kamus-flash" type="button" class="btn-primary shrink-0">Uji Hitung Kilat 15 dtk</button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button data-ktab="peta" type="button" class="ktab-btn chip is-active">Peta 674/2026</button>
+        <button data-ktab="tiu" type="button" class="ktab-btn chip">TIU · Pecahan &amp; Rumus</button>
+        <button data-ktab="twk" type="button" class="ktab-btn chip">TWK · Konsep &amp; EYD V</button>
+        <button data-ktab="tkp" type="button" class="ktab-btn chip">TKP · Filter Skor 5 vs 4</button>
+      </div>
+
+      <div id="kamus-content" class="space-y-5"></div>
+    </section>
+
+    <!-- ============================================================
+         VIEW 05: ACTIVE DRILLING WORKSPACE (DISTRACTION-FREE, NO SCRATCHPAD)
+         ============================================================ -->
+    <section id="view-drill" class="hidden max-w-[1060px] mx-auto space-y-4">
+      <!-- Flash 15s Timer Bar -->
+      <div id="flash-bar-wrap" class="hidden card px-5 py-3 space-y-1.5">
+        <div class="flex items-center justify-between text-xs font-bold">
+          <span class="text-[var(--accent)]">Klinik Hitung Kilat · Target 15 Detik per Soal</span>
+          <span id="flash-sec-left" class="font-math">15 dtk</span>
+        </div>
+        <div class="flash-bar-track"><div id="flash-bar-fill" class="flash-bar-fill" style="width:100%"></div></div>
+      </div>
+
+      <div class="flex flex-col lg:flex-row lg:items-start gap-6">
+        <!-- Left: Spacious Question Card -->
+        <div class="flex-1 min-w-0">
+          <div class="card overflow-hidden">
+            <div class="w-full h-1 bg-[var(--surface-muted)]">
+              <div id="d-progress-bar" class="h-full bg-[var(--accent)] transition-all duration-300" style="width: 10%"></div>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-6">
+              <!-- Question Top Row -->
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <span id="d-q-counter" class="font-heading font-extrabold text-base text-[var(--ink)]">Soal 1 / 10</span>
+                  <span id="d-srs-tag" class="hidden px-2 py-0.5 rounded-md bg-[var(--warn-soft)] text-[var(--warn)] text-[11px] font-bold">Review SRS</span>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button id="btn-clue" type="button" class="btn-ghost !py-1.5 !px-3 !text-xs" title="Petunjuk Bertahap (H)">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+                    <span id="btn-clue-label">Clue 1</span>
+                  </button>
+                  <button id="btn-flag-q" type="button" class="btn-ghost !py-1.5 !px-3 !text-xs" title="Tandai Ragu-Ragu (R)">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                    <span>Ragu</span>
+                  </button>
+                  <button id="btn-bookmark-q" type="button" class="btn-ghost !py-1.5 !px-3 !text-xs" title="Simpan ke Klinik (B)">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                    <span id="btn-bm-label">Simpan</span>
+                  </button>
+                </div>
               </div>
 
-              <h1 class="font-marker text-4xl sm:text-5xl leading-[1.02]">
-                <span>DRILLING</span> <span class="hollow-marker">WHITEBOARD</span>
-              </h1>
+              <!-- 2-Stage Clue Box -->
+              <div id="d-clue-box" class="hidden clue-panel space-y-2 text-xs sm:text-sm"></div>
 
-              <p class="text-sm sm:text-[15.5px] text-[var(--dry-erase-muted)] leading-relaxed max-w-[60ch]">
-                Ruang latihan terfokus untuk mengunci pola HOTS <strong>TIU, TWK, dan TKP</strong> menuju CPNS 2027. Pisahkan fase <em>Bedah Pola</em> dari <em>Refleks Pace</em>, coret pengecoh, dan ulangi soal lemah lewat jadwal <em>Spaced Repetition</em>.
-              </p>
+              <!-- Question Stem -->
+              <div id="d-stem" class="stem-readable space-y-3 overflow-x-auto"></div>
 
-              <div class="flex flex-wrap items-center gap-3 pt-1">
-                <button id="btn-start-adaptive" type="button" class="btn-wb-primary">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                  <span>Micro-Drill Adaptif (10 Soal)</span>
+              <!-- Options Stack -->
+              <div id="d-options" class="space-y-2.5"></div>
+
+              <!-- Calm Tutor Explanation Box -->
+              <div id="d-instant-box" class="hidden explain-panel space-y-3 text-sm"></div>
+            </div>
+
+            <!-- Footer Actions -->
+            <div class="px-6 py-4 bg-[var(--surface-muted)] border-t border-[var(--hairline)] flex flex-wrap items-center justify-between gap-3">
+              <button id="btn-d-prev" type="button" class="btn-ghost !py-2 !px-3.5 !text-xs sm:!text-sm">
+                ← Sebelumnya
+              </button>
+
+              <div class="hidden xl:flex items-center gap-2 text-[11px] text-[var(--ink-muted)] font-math">
+                <span>[A–E] Pilih</span> · <span>[Enter] Cek/Lanjut</span> · <span>[H] Clue</span> · <span>[R] Ragu</span>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button id="btn-d-check" type="button" class="hidden btn-dark !py-2 !px-4 !text-xs sm:!text-sm">
+                  Cek Kunci &amp; Bedah
                 </button>
-                <button id="btn-start-flash15" type="button" class="btn-wb-ink">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                  <span>Klinik Hitung Kilat 15 dtk</span>
+                <button id="btn-d-next" type="button" class="btn-primary !py-2 !px-4 !text-xs sm:!text-sm">
+                  Lanjut →
                 </button>
-                <button id="btn-goto-topics" type="button" class="btn-wb-outline">
-                  <span>Pilih 13 Topik HOTS</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Authored Monoline Cobalt Whiteboard Illustration (Ref: Whiteboard Assets) -->
-            <div class="shrink-0 self-center lg:self-auto" aria-hidden="true">
-              <svg width="248" height="176" viewBox="0 0 248 176" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- Swirl accents -->
-                <path d="M18 34c8-10 18-4 14 5-4 8-13 5-10-3 2-5 11-7 18-1" stroke="var(--marker-cobalt)" stroke-width="1.9" stroke-linecap="round"/>
-                <path d="M214 26c9-6 18 2 12 10-5 7-13 2-9-5 3-5 10-4 15 2" stroke="var(--marker-cobalt)" stroke-width="1.9" stroke-linecap="round"/>
-                <!-- Lightbulb figure (left) -->
-                <circle cx="62" cy="54" r="14" stroke="var(--marker-cobalt)" stroke-width="2"/>
-                <path d="M56 67h12M58 72h8" stroke="var(--marker-cobalt)" stroke-width="2" stroke-linecap="round"/>
-                <path d="M62 28v7M43 38l5 4M81 38l-5 4" stroke="var(--marker-cobalt)" stroke-width="2" stroke-linecap="round"/>
-                <path d="M46 118c0-20 7-34 16-34s16 14 16 34" stroke="var(--marker-cobalt)" stroke-width="2" stroke-linecap="round"/>
-                <path d="M50 118l-2 42h12l2-24 2 24h12l-2-42" stroke="var(--marker-cobalt)" stroke-width="2" stroke-linejoin="round"/>
-                <path d="M51 128h22M50 136h24M50 144h24" stroke="var(--marker-cobalt)" stroke-width="1.6" stroke-linecap="round" opacity="0.55"/>
-                <!-- Marker-lifting figure (center) -->
-                <circle cx="122" cy="70" r="8" fill="var(--marker-cobalt)"/>
-                <path d="M122 32l-4 14h8l-4-14z" stroke="var(--marker-cobalt)" stroke-width="2" stroke-linejoin="round"/>
-                <path d="M122 46v24" stroke="var(--marker-cobalt)" stroke-width="2" stroke-linecap="round"/>
-                <path d="M98 124c2-26 10-44 24-44s22 18 24 44" stroke="var(--marker-cobalt)" stroke-width="2" stroke-linecap="round"/>
-                <path d="M104 124v36h15v-22h6v22h15v-36" stroke="var(--marker-cobalt)" stroke-width="2" stroke-linejoin="round"/>
-                <!-- Star-holding figure (right) -->
-                <path d="M186 38l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1 5-11z" stroke="var(--marker-cobalt)" stroke-width="2" stroke-linejoin="round" fill="var(--marker-cobalt-tint)"/>
-                <path d="M164 78c4 18 11 26 22 26s18-8 22-26" stroke="var(--marker-cobalt)" stroke-width="2" stroke-linecap="round"/>
-                <path d="M168 104c-4 18-4 36-2 56h40c2-20 2-38-2-56" stroke="var(--marker-cobalt)" stroke-width="2" stroke-linecap="round"/>
-                <path d="M174 122h24M172 132h28M172 142h28" stroke="var(--marker-cobalt)" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
-                <!-- Ground line -->
-                <path d="M16 162h216" stroke="var(--sketch-line)" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-            </div>
-          </div>
-
-          <!-- Daily Mission + 4-Quadrant Diagnosis Grid -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <!-- Left 7 cols: Misi Hari Ini (SRS Queue + Priority Recommendation) -->
-            <div class="lg:col-span-7 space-y-5">
-              <div class="sketch-frame p-6 space-y-5">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <h2 class="font-heading text-lg font-extrabold">Misi Drilling Hari Ini</h2>
-                  <span id="daily-date-label" class="font-math text-xs text-[var(--dry-erase-muted)]"></span>
-                </div>
-
-                <div id="daily-mission-list" class="space-y-3"></div>
-              </div>
-
-              <!-- Weekly Tutor Schedule Strip -->
-              <div class="wb-card p-5 space-y-3">
-                <div class="flex items-center justify-between gap-2">
-                  <h2 class="font-heading text-base font-extrabold">Pola Latihan Mingguan (Target 465+)</h2>
-                  <span class="font-math text-xs text-[var(--marker-cobalt)] font-bold">45–60 mnt/hari</span>
-                </div>
-                <div id="daily-tutor-tip" class="text-sm text-[var(--dry-erase-muted)] leading-relaxed"></div>
-              </div>
-            </div>
-
-            <!-- Right 5 cols: Matriks 4 Kuadran (Kecepatan x Akurasi) -->
-            <div class="lg:col-span-5 wb-card p-6 space-y-4">
-              <div class="flex items-center justify-between gap-2">
-                <h2 class="font-heading text-lg font-extrabold">Matriks 4 Kuadran</h2>
-                <span class="font-math text-xs text-[var(--dry-erase-muted)]">Kecepatan × Akurasi</span>
-              </div>
-
-              <div id="quadrant-grid" class="grid grid-cols-2 gap-3"></div>
-
-              <div id="quadrant-diagnosis" class="text-xs sm:text-sm text-[var(--dry-erase-muted)] leading-relaxed pt-2 border-t border-[var(--sketch-line)]"></div>
-            </div>
-          </div>
-
-          <!-- Global Summary Strip -->
-          <div id="global-stats" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
-        </section>
-
-        <!-- ============================================================
-             VIEW 02: TOPIK HOTS (12 TOPIK + KLINIK HITUNG KILAT)
-             ============================================================ -->
-        <section id="view-topics" class="hidden space-y-6">
-          <div class="wb-card p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-            <div class="space-y-1.5">
-              <h1 class="font-heading text-2xl font-extrabold">Topik Drilling HOTS (674/2026)</h1>
-              <p class="text-sm text-[var(--dry-erase-muted)]">Pilih tahap latihan terlebih dahulu, lalu klik topik yang ingin Anda kuasai hari ini.</p>
-            </div>
-
-            <!-- Drill Stage & Count Controls -->
-            <div class="flex flex-wrap items-center gap-4">
-              <div class="space-y-1">
-                <div class="text-[11px] font-bold uppercase tracking-wider text-[var(--dry-erase-muted)]">Tahap Latihan</div>
-                <div class="inline-flex p-1 rounded-full border border-[var(--sketch-line)] bg-[var(--desk-canvas)] gap-1">
-                  <button id="cfg-mode-learn" type="button" class="seg-pill is-active !py-1.5 !px-3.5 !border-0">Bedah Pola</button>
-                  <button id="cfg-mode-pace" type="button" class="seg-pill !py-1.5 !px-3.5 !border-0">Refleks Pace</button>
-                </div>
-              </div>
-
-              <div class="space-y-1">
-                <div class="text-[11px] font-bold uppercase tracking-wider text-[var(--dry-erase-muted)]">Jumlah Soal</div>
-                <div class="inline-flex p-1 rounded-full border border-[var(--sketch-line)] bg-[var(--desk-canvas)] gap-1">
-                  <button id="cfg-count-5" type="button" class="seg-pill !py-1.5 !px-3 !border-0">5</button>
-                  <button id="cfg-count-10" type="button" class="seg-pill is-active !py-1.5 !px-3 !border-0">10</button>
-                  <button id="cfg-count-15" type="button" class="seg-pill !py-1.5 !px-3 !border-0">15</button>
-                </div>
               </div>
             </div>
           </div>
+        </div>
 
-          <div id="cfg-mode-hint" class="text-xs sm:text-sm text-[var(--dry-erase-muted)] px-1"></div>
-
-          <!-- Subtest Filters -->
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="flex flex-wrap items-center gap-2">
-              <button data-sub="ALL" type="button" class="sub-tab seg-pill is-active">Semua Topik (13)</button>
-              <button data-sub="TIU" type="button" class="sub-tab seg-pill">TIU · 9 Topik</button>
-              <button data-sub="TWK" type="button" class="sub-tab seg-pill">TWK · 2 Topik</button>
-              <button data-sub="TKP" type="button" class="sub-tab seg-pill">TKP · 2 Topik</button>
+        <!-- Right: Clean Compact Session Navigator Only -->
+        <aside class="w-full lg:w-[256px] shrink-0 lg:sticky lg:top-20">
+          <div class="card p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="font-heading text-xs font-extrabold uppercase tracking-wider text-[var(--ink-muted)]">Peta Sesi</span>
+              <span id="nav-answered-count" class="font-math text-xs font-bold text-[var(--accent)]">0 / 10</span>
             </div>
-            <button id="btn-reset-stats" type="button" class="text-xs font-bold text-[var(--dry-erase-muted)] hover:text-[var(--trap-crimson)] underline underline-offset-4">
-              Reset Progres Lokal
+
+            <div id="d-nav-grid" class="grid grid-cols-5 gap-2"></div>
+
+            <div class="grid grid-cols-2 gap-2 pt-3 border-t border-[var(--hairline)] text-[11px] text-[var(--ink-muted)] font-medium">
+              <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[var(--accent)] inline-block"></span> Terjawab</div>
+              <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[var(--warn)] inline-block"></span> Ragu</div>
+              <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[var(--ok)] inline-block"></span> Tepat</div>
+              <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[var(--err)] inline-block"></span> Meleset</div>
+            </div>
+
+            <button id="btn-finish-now" type="button" class="btn-ghost w-full !py-2.5 !text-xs font-bold">
+              Selesai &amp; Evaluasi
             </button>
           </div>
-
-          <!-- Topics Grid -->
-          <div id="topics-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
-        </section>
-
-        <!-- ============================================================
-             VIEW 03: KLINIK SALAH, SPACED REPETITION & CATATAN PRIBADI
-             ============================================================ -->
-        <section id="view-clinic" class="hidden space-y-6">
-          <div class="wb-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="space-y-1">
-              <h1 class="font-heading text-2xl font-extrabold">Klinik Salah, SRS &amp; Catatan Pribadi</h1>
-              <p class="text-sm text-[var(--dry-erase-muted)]">Soal yang meleset atau lambat dijadwalkan ulang otomatis (H+1 → H+3 → H+7 → H+14) beserta tag kesalahan dan catatan Anda.</p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <button id="btn-export-data" type="button" class="btn-wb-outline !py-2 !px-3.5 !text-xs">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                <span>Export JSON</span>
-              </button>
-              <label class="btn-wb-outline !py-2 !px-3.5 !text-xs cursor-pointer">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                <span>Import JSON</span>
-                <input id="input-import-data" type="file" accept="application/json" class="hidden" />
-              </label>
-            </div>
-          </div>
-
-          <!-- Error Taxonomy Summary -->
-          <div id="clinic-error-summary" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
-
-          <!-- Clinic Tabs -->
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="flex flex-wrap items-center gap-2">
-              <button id="clinic-tab-bank" type="button" class="seg-pill is-active">Antrean SRS &amp; Bank Salah</button>
-              <button id="clinic-tab-history" type="button" class="seg-pill">Riwayat Sesi</button>
-            </div>
-            <div id="clinic-bank-actions" class="flex flex-wrap items-center gap-2">
-              <button id="btn-drill-due" type="button" class="hidden btn-wb-primary !py-2 !px-4 !text-xs">Drilling Soal Jatuh Tempo</button>
-              <button id="btn-drill-vault" type="button" class="hidden btn-wb-ink !py-2 !px-4 !text-xs">Drilling Semua Filter</button>
-              <button id="btn-clear-vault" type="button" class="hidden text-xs font-bold text-[var(--trap-crimson)] hover:underline px-2 py-1">Kosongkan Bank</button>
-            </div>
-          </div>
-
-          <!-- Bank Panel -->
-          <div id="clinic-panel-bank" class="space-y-4">
-            <div class="flex flex-wrap items-center gap-2">
-              <button data-vfilter="ALL" type="button" class="vfilter-btn seg-pill is-active">Semua</button>
-              <button data-vfilter="DUE" type="button" class="vfilter-btn seg-pill">Jatuh Tempo Hari Ini</button>
-              <button data-vfilter="BOOKMARK" type="button" class="vfilter-btn seg-pill">Disimpan</button>
-              <button data-vfilter="TIU" type="button" class="vfilter-btn seg-pill">TIU</button>
-              <button data-vfilter="TWK" type="button" class="vfilter-btn seg-pill">TWK</button>
-              <button data-vfilter="TKP" type="button" class="vfilter-btn seg-pill">TKP</button>
-            </div>
-            <div id="clinic-bank-list" class="space-y-3"></div>
-          </div>
-
-          <!-- History Panel -->
-          <div id="clinic-panel-history" class="hidden space-y-3">
-            <div id="clinic-history-list" class="space-y-2.5"></div>
-          </div>
-        </section>
-
-        <!-- ============================================================
-             VIEW 04: KAMUS POLA 674/2026 (INTERACTIVE CHEAT SHEET)
-             ============================================================ -->
-        <section id="view-kamus" class="hidden space-y-6">
-          <div class="wb-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="space-y-1">
-              <h1 class="font-heading text-2xl font-extrabold">Kamus Pola HOTS · KepmenPANRB 674/2026</h1>
-              <p class="text-sm text-[var(--dry-erase-muted)]">Ringkasan padat gaya tutor: pecahan istimewa TIU, adu konsep kembar TWK, radar EYD V, dan filter 3 langkah Skor 5 vs 4 TKP.</p>
-            </div>
-            <button id="btn-kamus-flash" type="button" class="btn-wb-primary shrink-0">Uji Refleks Hitung Kilat</button>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <button data-ktab="peta" type="button" class="ktab-btn seg-pill is-active">Peta 674/2026</button>
-            <button data-ktab="tiu" type="button" class="ktab-btn seg-pill">TIU · Pecahan &amp; Rumus</button>
-            <button data-ktab="twk" type="button" class="ktab-btn seg-pill">TWK · Konsep &amp; EYD V</button>
-            <button data-ktab="tkp" type="button" class="ktab-btn seg-pill">TKP · Filter Skor 5 vs 4</button>
-          </div>
-
-          <div id="kamus-content" class="space-y-5"></div>
-        </section>
-
-        <!-- ============================================================
-             VIEW 05: ACTIVE DRILLING WORKSPACE
-             ============================================================ -->
-        <section id="view-drill" class="hidden space-y-4">
-          <!-- Drill Top Bar -->
-          <div class="wb-card p-4 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span id="d-sub-badge" class="marker-swipe-cobalt shrink-0">TIU</span>
-              <span id="d-topic-title" class="font-heading font-extrabold text-sm sm:text-base truncate">Topik Drilling</span>
-              <span id="d-mode-pill" class="hidden sm:inline-flex px-2.5 py-0.5 rounded-full bg-[var(--desk-canvas)] text-[var(--dry-erase-muted)] text-xs font-bold">Bedah Pola</span>
-            </div>
-
-            <div class="flex items-center gap-2.5">
-              <div id="q-pace-pill" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[var(--sketch-line)] bg-[var(--desk-canvas)] text-xs font-bold">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                <span id="q-sec-display" class="font-math">0 dtk</span>
-                <span id="d-target-short" class="text-[var(--dry-erase-muted)] font-math">/ 45 dtk</span>
-              </div>
-              <button id="btn-exit-drill" type="button" class="btn-wb-outline !py-1.5 !px-3.5 !text-xs">Keluar</button>
-            </div>
-          </div>
-
-          <!-- Flash 15s Timer Bar (Visible only in Flash Drill mode) -->
-          <div id="flash-bar-wrap" class="hidden wb-card px-4 py-3 space-y-1.5">
-            <div class="flex items-center justify-between text-xs font-bold">
-              <span class="text-[var(--marker-cobalt)]">Klinik Hitung Kilat · Target 15 Detik per Soal</span>
-              <span id="flash-sec-left" class="font-math">15 dtk</span>
-            </div>
-            <div class="flash-bar-track"><div id="flash-bar-fill" class="flash-bar-fill" style="width:100%"></div></div>
-          </div>
-
-          <div class="flex flex-col lg:flex-row lg:items-start gap-5">
-            <!-- Left: Main Question Whiteboard -->
-            <div class="flex-1 min-w-0 space-y-4">
-              <div class="wb-card overflow-hidden">
-                <!-- Progress Thin Line -->
-                <div class="w-full h-1.5 bg-[var(--desk-canvas)]">
-                  <div id="d-progress-bar" class="h-full bg-[var(--marker-cobalt)] transition-all duration-300" style="width: 10%"></div>
-                </div>
-
-                <div class="p-5 sm:p-7 space-y-5">
-                  <!-- Question Toolbar -->
-                  <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex items-center gap-2">
-                      <span id="d-q-counter" class="font-marker text-xl text-[var(--marker-cobalt)] leading-none">Soal 1 / 10</span>
-                      <span id="d-srs-tag" class="hidden px-2 py-0.5 rounded-md bg-[var(--ragu-tint)] text-[var(--ragu-amber)] text-[11px] font-bold">Review SRS</span>
-                    </div>
-
-                    <div class="flex flex-wrap items-center gap-1.5">
-                      <button id="btn-clue" type="button" class="btn-wb-outline !py-1.5 !px-3 !text-xs" title="Petunjuk Bertahap (Shortcut: H)">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
-                        <span id="btn-clue-label">Clue 1</span>
-                      </button>
-                      <button id="btn-flag-q" type="button" class="btn-wb-outline !py-1.5 !px-3 !text-xs" title="Tandai Ragu-Ragu (Shortcut: R)">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
-                        <span>Ragu</span>
-                      </button>
-                      <button id="btn-bookmark-q" type="button" class="btn-wb-outline !py-1.5 !px-3 !text-xs" title="Simpan ke Klinik (Shortcut: B)">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
-                        <span id="btn-bm-label">Simpan</span>
-                      </button>
-                      <button id="btn-toggle-scratch" type="button" class="btn-wb-outline !py-1.5 !px-3 !text-xs" title="Buka Coretan Papan Tulis (Shortcut: S)">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
-                        <span>Coretan</span>
-                      </button>
-                    </div>
-                  </div>
-
-                  <!-- 2-Stage Progressive Clue Cloud -->
-                  <div id="d-clue-box" class="hidden clue-cloud space-y-2 text-xs sm:text-sm"></div>
-
-                  <!-- Question Stem -->
-                  <div id="d-stem" class="stem-readable space-y-3 overflow-x-auto"></div>
-
-                  <!-- Options Stack (with Coret Opsi button on right) -->
-                  <div id="d-options" class="space-y-2.5"></div>
-
-                  <!-- Instant Tutor Explanation + Inline Error Tag & Personal Note -->
-                  <div id="d-instant-box" class="hidden rounded-xl border-2 p-4 sm:p-5 space-y-3 text-sm"></div>
-                </div>
-
-                <!-- Footer Controls -->
-                <div class="px-5 py-3.5 bg-[var(--surface-subtle)] border-t border-[var(--sketch-line)] flex flex-wrap items-center justify-between gap-3">
-                  <button id="btn-d-prev" type="button" class="btn-wb-outline !py-2 !px-3.5 !text-xs sm:!text-sm">
-                    ← Sebelumnya
-                  </button>
-
-                  <div class="hidden xl:flex items-center gap-2 text-[11px] text-[var(--dry-erase-muted)] font-math">
-                    <span>[A–E] Pilih</span> · <span>[Enter] Cek/Lanjut</span> · <span>[H] Clue</span> · <span>[S] Coretan</span>
-                  </div>
-
-                  <div class="flex items-center gap-2">
-                    <button id="btn-d-check" type="button" class="hidden btn-wb-ink !py-2 !px-4 !text-xs sm:!text-sm">
-                      Cek Kunci &amp; Bedah
-                    </button>
-                    <button id="btn-d-next" type="button" class="btn-wb-primary !py-2 !px-4 !text-xs sm:!text-sm">
-                      Lanjut →
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Right Sidebar: Navigator + Pull-Out Whiteboard Scratchpad -->
-            <aside class="w-full lg:w-[280px] shrink-0 space-y-4 lg:sticky lg:top-6">
-              <!-- Scratchpad Panel (Auto-shown on TIU or toggleable) -->
-              <div id="scratchpad-card" class="hidden wb-card p-3.5 space-y-2.5">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-heading text-xs font-extrabold uppercase tracking-wider text-[var(--marker-cobalt)]">Coretan Papan Tulis</span>
-                  <div class="flex items-center gap-1">
-                    <button id="sp-ink-blue" type="button" class="w-6 h-6 rounded-full bg-[#1D56E8] border-2 border-[var(--dry-erase-ink)]" title="Spidol Biru"></button>
-                    <button id="sp-ink-black" type="button" class="w-6 h-6 rounded-full bg-[#181C24] border border-[var(--sketch-line)]" title="Spidol Hitam"></button>
-                    <button id="sp-ink-red" type="button" class="w-6 h-6 rounded-full bg-[#DC2626] border border-[var(--sketch-line)]" title="Spidol Merah"></button>
-                    <button id="sp-clear" type="button" class="ml-1 px-2 py-0.5 rounded-md border border-[var(--sketch-line)] text-[11px] font-bold hover:border-[var(--trap-crimson)] hover:text-[var(--trap-crimson)]">Hapus</button>
-                  </div>
-                </div>
-                <canvas id="scratchpad-canvas" class="scratchpad-surface" width="250" height="210"></canvas>
-              </div>
-
-              <!-- Session Navigator -->
-              <div class="wb-card p-4 space-y-3.5">
-                <div class="flex items-center justify-between">
-                  <span class="font-heading text-xs font-extrabold uppercase tracking-wider text-[var(--dry-erase-muted)]">Peta Sesi</span>
-                  <span id="nav-answered-count" class="font-math text-xs font-bold text-[var(--marker-cobalt)]">0 / 10</span>
-                </div>
-
-                <div id="d-nav-grid" class="grid grid-cols-5 gap-1.5"></div>
-
-                <div class="grid grid-cols-2 gap-1.5 pt-2 border-t border-[var(--sketch-line)] text-[11px] text-[var(--dry-erase-muted)] font-medium">
-                  <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[var(--marker-cobalt)] inline-block"></span> Terjawab</div>
-                  <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[var(--ragu-amber)] inline-block"></span> Ragu</div>
-                  <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[var(--correct-emerald)] inline-block"></span> Tepat</div>
-                  <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[var(--trap-crimson)] inline-block"></span> Meleset</div>
-                </div>
-
-                <button id="btn-finish-now" type="button" class="btn-wb-outline w-full !py-2 !text-xs">
-                  Selesai &amp; Evaluasi 4 Kuadran
-                </button>
-              </div>
-            </aside>
-          </div>
-        </section>
-
-        <!-- ============================================================
-             VIEW 06: DRILL SUMMARY (4 KUADRAN + BEDAH SOAL + ERROR TAG)
-             ============================================================ -->
-        <section id="view-summary" class="hidden max-w-4xl mx-auto space-y-6">
-          <div class="wb-card p-6 space-y-5">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <h1 id="sum-title" class="font-heading text-2xl font-extrabold">Evaluasi 4 Kuadran &amp; Refleks HOTS</h1>
-                <p id="sum-topic-label" class="text-sm text-[var(--dry-erase-muted)] mt-0.5"></p>
-              </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <button id="btn-retry-wrong" type="button" class="hidden btn-wb-ink !py-2 !px-3.5 !text-xs sm:!text-sm">Ulangi Soal Meleset</button>
-                <button id="btn-drill-again" type="button" class="btn-wb-primary !py-2 !px-4 !text-xs sm:!text-sm">Drilling Set Baru →</button>
-                <button id="btn-sum-home" type="button" class="btn-wb-outline !py-2 !px-3.5 !text-xs sm:!text-sm">Kembali</button>
-              </div>
-            </div>
-
-            <div id="sum-kpis" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
-            <div id="sum-quadrants" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
-            <div id="sum-verdict" class="rounded-xl p-4 text-sm leading-relaxed border-2"></div>
-          </div>
-
-          <div class="space-y-3">
-            <div class="wb-card p-4 flex flex-wrap items-center justify-between gap-3">
-              <div class="flex items-center gap-2">
-                <h2 class="font-heading text-base sm:text-lg font-extrabold">Bedah Soal, Trik &amp; Catatan</h2>
-                <span id="sum-review-count" class="font-math text-xs font-bold px-2.5 py-0.5 rounded-full bg-[var(--desk-canvas)] text-[var(--dry-erase-muted)]"></span>
-              </div>
-              <div class="flex flex-wrap items-center gap-1.5">
-                <button data-rfilter="ALL" type="button" class="rfilter-btn seg-pill is-active !py-1 !px-3 !text-xs">Semua</button>
-                <button data-rfilter="WRONG" type="button" class="rfilter-btn seg-pill !py-1 !px-3 !text-xs">Meleset (&lt;5)</button>
-                <button data-rfilter="SLOW" type="button" class="rfilter-btn seg-pill !py-1 !px-3 !text-xs">Lambat</button>
-                <button data-rfilter="FLAGGED" type="button" class="rfilter-btn seg-pill !py-1 !px-3 !text-xs">Ragu</button>
-              </div>
-            </div>
-            <div id="sum-review-list" class="space-y-4"></div>
-          </div>
-        </section>
-
+        </aside>
       </div>
-    </main>
+    </section>
 
-    <!-- MOBILE BOTTOM TAB BAR -->
-    <nav class="wb-mobile-tabs" aria-label="Navigasi Mobile">
-      <button data-nav="daily" type="button" class="mob-tab-btn is-active">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><path d="m9 16 2 2 4-4"/></svg>
-        <span>Harian</span>
-      </button>
-      <button data-nav="topics" type="button" class="mob-tab-btn">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-        <span>Topik</span>
-      </button>
-      <button data-nav="clinic" type="button" class="mob-tab-btn">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
-        <span>Klinik</span>
-      </button>
-      <button data-nav="kamus" type="button" class="mob-tab-btn">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-        <span>Kamus</span>
-      </button>
-    </nav>
-  </div>
+    <!-- ============================================================
+         VIEW 06: SUMMARY & 4-QUADRANT REVIEW
+         ============================================================ -->
+    <section id="view-summary" class="hidden max-w-4xl mx-auto space-y-6">
+      <div class="card p-6 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h1 id="sum-title" class="font-heading text-2xl font-extrabold">Evaluasi 4 Kuadran &amp; Refleks HOTS</h1>
+            <p id="sum-topic-label" class="text-sm text-[var(--ink-secondary)] mt-0.5"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-retry-wrong" type="button" class="hidden btn-dark !py-2 !px-3.5 !text-xs sm:!text-sm">Ulangi Soal Meleset</button>
+            <button id="btn-drill-again" type="button" class="btn-primary !py-2 !px-4 !text-xs sm:!text-sm">Drilling Set Baru →</button>
+            <button id="btn-sum-home" type="button" class="btn-ghost !py-2 !px-3.5 !text-xs sm:!text-sm">Kembali</button>
+          </div>
+        </div>
+
+        <div id="sum-kpis" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+        <div id="sum-quadrants" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+        <div id="sum-verdict" class="rounded-xl p-4 text-sm leading-relaxed border"></div>
+      </div>
+
+      <div class="space-y-3">
+        <div class="card p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <h2 class="font-heading text-base font-extrabold">Bedah Soal, Trik &amp; Catatan</h2>
+            <span id="sum-review-count" class="font-math text-xs font-bold px-2.5 py-0.5 rounded-md bg-[var(--surface-muted)] text-[var(--ink-muted)]"></span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button data-rfilter="ALL" type="button" class="rfilter-btn chip is-active !py-1 !px-3 !text-xs">Semua</button>
+            <button data-rfilter="WRONG" type="button" class="rfilter-btn chip !py-1 !px-3 !text-xs">Meleset (&lt;5)</button>
+            <button data-rfilter="SLOW" type="button" class="rfilter-btn chip !py-1 !px-3 !text-xs">Lambat</button>
+            <button data-rfilter="FLAGGED" type="button" class="rfilter-btn chip !py-1 !px-3 !text-xs">Ragu</button>
+          </div>
+        </div>
+        <div id="sum-review-list" class="space-y-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MOBILE BOTTOM NAV -->
+  <nav id="mob-bottom-nav" class="mob-bottom-nav" aria-label="Navigasi Mobile">
+    <button data-nav="daily" type="button" class="mob-nav-btn is-active">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><path d="m9 16 2 2 4-4"/></svg>
+      <span>Harian</span>
+    </button>
+    <button data-nav="topics" type="button" class="mob-nav-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>Topik</span>
+    </button>
+    <button data-nav="clinic" type="button" class="mob-nav-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      <span>Klinik</span>
+    </button>
+    <button data-nav="kamus" type="button" class="mob-nav-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+      <span>Kamus</span>
+    </button>
+  </nav>
 
   <!-- Confirmation Modal -->
-  <div id="modal-confirm" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
-    <div class="wb-card max-w-sm w-full p-6 space-y-4">
+  <div id="modal-confirm" class="hidden fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="card max-w-sm w-full p-6 space-y-4">
       <h3 id="modal-title" class="font-heading text-lg font-extrabold">Konfirmasi</h3>
-      <p id="modal-desc" class="text-sm text-[var(--dry-erase-muted)] leading-relaxed"></p>
+      <p id="modal-desc" class="text-sm text-[var(--ink-secondary)] leading-relaxed"></p>
       <div class="flex items-center justify-end gap-2">
-        <button id="btn-modal-cancel" type="button" class="btn-wb-outline !py-2 !px-4 !text-xs">Batal</button>
-        <button id="btn-modal-ok" type="button" class="btn-wb-primary !py-2 !px-4 !text-xs">Ya, Lanjutkan</button>
+        <button id="btn-modal-cancel" type="button" class="btn-ghost !py-2 !px-4 !text-xs">Batal</button>
+        <button id="btn-modal-ok" type="button" class="btn-primary !py-2 !px-4 !text-xs">Ya, Lanjutkan</button>
       </div>
     </div>
   </div>
 
   <!-- Toast -->
-  <div id="toast-box" class="hidden fixed bottom-20 lg:bottom-6 right-6 z-50 px-4 py-2.5 rounded-xl bg-[var(--dry-erase-ink)] text-[var(--whiteboard-paper)] text-xs sm:text-sm font-bold shadow-lg"></div>
+  <div id="toast-box" class="hidden fixed bottom-20 md:bottom-6 right-6 z-50 px-4 py-2.5 rounded-xl bg-[var(--ink)] text-[var(--surface)] text-xs sm:text-sm font-semibold shadow-lg"></div>
 
-  <!-- Modular Zero-Build Scripts -->
   <script src="js/generators.js"></script>
   <script src="js/banks.js"></script>
   <script src="js/kamus.js"></script>
